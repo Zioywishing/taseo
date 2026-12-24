@@ -1,7 +1,30 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveSigningValue(envKey: String, propKey: String): String? =
+    System.getenv(envKey)?.takeIf { it.isNotBlank() }
+        ?: keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFilePath = resolveSigningValue("TASEO_KEYSTORE_PATH", "storeFile")
+val releaseStorePassword = resolveSigningValue("TASEO_KEYSTORE_PASSWORD", "storePassword")
+val releaseKeyAlias = resolveSigningValue("TASEO_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = resolveSigningValue("TASEO_KEY_PASSWORD", "keyPassword")
+val hasReleaseSigning =
+    !releaseStoreFilePath.isNullOrBlank() &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
 
 android {
     namespace = "com.miaospring.taseo"
@@ -11,11 +34,31 @@ android {
         applicationId = "com.miaospring.taseo"
         minSdk = 26
         targetSdk = 34
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 5
+        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.1"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                val resolvedFile = file(releaseStoreFilePath!!)
+                storeFile = resolvedFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                if (resolvedFile.extension.equals("p12", ignoreCase = true) ||
+                    resolvedFile.extension.equals("pfx", ignoreCase = true)
+                ) {
+                    storeType = "PKCS12"
+                }
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
         }
     }
 
@@ -26,7 +69,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                null
+            }
         }
     }
 

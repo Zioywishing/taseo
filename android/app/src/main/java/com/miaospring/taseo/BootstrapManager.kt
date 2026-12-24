@@ -614,7 +614,7 @@ object BootstrapManager {
             readTimeout = timeoutMs
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "Taseo/0.4.0 Android")
+            setRequestProperty("User-Agent", "Taseo/0.4.1 Android")
         }
         try {
             val code = conn.responseCode

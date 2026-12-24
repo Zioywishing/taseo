@@ -17,6 +17,10 @@ android/app/src/main/assets/plugin/
 *.aab
 *.keystore
 *.jks
+*.p12
+*.pfx
+android/keystore.properties
+keystore.properties
 
 # Plugin Node & build outputs
 plugin/node_modules/

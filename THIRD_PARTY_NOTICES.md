@@ -18,10 +18,12 @@ This application bundles and/or downloads the following open-source components. 
 - **Apache Commons Compress**: Apache License 2.0 (https://commons.apache.org/proper/commons-compress/)
 - **XZ for Java**: Public Domain / 0BSD (https://tukaani.org/xz/java.html)
 
-## 4. Runtime Downloads (fetched at first launch from community sources)
-- **Debian Bookworm arm64 rootfs** (`proot-distro` v4.7.0): Debian Free Software Guidelines / individual package licenses
-- **Node.js v22.20.0 (linux-arm64)**: MIT License (https://nodejs.org/)
+## 4. Runtime Downloads (fetched on demand from community/upstream sources)
+- **Linux ARM64 Rootfs Images** (Debian, Ubuntu, Kali, Fedora, Rocky Linux, AlmaLinux, Arch Linux ARM, openSUSE via Linux Containers images): Individual distribution and package licenses (https://images.linuxcontainers.org/)
+- **Node.js LTS (linux-arm64)**: MIT License (https://nodejs.org/)
 - **Paseo CLI & Server (`@getpaseo/cli`, `@getpaseo/server`)**: Apache License 2.0 (https://github.com/getpaseo/paseo)
 - **Optional User-Installed Agents**:
-  - `@earendil-works/pi-coding-agent` (MIT)
-  - `@openai/codex` (Apache-2.0)
+  - **Pi** (`@earendil-works/pi-coding-agent`): MIT License
+  - **Codex** (`@openai/codex`): Apache License 2.0
+  - **OpenCode** (`opencode.ai`): Upstream open-source license
+  - **Oh My Pi** (`omp.sh`): Upstream open-source license

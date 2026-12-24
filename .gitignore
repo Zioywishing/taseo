@@ -1,0 +1,31 @@
+# OS & Editor
+.DS_Store
+._*
+.idea/
+*.iml
+.vscode/
+
+# Android Gradle & Build outputs
+android/.gradle/
+android/.kotlin/
+android/.cxx/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/plugin/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Plugin Node & build outputs
+plugin/node_modules/
+plugin/dist/
+
+# Design exploration drafts (keep final vector logo)
+design/icons/
+
+# Secrets & local env
+.env
+.env.*
+*.secret

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">Taseo 本地运行状态</string>
+    <string name="notif_channel_desc">本地 Linux AI 环境运行时展示当前状态</string>
+    <string name="notif_title">Taseo 本地引擎</string>
+    <string name="notif_starting">正在启动本地 Linux 环境…</string>
+    <string name="notif_single_running">运行中：%1$s</string>
+    <string name="notif_multi_running">共 %1$d 个环境运行中：%2$s</string>
+
+    <string name="env_default_name">默认环境</string>
+
+    <string name="boot_preparing_title">正在准备本地 AI 工作站…</string>
+    <string name="boot_preparing_detail">首次启动会自动初始化 Linux 与 Paseo 引擎</string>
+    <string name="boot_waiting_logs">[taseo] 等待初始化…</string>
+    <string name="boot_ready_title">运行就绪</string>
+    <string name="boot_failed_title">启动失败（可重试）</string>
+    <string name="boot_stopped_title">环境已停止</string>
+    <string name="boot_stopped_detail">「%1$s」当前已停止，点击启动或前往「环境管理」切换其他环境。</string>
+    <string name="boot_stage1_title">阶段 1/7：下载 %1$s 镜像</string>
+    <string name="boot_stage1_resolving">正在解析最新 ARM64 镜像与 SHA-256 校验值…</string>
+    <string name="boot_stage2_title">阶段 2/7：解压 Linux 系统</string>
+    <string name="boot_stage2_detail">正在解压至独立隔离目录…</string>
+    <string name="boot_stage2_progress">已解压 %1$d 个文件（%2$s）</string>
+    <string name="boot_stage3_title">阶段 3/7：安装基础系统依赖（%1$s）</string>
+    <string name="boot_stage3_detail">正在安装 ca-certificates、curl、git、bash、python3…</string>
+    <string name="boot_stage4_resolving">阶段 4/7：解析最新 Node.js LTS</string>
+    <string name="boot_stage4_detail">正在查询最新 ARM64 LTS 版本与官方 SHA-256…</string>
+    <string name="boot_stage4_installing">阶段 4/7：安装 Node.js v%1$s</string>
+    <string name="boot_stage5_title">阶段 5/7：安装 Paseo 引擎</string>
+    <string name="boot_stage5_detail">正在安装最新 @getpaseo/cli 并验证 node-pty…</string>
+    <string name="boot_stage6_title">阶段 6/7：初始化工作区与内置插件</string>
+    <string name="boot_stage6_detail">正在写入独立 Paseo 配置与 taseo-control 插件…</string>
+    <string name="boot_stage7_title">阶段 7/7：启动 Paseo 本地服务</string>
+    <string name="boot_stage7_detail">正在等待本地回环 HTTP 与 WebSocket 就绪…</string>
+    <string name="boot_loading_plugins">正在加载 Paseo 插件（已加载 %1$d 个）…</string>
+    <string name="boot_waiting_ws">正在等待 WebSocket 与插件就绪…</string>
+
+    <string name="btn_retry">重试</string>
+    <string name="btn_start_env">启动</string>
+    <string name="btn_reset_env">清空重装</string>
+    <string name="btn_manage_envs">环境管理</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_close">关闭</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_create_env">新建环境</string>
+    <string name="btn_create_and_start">创建并启动</string>
+    <string name="btn_enter">进入</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_configure">配置</string>
+
+    <string name="toast_press_back_again">再滑一次退到后台</string>
+    <string name="toast_storage_perm_denied">未授予所有文件访问权限，手机存储挂载保持关闭</string>
+    <string name="toast_storage_perm_granted">权限已授予</string>
+    <string name="toast_env_restarting">正在重启环境以生效挂载配置…</string>
+    <string name="toast_env_stopped">已停止 %1$s</string>
+    <string name="toast_env_created">已创建环境：%1$s</string>
+    <string name="toast_env_updated">环境配置已保存</string>
+
+    <string name="dialog_reset_title">清空当前环境并重装？</string>
+    <string name="dialog_reset_msg">将清空「%1$s」的 Linux 系统并重新初始化，不影响其他独立环境。</string>
+    <string name="dialog_reset_confirm">确定重装</string>
+    <string name="dialog_delete_title">确认删除「%1$s」？</string>
+    <string name="dialog_delete_msg">将永久删除「%1$s」及其独立 Linux 文件系统内的所有文件。手机共享存储中的文件不会被删除。</string>
+    <string name="dialog_capacity_title">当前运行环境均在忙碌中</string>
+    <string name="dialog_capacity_stop_btn">停止「%1$s」并继续启动</string>
+
+    <string name="env_mgr_title">多环境管理</string>
+    <string name="env_mgr_subtitle">运行中 %1$d / %2$d · 剩余存储 %3$s</string>
+    <string name="env_policy_section">并发与自动回收策略</string>
+    <string name="env_policy_concurrency">最大同时运行</string>
+    <string name="env_policy_concurrency_val">%1$d 个</string>
+    <string name="env_policy_concurrency_exp">%1$d (实验)</string>
+    <string name="env_policy_idle">空闲自动回收</string>
+    <string name="env_policy_idle_off">关闭</string>
+    <string name="env_policy_idle_mins">%1$d 分钟</string>
+    <string name="env_status_primary_running">运行中 · 主</string>
+    <string name="env_status_bg_running">后台运行</string>
+    <string name="env_status_starting">启动中 %1$d%%</string>
+    <string name="env_status_error">启动异常</string>
+    <string name="env_status_stopped">已停止</string>
+    <string name="env_status_locked_by">正被 %1$s 挂载中</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard（限定目录）</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard（完整存储）</string>
+    <string name="env_badge_rescue">📂 已挂载环境：%1$s</string>
+    <string name="env_size_unknown">未初始化</string>
+
+    <string name="env_create_title">新建独立 Linux 环境</string>
+    <string name="env_create_name_label">环境名称</string>
+    <string name="env_create_name_hint">如：工作区、Ubuntu、Fedora</string>
+    <string name="env_create_distro_label">发行版（glibc ARM64 · 完全物理隔离）</string>
+    <string name="env_create_space_hint">手机剩余空间：%1$s（每个独立环境约需 1.0~1.5 GB）</string>
+    <string name="env_create_set_primary">创建后立即切换为主环境</string>
+
+    <string name="env_config_title">配置「%1$s」</string>
+    <string name="env_config_name_label">环境名称</string>
+    <string name="env_config_storage_label">挂载手机共享存储（默认关闭）</string>
+    <string name="env_config_storage_off">关闭</string>
+    <string name="env_config_storage_scoped">限定目录</string>
+    <string name="env_config_storage_full">完整存储</string>
+    <string name="env_config_storage_restart_hint">修改挂载配置后，需要重启该环境才会生效。</string>
+    <string name="env_config_rescue_label">挂载其他环境（任选 1 个已停止环境）</string>
+    <string name="env_config_rescue_none">不挂载（完全隔离）</string>
+    <string name="env_config_rescue_hint">将指定已停止环境的文件系统挂载到 /mnt/taseo-envs/&lt;id&gt;，方便跨环境让 AI 读取、复制文件或排查修复。挂载期间目标环境将被锁定，停止本环境时自动解除。</string>
+    <string name="env_config_rescue_no_stopped">当前没有可挂载的已停止环境。</string>
+
+    <string name="env_storage_risk_title">高风险权限提醒</string>
+    <string name="env_storage_risk_body_scoped">您即将把手机的 Download、Documents、Taseo 目录挂载到本 Linux 环境的 /mnt/sdcard 下。\n\n• 环境内的 AI Agent 与终端命令将可直接读取、修改和永久删除上述目录内的文件。\n• Android 11 及以上系统会跳转授权「所有文件访问权限」，以便 PRoot 直接映射目录。\n• 请仅在信任该环境内执行的任务时开启。</string>
+    <string name="env_storage_risk_body_full">严重警告：您即将把手机的完整共享存储（/mnt/sdcard）直接挂载到本 Linux 环境中！\n\n• 环境内的 AI Agent 与终端命令将拥有手机照片、下载、文档与个人数据的完整读写和删除权限。\n• 任何误操作（如 rm -rf）都可能永久清除个人数据。\n• Android 11 及以上系统需要授予「所有文件访问权限」。</string>
+    <string name="env_storage_risk_checkbox">我已知晓上述数据风险，愿意自行承担后果</string>
+    <string name="env_storage_risk_confirm">确认开启</string>
+    <string name="env_storage_android_version_unsupported">挂载手机共享存储需要 Android 11 及以上系统。</string>
+
+    <string name="env_restart_prompt_title">立即重启以生效挂载？</string>
+    <string name="env_restart_prompt_msg">挂载配置已保存，是否立即重启当前环境使新挂载生效？</string>
+    <string name="env_restart_now">立即重启</string>
+    <string name="env_restart_later">稍后</string>
+
+    <string name="err_env_locked_by_rescue">该环境正被「%1$s」挂载访问中，请先停止「%1$s」。</string>
+    <string name="err_low_memory_capacity">手机可用内存不足（仅剩 %1$d MB），且正在运行的环境处于忙碌状态。</string>
+    <string name="err_concurrency_limit_busy">已达到最大并发数（%1$d），且所有运行中的环境均处于忙碌状态。</string>
+    <string name="err_daemon_exited">Paseo Daemon 意外退出（exit=%1$d）</string>
+    <string name="err_daemon_timeout">Paseo Daemon 启动超时（&gt;120s）</string>
+    <string name="err_cannot_delete_last_env">至少需要保留一个本地环境，无法删除最后一个。</string>
+    <string name="err_stop_before_delete">请先停止该环境后再执行删除。</string>
+    <string name="err_delete_partial">部分文件未能删除，请稍后重试。</string>
+    <string name="err_low_disk_space">手机剩余空间不足（当前 %1$d MB，至少需要 1500 MB）。</string>
+    <string name="msg_env_deleted">已删除环境：%1$s</string>
+</resources>

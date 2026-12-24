@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">État local Taseo</string>
+    <string name="notif_channel_desc">Notification d\'état lorsque les environnements Linux IA sont actifs</string>
+    <string name="notif_title">Moteur local Taseo</string>
+    <string name="notif_starting">Démarrage de l\'environnement Linux local…</string>
+    <string name="notif_single_running">En cours : %1$s</string>
+    <string name="notif_multi_running">%1$d environnements actifs : %2$s</string>
+
+    <string name="env_default_name">Par défaut</string>
+
+    <string name="boot_preparing_title">Préparation du poste IA local…</string>
+    <string name="boot_preparing_detail">Le premier démarrage initialise automatiquement Linux et le moteur Paseo</string>
+    <string name="boot_waiting_logs">[taseo] En attente d\'initialisation…</string>
+    <string name="boot_ready_title">Prêt</string>
+    <string name="boot_failed_title">Échec du démarrage (réessayable)</string>
+    <string name="boot_stopped_title">Environnement arrêté</string>
+    <string name="boot_stopped_detail">%1$s est arrêté. Démarrez-le ou ouvrez Environnements pour basculer.</string>
+    <string name="boot_stage1_title">Étape 1/7 : Téléchargement de %1$s</string>
+    <string name="boot_stage1_resolving">Recherche de la dernière image ARM64 et de son SHA-256…</string>
+    <string name="boot_stage2_title">Étape 2/7 : Extraction du rootfs</string>
+    <string name="boot_stage2_detail">Extraction vers le stockage isolé…</string>
+    <string name="boot_stage2_progress">%1$d fichiers extraits (%2$s)</string>
+    <string name="boot_stage3_title">Étape 3/7 : Installation des paquets de base (%1$s)</string>
+    <string name="boot_stage3_detail">Installation de ca-certificates, curl, git, bash, python3…</string>
+    <string name="boot_stage4_resolving">Étape 4/7 : Recherche du dernier Node.js LTS</string>
+    <string name="boot_stage4_detail">Vérification de la version ARM64 LTS et du SHA-256 officiel…</string>
+    <string name="boot_stage4_installing">Étape 4/7 : Installation de Node.js v%1$s</string>
+    <string name="boot_stage5_title">Étape 5/7 : Installation du moteur Paseo</string>
+    <string name="boot_stage5_detail">Installation de @getpaseo/cli et vérification de node-pty…</string>
+    <string name="boot_stage6_title">Étape 6/7 : Initialisation de l\'espace de travail et du plugin</string>
+    <string name="boot_stage6_detail">Configuration isolée de Paseo et du plugin taseo-control…</string>
+    <string name="boot_stage7_title">Étape 7/7 : Démarrage du démon Paseo</string>
+    <string name="boot_stage7_detail">Attente de la disponibilité HTTP et WebSocket locale…</string>
+    <string name="boot_loading_plugins">Chargement des plugins Paseo (%1$d)…</string>
+    <string name="boot_waiting_ws">Attente de WebSocket et des plugins…</string>
+
+    <string name="btn_retry">Réessayer</string>
+    <string name="btn_start_env">Démarrer</string>
+    <string name="btn_reset_env">Réinitialiser</string>
+    <string name="btn_manage_envs">Environnements</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_close">Fermer</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_delete">Supprimer</string>
+    <string name="btn_create_env">Nouvel environnement</string>
+    <string name="btn_create_and_start">Créer et démarrer</string>
+    <string name="btn_enter">Ouvrir</string>
+    <string name="btn_stop">Arrêter</string>
+    <string name="btn_configure">Configurer</string>
+
+    <string name="toast_press_back_again">Glissez encore une fois pour passer en arrière-plan</string>
+    <string name="toast_storage_perm_denied">Autorisation refusée ; le montage du stockage reste désactivé</string>
+    <string name="toast_storage_perm_granted">Autorisation accordée</string>
+    <string name="toast_env_restarting">Redémarrage de l\'environnement pour appliquer les changements…</string>
+    <string name="toast_env_stopped">%1$s arrêté</string>
+    <string name="toast_env_created">Environnement créé : %1$s</string>
+    <string name="toast_env_updated">Paramètres enregistrés</string>
+
+    <string name="dialog_reset_title">Réinitialiser l\'environnement Linux ?</string>
+    <string name="dialog_reset_msg">Efface le rootfs de %1$s et le réinstalle entièrement. Les autres environnements ne sont pas affectés.</string>
+    <string name="dialog_reset_confirm">Réinitialiser</string>
+    <string name="dialog_delete_title">Supprimer %1$s ?</string>
+    <string name="dialog_delete_msg">Supprime définitivement %1$s et tous ses fichiers Linux isolés. Le stockage partagé du téléphone n\'est jamais touché.</string>
+    <string name="dialog_capacity_title">Les environnements actifs sont occupés</string>
+    <string name="dialog_capacity_stop_btn">Arrêter %1$s et continuer</string>
+
+    <string name="env_mgr_title">Environnements Linux</string>
+    <string name="env_mgr_subtitle">Actifs %1$d / %2$d · Libre %3$s</string>
+    <string name="env_policy_section">Politique de concurrence et d\'inactivité</string>
+    <string name="env_policy_concurrency">Max actifs</string>
+    <string name="env_policy_concurrency_val">%1$d</string>
+    <string name="env_policy_concurrency_exp">%1$d (Exp)</string>
+    <string name="env_policy_idle">Arrêt inactif</string>
+    <string name="env_policy_idle_off">Désact.</string>
+    <string name="env_policy_idle_mins">%1$d min</string>
+    <string name="env_status_primary_running">Actif · Principal</string>
+    <string name="env_status_bg_running">En arrière-plan</string>
+    <string name="env_status_starting">Démarrage %1$d%%</string>
+    <string name="env_status_error">Erreur</string>
+    <string name="env_status_stopped">Arrêté</string>
+    <string name="env_status_locked_by">Monté par %1$s</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Limité)</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard (Complet)</string>
+    <string name="env_badge_rescue">📂 Env monté : %1$s</string>
+    <string name="env_size_unknown">Non initialisé</string>
+
+    <string name="env_create_title">Créer un environnement Linux</string>
+    <string name="env_create_name_label">Nom de l\'environnement</string>
+    <string name="env_create_name_hint">Ex. : Travail, Ubuntu, Fedora</string>
+    <string name="env_create_distro_label">Distribution (glibc ARM64 · isolation totale)</string>
+    <string name="env_create_space_hint">Espace libre : %1$s (environ 1,0 à 1,5 Go par environnement)</string>
+    <string name="env_create_set_primary">Basculer immédiatement vers cet environnement</string>
+
+    <string name="env_config_title">Configurer %1$s</string>
+    <string name="env_config_name_label">Nom de l\'environnement</string>
+    <string name="env_config_storage_label">Montage du stockage partagé (Par défaut : Non)</string>
+    <string name="env_config_storage_off">Non</string>
+    <string name="env_config_storage_scoped">Dossiers</string>
+    <string name="env_config_storage_full">Complet</string>
+    <string name="env_config_storage_restart_hint">Les modifications de montage prennent effet après redémarrage.</string>
+    <string name="env_config_rescue_label">Monter un autre environnement (1 arrêté)</string>
+    <string name="env_config_rescue_none">Aucun (isolation totale)</string>
+    <string name="env_config_rescue_hint">Monte un environnement arrêté sous /mnt/taseo-envs/&lt;id&gt; pour lire, copier ou réparer ses fichiers avec l\'IA. Verrouille la cible pendant l\'exécution et démonte à l\'arrêt.</string>
+    <string name="env_config_rescue_no_stopped">Aucun environnement arrêté disponible.</string>
+
+    <string name="env_storage_risk_title">Avertissement de sécurité</string>
+    <string name="env_storage_risk_body_scoped">Vous allez monter les dossiers Download, Documents et Taseo du téléphone dans /mnt/sdcard.\n\n• Les agents IA et commandes pourront lire, modifier et supprimer définitivement les fichiers de ces dossiers.\n• Android 11+ nécessite l\'autorisation d\'accès à tous les fichiers pour PRoot.\n• N\'activez cette option que si vous faites confiance aux tâches exécutées.</string>
+    <string name="env_storage_risk_body_full">ATTENTION : Vous allez monter TOUT le stockage partagé du téléphone (/mnt/sdcard) !\n\n• Les agents IA et commandes auront un accès complet en lecture, écriture et suppression sur vos photos, téléchargements et fichiers personnels.\n• Une commande rm -rf maladroite peut effacer définitivement vos données.\n• Android 11+ nécessite l\'accès à tous les fichiers.</string>
+    <string name="env_storage_risk_checkbox">Je comprends les risques et j\'en assume l\'entière responsabilité</string>
+    <string name="env_storage_risk_confirm">Confirmer et activer</string>
+    <string name="env_storage_android_version_unsupported">Le montage du stockage partagé requiert Android 11 ou ultérieur.</string>
+
+    <string name="env_restart_prompt_title">Redémarrer l\'environnement maintenant ?</string>
+    <string name="env_restart_prompt_msg">Paramètres enregistrés. Redémarrer maintenant pour appliquer les nouveaux montages ?</string>
+    <string name="env_restart_now">Redémarrer</string>
+    <string name="env_restart_later">Plus tard</string>
+
+    <string name="err_env_locked_by_rescue">Cet environnement est monté par %1$s. Arrêtez d\'abord %1$s.</string>
+    <string name="err_low_memory_capacity">Mémoire libre insuffisante (%1$d Mo) et environnements actifs occupés.</string>
+    <string name="err_concurrency_limit_busy">Limite de concurrence (%1$d) atteinte et tous les environnements actifs sont occupés.</string>
+    <string name="err_daemon_exited">Le démon Paseo s\'est arrêté de manière inattendue (exit=%1$d)</string>
+    <string name="err_daemon_timeout">Délai de démarrage du démon Paseo dépassé (&gt;120s)</string>
+    <string name="err_cannot_delete_last_env">Impossible de supprimer le dernier environnement.</string>
+    <string name="err_stop_before_delete">Arrêtez cet environnement avant de le supprimer.</string>
+    <string name="err_delete_partial">Certains fichiers n\'ont pas pu être supprimés. Veuillez réessayer.</string>
+    <string name="err_low_disk_space">Espace insuffisant : %1$d Mo libres, au moins 1500 Mo requis.</string>
+    <string name="msg_env_deleted">%1$s supprimé</string>
+</resources>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">Taseo ローカル実行状態</string>
+    <string name="notif_channel_desc">ローカル Linux AI 環境の稼働状況を表示します</string>
+    <string name="notif_title">Taseo ローカルエンジン</string>
+    <string name="notif_starting">ローカル Linux 環境を起動中…</string>
+    <string name="notif_single_running">実行中: %1$s</string>
+    <string name="notif_multi_running">%1$d 件の環境を実行中: %2$s</string>
+
+    <string name="env_default_name">デフォルト</string>
+
+    <string name="boot_preparing_title">ローカル AI ワークステーションを準備中…</string>
+    <string name="boot_preparing_detail">初回起動時に Linux と Paseo エンジンを自動初期化します</string>
+    <string name="boot_waiting_logs">[taseo] 初期化を待機中…</string>
+    <string name="boot_ready_title">準備完了</string>
+    <string name="boot_failed_title">起動に失敗しました（再試行可能）</string>
+    <string name="boot_stopped_title">環境は停止しています</string>
+    <string name="boot_stopped_detail">%1$s は停止中です。起動するか「環境管理」から切り替えてください。</string>
+    <string name="boot_stage1_title">ステップ 1/7: %1$s をダウンロード中</string>
+    <string name="boot_stage1_resolving">最新の ARM64 イメージと SHA-256 を取得中…</string>
+    <string name="boot_stage2_title">ステップ 2/7: rootfs を展開中</string>
+    <string name="boot_stage2_detail">隔離ストレージへ展開しています…</string>
+    <string name="boot_stage2_progress">%1$d ファイルを展開済み (%2$s)</string>
+    <string name="boot_stage3_title">ステップ 3/7: 基本パッケージをインストール (%1$s)</string>
+    <string name="boot_stage3_detail">ca-certificates, curl, git, bash, python3 を導入中…</string>
+    <string name="boot_stage4_resolving">ステップ 4/7: 最新 Node.js LTS を解決中</string>
+    <string name="boot_stage4_detail">最新 ARM64 LTS と公式 SHA-256 を確認中…</string>
+    <string name="boot_stage4_installing">ステップ 4/7: Node.js v%1$s をインストール中</string>
+    <string name="boot_stage5_title">ステップ 5/7: Paseo エンジンをインストール中</string>
+    <string name="boot_stage5_detail">最新の @getpaseo/cli を導入し node-pty を検証中…</string>
+    <string name="boot_stage6_title">ステップ 6/7: ワークスペースとプラグインを初期化</string>
+    <string name="boot_stage6_detail">独立した Paseo 設定と taseo-control を配置中…</string>
+    <string name="boot_stage7_title">ステップ 7/7: Paseo デーモンを起動中</string>
+    <string name="boot_stage7_detail">ローカル HTTP と WebSocket の応答を待機中…</string>
+    <string name="boot_loading_plugins">Paseo プラグインを読み込み中 (%1$d)…</string>
+    <string name="boot_waiting_ws">WebSocket とプラグインの起動を待機中…</string>
+
+    <string name="btn_retry">再試行</string>
+    <string name="btn_start_env">起動</string>
+    <string name="btn_reset_env">初期化</string>
+    <string name="btn_manage_envs">環境管理</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_close">閉じる</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_delete">削除</string>
+    <string name="btn_create_env">新しい環境</string>
+    <string name="btn_create_and_start">作成して起動</string>
+    <string name="btn_enter">開く</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_configure">設定</string>
+
+    <string name="toast_press_back_again">もう一度戻るとバックグラウンドへ移動します</string>
+    <string name="toast_storage_perm_denied">全ファイルアクセス権が未許可のためマウントは無効のままです</string>
+    <string name="toast_storage_perm_granted">権限が許可されました</string>
+    <string name="toast_env_restarting">変更を反映するため環境を再起動中…</string>
+    <string name="toast_env_stopped">%1$s を停止しました</string>
+    <string name="toast_env_created">%1$s を作成しました</string>
+    <string name="toast_env_updated">環境設定を保存しました</string>
+
+    <string name="dialog_reset_title">Linux 環境を初期化しますか？</string>
+    <string name="dialog_reset_msg">%1$s の rootfs を消去して再構築します。他の環境には影響しません。</string>
+    <string name="dialog_reset_confirm">初期化して再インストール</string>
+    <string name="dialog_delete_title">%1$s を削除しますか？</string>
+    <string name="dialog_delete_msg">%1$s と隔離 Linux 内の全ファイルを完全削除します。端末の共有ストレージは削除されません。</string>
+    <string name="dialog_capacity_title">実行中の環境が処理中です</string>
+    <string name="dialog_capacity_stop_btn">%1$s を停止して続行</string>
+
+    <string name="env_mgr_title">Linux 環境管理</string>
+    <string name="env_mgr_subtitle">稼働中 %1$d / %2$d · 空き容量 %3$s</string>
+    <string name="env_policy_section">同時稼働と自動回収ポリシー</string>
+    <string name="env_policy_concurrency">最大同時稼働</string>
+    <string name="env_policy_concurrency_val">%1$d</string>
+    <string name="env_policy_concurrency_exp">%1$d (実験)</string>
+    <string name="env_policy_idle">アイドル停止</string>
+    <string name="env_policy_idle_off">オフ</string>
+    <string name="env_policy_idle_mins">%1$d分</string>
+    <string name="env_status_primary_running">稼働中 · メイン</string>
+    <string name="env_status_bg_running">バックグラウンド</string>
+    <string name="env_status_starting">起動中 %1$d%%</string>
+    <string name="env_status_error">エラー</string>
+    <string name="env_status_stopped">停止中</string>
+    <string name="env_status_locked_by">%1$s にマウント中</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (限定)</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard (全体)</string>
+    <string name="env_badge_rescue">📂 マウント環境: %1$s</string>
+    <string name="env_size_unknown">未初期化</string>
+
+    <string name="env_create_title">Linux 環境を作成</string>
+    <string name="env_create_name_label">環境名</string>
+    <string name="env_create_name_hint">例: Work, Ubuntu, Fedora</string>
+    <string name="env_create_distro_label">ディストリビューション (glibc ARM64 · 完全隔離)</string>
+    <string name="env_create_space_hint">端末の空き容量: %1$s（1 環境あたり約 1.0〜1.5 GB 必要）</string>
+    <string name="env_create_set_primary">作成後すぐにメイン環境へ切替</string>
+
+    <string name="env_config_title">%1$s の設定</string>
+    <string name="env_config_name_label">環境名</string>
+    <string name="env_config_storage_label">端末共有ストレージのマウント（既定: オフ）</string>
+    <string name="env_config_storage_off">オフ</string>
+    <string name="env_config_storage_scoped">限定フォルダ</string>
+    <string name="env_config_storage_full">全体</string>
+    <string name="env_config_storage_restart_hint">マウント設定の変更は環境を再起動すると反映されます。</string>
+    <string name="env_config_rescue_label">他の環境をマウント（停止中の環境 1 件）</string>
+    <string name="env_config_rescue_none">なし（完全隔離）</string>
+    <string name="env_config_rescue_hint">停止中の環境を /mnt/taseo-envs/&lt;id&gt; にマウントし、AI からのファイル参照・コピーや修復に利用できます。稼働中は対象をロックし、停止時に自動解除されます。</string>
+    <string name="env_config_rescue_no_stopped">マウント可能な停止中の環境がありません。</string>
+
+    <string name="env_storage_risk_title">セキュリティリスク警告</string>
+    <string name="env_storage_risk_body_scoped">端末の Download、Documents、Taseo フォルダをこの Linux 環境の /mnt/sdcard にマウントします。\n\n• AI エージェントやシェルコマンドは対象フォルダ内のファイルを読み書き・完全削除できます。\n• Android 11 以降では全ファイルアクセス権限の許可が必要です。\n• 実行するタスクを信頼できる場合のみ有効にしてください。</string>
+    <string name="env_storage_risk_body_full">警告: 端末の共有ストレージ全体（/mnt/sdcard）をこの Linux 環境にマウントします！\n\n• AI エージェントやコマンドは写真・ダウンロード・個人ファイル全体を読み書き・削除できます。\n• rm -rf 等の誤操作で個人データが永久に失われる恐れがあります。\n• Android 11 以降では全ファイルアクセス権限が必要です。</string>
+    <string name="env_storage_risk_checkbox">リスクを理解し、自己責任で有効化します</string>
+    <string name="env_storage_risk_confirm">確認して有効化</string>
+    <string name="env_storage_android_version_unsupported">共有ストレージのマウントには Android 11 以降が必要です。</string>
+
+    <string name="env_restart_prompt_title">今すぐ環境を再起動しますか？</string>
+    <string name="env_restart_prompt_msg">マウント設定を保存しました。今すぐ再起動して反映しますか？</string>
+    <string name="env_restart_now">今すぐ再起動</string>
+    <string name="env_restart_later">後で</string>
+
+    <string name="err_env_locked_by_rescue">この環境は %1$s にマウント中です。先に %1$s を停止してください。</string>
+    <string name="err_low_memory_capacity">空きメモリ不足 (%1$d MB) のため起動できません。実行中の環境は処理中です。</string>
+    <string name="err_concurrency_limit_busy">同時稼働上限 (%1$d) に達しており、実行中の環境はすべて処理中です。</string>
+    <string name="err_daemon_exited">Paseo デーモンが予期せず終了しました (exit=%1$d)</string>
+    <string name="err_daemon_timeout">Paseo デーモンの起動がタイムアウトしました (&gt;120秒)</string>
+    <string name="err_cannot_delete_last_env">最後の環境は削除できません。</string>
+    <string name="err_stop_before_delete">削除する前にこの環境を停止してください。</string>
+    <string name="err_delete_partial">一部のファイルを削除できませんでした。再度お試しください。</string>
+    <string name="err_low_disk_space">空き容量不足: 現在 %1$d MB（最低 1500 MB 必要）。</string>
+    <string name="msg_env_deleted">%1$s を削除しました</string>
+</resources>

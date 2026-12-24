@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">Taseo Local Runtime</string>
+    <string name="notif_channel_desc">Status notification while local Linux AI environments are running</string>
+    <string name="notif_title">Taseo Local Engine</string>
+    <string name="notif_starting">Starting local Linux environment…</string>
+    <string name="notif_single_running">Running: %1$s</string>
+    <string name="notif_multi_running">%1$d environments running: %2$s</string>
+
+    <string name="env_default_name">Default</string>
+
+    <string name="boot_preparing_title">Preparing local AI workstation…</string>
+    <string name="boot_preparing_detail">First launch initializes Linux and the Paseo engine automatically</string>
+    <string name="boot_waiting_logs">[taseo] Waiting for initialization…</string>
+    <string name="boot_ready_title">Ready</string>
+    <string name="boot_failed_title">Startup failed (retryable)</string>
+    <string name="boot_stopped_title">Environment stopped</string>
+    <string name="boot_stopped_detail">%1$s is stopped. Start it or open Environments to switch.</string>
+    <string name="boot_stage1_title">Stage 1/7: Downloading %1$s</string>
+    <string name="boot_stage1_resolving">Resolving latest ARM64 image and SHA-256 checksum…</string>
+    <string name="boot_stage2_title">Stage 2/7: Extracting rootfs</string>
+    <string name="boot_stage2_detail">Extracting to isolated app storage…</string>
+    <string name="boot_stage2_progress">Extracted %1$d files (%2$s)</string>
+    <string name="boot_stage3_title">Stage 3/7: Installing base packages (%1$s)</string>
+    <string name="boot_stage3_detail">Installing ca-certificates, curl, git, bash, python3…</string>
+    <string name="boot_stage4_resolving">Stage 4/7: Resolving latest Node.js LTS</string>
+    <string name="boot_stage4_detail">Checking latest ARM64 LTS release and official SHA-256…</string>
+    <string name="boot_stage4_installing">Stage 4/7: Installing Node.js v%1$s</string>
+    <string name="boot_stage5_title">Stage 5/7: Installing Paseo Engine</string>
+    <string name="boot_stage5_detail">Installing latest @getpaseo/cli and verifying node-pty…</string>
+    <string name="boot_stage6_title">Stage 6/7: Initializing workspace &amp; plugin</string>
+    <string name="boot_stage6_detail">Writing isolated Paseo config and bundled taseo-control plugin…</string>
+    <string name="boot_stage7_title">Stage 7/7: Starting Paseo Daemon</string>
+    <string name="boot_stage7_detail">Waiting for local loopback HTTP &amp; WebSocket readiness…</string>
+    <string name="boot_loading_plugins">Loading Paseo plugins (%1$d)…</string>
+    <string name="boot_waiting_ws">Waiting for WebSocket &amp; plugins…</string>
+
+    <string name="btn_retry">Retry</string>
+    <string name="btn_start_env">Start</string>
+    <string name="btn_reset_env">Reset</string>
+    <string name="btn_manage_envs">Environments</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_create_env">New Environment</string>
+    <string name="btn_create_and_start">Create &amp; Start</string>
+    <string name="btn_enter">Enter</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_configure">Configure</string>
+
+    <string name="toast_press_back_again">Swipe back again to run in background</string>
+    <string name="toast_storage_perm_denied">All-files permission not granted; phone storage mount remains off</string>
+    <string name="toast_storage_perm_granted">Permission granted</string>
+    <string name="toast_env_restarting">Restarting environment to apply changes…</string>
+    <string name="toast_env_stopped">Stopped %1$s</string>
+    <string name="toast_env_created">Created %1$s</string>
+    <string name="toast_env_updated">Environment settings saved</string>
+
+    <string name="dialog_reset_title">Reset Linux environment?</string>
+    <string name="dialog_reset_msg">This wipes %1$s rootfs and re-initializes it from scratch. Other environments are unaffected.</string>
+    <string name="dialog_reset_confirm">Reset &amp; Reinstall</string>
+    <string name="dialog_delete_title">Delete %1$s?</string>
+    <string name="dialog_delete_msg">Permanently deletes %1$s and all files inside its isolated Linux filesystem. Phone shared storage is never touched.</string>
+    <string name="dialog_capacity_title">Running environments are busy</string>
+    <string name="dialog_capacity_stop_btn">Stop %1$s and continue</string>
+
+    <string name="env_mgr_title">Linux Environments</string>
+    <string name="env_mgr_subtitle">Running %1$d / %2$d · Free disk %3$s</string>
+    <string name="env_policy_section">Multi-Active &amp; Auto-Reclaim Policy</string>
+    <string name="env_policy_concurrency">Max active</string>
+    <string name="env_policy_concurrency_val">%1$d</string>
+    <string name="env_policy_concurrency_exp">%1$d (Exp)</string>
+    <string name="env_policy_idle">Idle stop</string>
+    <string name="env_policy_idle_off">Off</string>
+    <string name="env_policy_idle_mins">%1$dm</string>
+    <string name="env_status_primary_running">Active · Primary</string>
+    <string name="env_status_bg_running">Running</string>
+    <string name="env_status_starting">Starting %1$d%%</string>
+    <string name="env_status_error">Error</string>
+    <string name="env_status_stopped">Stopped</string>
+    <string name="env_status_locked_by">Mounted by %1$s</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Scoped)</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard (Full)</string>
+    <string name="env_badge_rescue">📂 Mounted env: %1$s</string>
+    <string name="env_size_unknown">Not initialized</string>
+
+    <string name="env_create_title">Create Linux Environment</string>
+    <string name="env_create_name_label">Environment name</string>
+    <string name="env_create_name_hint">e.g. Work, Ubuntu, Fedora</string>
+    <string name="env_create_distro_label">Distribution (glibc ARM64 · completely isolated)</string>
+    <string name="env_create_space_hint">Available phone storage: %1$s (each environment needs ~1.0–1.5 GB)</string>
+    <string name="env_create_set_primary">Switch to this environment immediately</string>
+
+    <string name="env_config_title">Configure %1$s</string>
+    <string name="env_config_name_label">Environment name</string>
+    <string name="env_config_storage_label">Phone shared storage mount (Default: Off)</string>
+    <string name="env_config_storage_off">Off</string>
+    <string name="env_config_storage_scoped">Scoped</string>
+    <string name="env_config_storage_full">Full</string>
+    <string name="env_config_storage_restart_hint">Mount changes take effect after restarting this environment.</string>
+    <string name="env_config_rescue_label">Mount another environment (1 stopped env)</string>
+    <string name="env_config_rescue_none">None (fully isolated)</string>
+    <string name="env_config_rescue_hint">Mounts a stopped environment at /mnt/taseo-envs/&lt;id&gt; so AI or commands can read, copy, or repair its files. Target stays locked while mounted and unmounts automatically when stopped.</string>
+    <string name="env_config_rescue_no_stopped">No stopped environments available to mount.</string>
+
+    <string name="env_storage_risk_title">Security Risk Warning</string>
+    <string name="env_storage_risk_body_scoped">You are about to mount your phone\'s Download, Documents, and Taseo folders into /mnt/sdcard inside this Linux environment.\n\n• AI agents and shell commands can read, modify, and permanently delete files in these folders.\n• Android 11+ requires granting All Files Access to Taseo so PRoot can bind these directories.\n• Only enable this if you trust the tasks running in this environment.</string>
+    <string name="env_storage_risk_body_full">WARNING: You are about to mount your ENTIRE phone shared storage (/mnt/sdcard) into this Linux environment!\n\n• AI agents and shell commands will have full read, write, and delete access to photos, downloads, backups, and personal files.\n• A mistaken rm -rf command can permanently erase personal data.\n• Android 11+ requires granting All Files Access to Taseo.</string>
+    <string name="env_storage_risk_checkbox">I understand the risks and accept full responsibility</string>
+    <string name="env_storage_risk_confirm">Confirm &amp; Enable</string>
+    <string name="env_storage_android_version_unsupported">Phone shared storage mount requires Android 11 or newer.</string>
+
+    <string name="env_restart_prompt_title">Restart environment now?</string>
+    <string name="env_restart_prompt_msg">Mount settings were saved. Restart this environment now so the new mounts take effect?</string>
+    <string name="env_restart_now">Restart now</string>
+    <string name="env_restart_later">Later</string>
+
+    <string name="err_env_locked_by_rescue">Environment is currently mounted by %1$s. Stop %1$s first.</string>
+    <string name="err_low_memory_capacity">Low available memory (%1$d MB) and active environments are busy.</string>
+    <string name="err_concurrency_limit_busy">Concurrency limit (%1$d) reached and all running environments are busy.</string>
+    <string name="err_daemon_exited">Paseo Daemon exited unexpectedly (exit=%1$d)</string>
+    <string name="err_daemon_timeout">Paseo Daemon startup timed out (&gt;120s)</string>
+    <string name="err_cannot_delete_last_env">Cannot delete the last remaining environment.</string>
+    <string name="err_stop_before_delete">Stop this environment before deleting it.</string>
+    <string name="err_delete_partial">Some files could not be removed. Please try again.</string>
+    <string name="err_low_disk_space">Insufficient storage: %1$d MB available, at least 1500 MB required.</string>
+    <string name="msg_env_deleted">Deleted %1$s</string>
+</resources>

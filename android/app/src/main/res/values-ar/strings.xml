@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">حالة تشغيل Taseo المحلية</string>
+    <string name="notif_channel_desc">إشعار الحالة أثناء تشغيل بيئات Linux للذكاء الاصطناعي</string>
+    <string name="notif_title">محرك Taseo المحلي</string>
+    <string name="notif_starting">جارٍ تشغيل بيئة Linux المحلية…</string>
+    <string name="notif_single_running">قيد التشغيل: %1$s</string>
+    <string name="notif_multi_running">%1$d بيئات قيد التشغيل: %2$s</string>
+
+    <string name="env_default_name">الافتراضية</string>
+
+    <string name="boot_preparing_title">جارٍ تجهيز محطة الذكاء الاصطناعي المحلية…</string>
+    <string name="boot_preparing_detail">يقوم التشغيل الأول بتهيئة Linux ومحرك Paseo تلقائيًا</string>
+    <string name="boot_waiting_logs">[taseo] في انتظار التهيئة…</string>
+    <string name="boot_ready_title">جاهز</string>
+    <string name="boot_failed_title">فشل التشغيل (يمكن إعادة المحاولة)</string>
+    <string name="boot_stopped_title">البيئة متوقفة</string>
+    <string name="boot_stopped_detail">البيئة %1$s متوقفة. قم بتشغيلها أو افتح «البيئات» للتبديل.</string>
+    <string name="boot_stage1_title">المرحلة 1/7: تنزيل %1$s</string>
+    <string name="boot_stage1_resolving">جارٍ جلب أحدث صورة ARM64 وقيمة SHA-256…</string>
+    <string name="boot_stage2_title">المرحلة 2/7: فك ضغط rootfs</string>
+    <string name="boot_stage2_detail">جارٍ الاستخراج في مساحة تخزين معزولة…</string>
+    <string name="boot_stage2_progress">تم استخراج %1$d ملف (%2$s)</string>
+    <string name="boot_stage3_title">المرحلة 3/7: تثبيت الحزم الأساسية (%1$s)</string>
+    <string name="boot_stage3_detail">تثبيت ca-certificates و curl و git و bash و python3…</string>
+    <string name="boot_stage4_resolving">المرحلة 4/7: البحث عن أحدث Node.js LTS</string>
+    <string name="boot_stage4_detail">التحقق من إصدار ARM64 LTS وقيمة SHA-256 الرسمية…</string>
+    <string name="boot_stage4_installing">المرحلة 4/7: تثبيت Node.js v%1$s</string>
+    <string name="boot_stage5_title">المرحلة 5/7: تثبيت محرك Paseo</string>
+    <string name="boot_stage5_detail">تثبيت أحدث @getpaseo/cli والتحقق من node-pty…</string>
+    <string name="boot_stage6_title">المرحلة 6/7: تهيئة مساحة العمل والإضافة</string>
+    <string name="boot_stage6_detail">كتابة إعدادات Paseo المعزولة وإضافة taseo-control…</string>
+    <string name="boot_stage7_title">المرحلة 7/7: تشغيل خدمة Paseo</string>
+    <string name="boot_stage7_detail">بانتظار جاهزية HTTP و WebSocket المحليين…</string>
+    <string name="boot_loading_plugins">جارٍ تحميل إضافات Paseo (%1$d)…</string>
+    <string name="boot_waiting_ws">بانتظار جاهزية WebSocket والإضافات…</string>
+
+    <string name="btn_retry">إعادة المحاولة</string>
+    <string name="btn_start_env">تشغيل</string>
+    <string name="btn_reset_env">إعادة تعيين</string>
+    <string name="btn_manage_envs">البيئات</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_close">إغلاق</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_delete">حذف</string>
+    <string name="btn_create_env">بيئة جديدة</string>
+    <string name="btn_create_and_start">إنشاء وتشغيل</string>
+    <string name="btn_enter">دخول</string>
+    <string name="btn_stop">إيقاف</string>
+    <string name="btn_configure">إعدادات</string>
+
+    <string name="toast_press_back_again">اسحب للخلف مرة أخرى للعمل في الخلفية</string>
+    <string name="toast_storage_perm_denied">لم يُمنح إذن الوصول لجميع الملفات؛ سيبقى الربط مغلقًا</string>
+    <string name="toast_storage_perm_granted">تم منح الإذن</string>
+    <string name="toast_env_restarting">جارٍ إعادة تشغيل البيئة لتطبيق التغييرات…</string>
+    <string name="toast_env_stopped">تم إيقاف %1$s</string>
+    <string name="toast_env_created">تم إنشاء البيئة: %1$s</string>
+    <string name="toast_env_updated">تم حفظ إعدادات البيئة</string>
+
+    <string name="dialog_reset_title">إعادة تعيين بيئة Linux؟</string>
+    <string name="dialog_reset_msg">سيتم مسح نظام %1$s وإعادة تهيئته بالكامل دون التأثير على البيئات الأخرى.</string>
+    <string name="dialog_reset_confirm">إعادة التعيين</string>
+    <string name="dialog_delete_title">حذف %1$s؟</string>
+    <string name="dialog_delete_msg">يحذف %1$s وجميع ملفاته المعزولة نهائيًا. لا يتم المساس بتخزين الهاتف المشترك أبدًا.</string>
+    <string name="dialog_capacity_title">البيئات النشطة مشغولة حاليًا</string>
+    <string name="dialog_capacity_stop_btn">إيقاف %1$s والمتابعة</string>
+
+    <string name="env_mgr_title">بيئات Linux</string>
+    <string name="env_mgr_subtitle">قيد التشغيل %1$d / %2$d · المساحة المتاحة %3$s</string>
+    <string name="env_policy_section">سياسة التزامن والإيقاف التلقائي</string>
+    <string name="env_policy_concurrency">الحد الأقصى</string>
+    <string name="env_policy_concurrency_val">%1$d</string>
+    <string name="env_policy_concurrency_exp">%1$d (تجريبي)</string>
+    <string name="env_policy_idle">إيقاف الخمول</string>
+    <string name="env_policy_idle_off">إيقاف</string>
+    <string name="env_policy_idle_mins">%1$d د</string>
+    <string name="env_status_primary_running">نشط · أساسي</string>
+    <string name="env_status_bg_running">في الخلفية</string>
+    <string name="env_status_starting">جارٍ التشغيل %1$d%%</string>
+    <string name="env_status_error">خطأ</string>
+    <string name="env_status_stopped">متوقف</string>
+    <string name="env_status_locked_by">مربوط بواسطة %1$s</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (محدود)</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard (كامل)</string>
+    <string name="env_badge_rescue">📂 بيئة مربوطة: %1$s</string>
+    <string name="env_size_unknown">غير مهيأ</string>
+
+    <string name="env_create_title">إنشاء بيئة Linux</string>
+    <string name="env_create_name_label">اسم البيئة</string>
+    <string name="env_create_name_hint">مثال: العمل، Ubuntu، Fedora</string>
+    <string name="env_create_distro_label">التوزيعة (glibc ARM64 · عزل كامل)</string>
+    <string name="env_create_space_hint">المساحة المتاحة: %1$s (تحتاج كل بيئة نحو 1.0–1.5 جيجابايت)</string>
+    <string name="env_create_set_primary">التبديل إلى هذه البيئة فورًا</string>
+
+    <string name="env_config_title">إعدادات %1$s</string>
+    <string name="env_config_name_label">اسم البيئة</string>
+    <string name="env_config_storage_label">ربط تخزين الهاتف المشترك (الافتراضي: مغلق)</string>
+    <string name="env_config_storage_off">مغلق</string>
+    <string name="env_config_storage_scoped">مجلدات محددة</string>
+    <string name="env_config_storage_full">كامل</string>
+    <string name="env_config_storage_restart_hint">تسري تغييرات الربط بعد إعادة تشغيل هذه البيئة.</string>
+    <string name="env_config_rescue_label">ربط بيئة أخرى (بيئة متوقفة واحدة)</string>
+    <string name="env_config_rescue_none">لا شيء (عزل كامل)</string>
+    <string name="env_config_rescue_hint">يربط بيئة متوقفة في /mnt/taseo-envs/&lt;id&gt; لقراءة ملفاتها أو نسخها أو إصلاحها عبر الذكاء الاصطناعي. يقفل الهدف أثناء التشغيل ويُفك تلقائيًا عند الإيقاف.</string>
+    <string name="env_config_rescue_no_stopped">لا توجد بيئات متوقفة متاحة للربط.</string>
+
+    <string name="env_storage_risk_title">تحذير مخاطر أمنية</string>
+    <string name="env_storage_risk_body_scoped">أنت على وشك ربط مجلدات Download و Documents و Taseo على هاتفك داخل /mnt/sdcard.\n\n• سيتمكن وكلاء الذكاء الاصطناعي وأوامر الطرفية من قراءة وتعديل وحذف الملفات نهائيًا.\n• يتطلب Android 11+ منح إذن الوصول لجميع الملفات.\n• لا تفعّل هذا الخيار إلا عند الوثوق بالمهام داخل هذه البيئة.</string>
+    <string name="env_storage_risk_body_full">تحذير: أنت على وشك ربط كامل التخزين المشترك لهاتفك (/mnt/sdcard)!\n\n• سيتمكن وكلاء الذكاء الاصطناعي والأوامر من قراءة وتعديل وحذف الصور والتنزيلات والملفات الشخصية بالكامل.\n• أي أمر rm -rf خاطئ قد يمسح بياناتك نهائيًا.\n• يتطلب Android 11+ إذن الوصول لجميع الملفات.</string>
+    <string name="env_storage_risk_checkbox">أفهم المخاطر وأتحمل المسؤولية الكاملة</string>
+    <string name="env_storage_risk_confirm">تأكيد وتفعيل</string>
+    <string name="env_storage_android_version_unsupported">يتطلب ربط التخزين المشترك نظام Android 11 أو أحدث.</string>
+
+    <string name="env_restart_prompt_title">إعادة تشغيل البيئة الآن؟</string>
+    <string name="env_restart_prompt_msg">تم حفظ إعدادات الربط. هل تريد إعادة التشغيل الآن لتطبيقها؟</string>
+    <string name="env_restart_now">إعادة التشغيل الآن</string>
+    <string name="env_restart_later">لاحقًا</string>
+
+    <string name="err_env_locked_by_rescue">هذه البيئة مربوطة حاليًا بواسطة %1$s. أوقف %1$s أولًا.</string>
+    <string name="err_low_memory_capacity">الذاكرة المتاحة منخفضة (%1$d ميجابايت) والبيئات النشطة مشغولة.</string>
+    <string name="err_concurrency_limit_busy">تم بلوغ الحد الأقصى للتزامن (%1$d) وجميع البيئات النشطة مشغولة.</string>
+    <string name="err_daemon_exited">توقف محرك Paseo بشكل غير متوقع (exit=%1$d)</string>
+    <string name="err_daemon_timeout">انتهت مهلة تشغيل محرك Paseo (&gt;120 ثانية)</string>
+    <string name="err_cannot_delete_last_env">لا يمكن حذف البيئة الأخيرة المتبقية.</string>
+    <string name="err_stop_before_delete">أوقف هذه البيئة قبل حذفها.</string>
+    <string name="err_delete_partial">تعذر حذف بعض الملفات. حاول مجددًا.</string>
+    <string name="err_low_disk_space">مساحة التخزين غير كافية: المتاح %1$d ميجابايت والمطلوب 1500 ميجابايت على الأقل.</string>
+    <string name="msg_env_deleted">تم حذف %1$s</string>
+</resources>

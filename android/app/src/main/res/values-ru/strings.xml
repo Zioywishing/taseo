@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taseo</string>
+
+    <string name="notif_channel_name">Локальная среда Taseo</string>
+    <string name="notif_channel_desc">Уведомление о состоянии запущенных Linux ИИ-сред</string>
+    <string name="notif_title">Локальный движок Taseo</string>
+    <string name="notif_starting">Запуск локальной среды Linux…</string>
+    <string name="notif_single_running">Работает: %1$s</string>
+    <string name="notif_multi_running">Запущено сред (%1$d): %2$s</string>
+
+    <string name="env_default_name">Основная</string>
+
+    <string name="boot_preparing_title">Подготовка локальной ИИ-станции…</string>
+    <string name="boot_preparing_detail">Первый запуск автоматически настроит Linux и движок Paseo</string>
+    <string name="boot_waiting_logs">[taseo] Ожидание инициализации…</string>
+    <string name="boot_ready_title">Готово</string>
+    <string name="boot_failed_title">Ошибка запуска (можно повторить)</string>
+    <string name="boot_stopped_title">Среда остановлена</string>
+    <string name="boot_stopped_detail">Среда %1$s остановлена. Запустите её или переключитесь в «Среды».</string>
+    <string name="boot_stage1_title">Этап 1/7: Загрузка %1$s</string>
+    <string name="boot_stage1_resolving">Поиск актуального ARM64-образа и SHA-256…</string>
+    <string name="boot_stage2_title">Этап 2/7: Распаковка rootfs</string>
+    <string name="boot_stage2_detail">Распаковка в изолированное хранилище…</string>
+    <string name="boot_stage2_progress">Распаковано файлов: %1$d (%2$s)</string>
+    <string name="boot_stage3_title">Этап 3/7: Установка базовых пакетов (%1$s)</string>
+    <string name="boot_stage3_detail">Установка ca-certificates, curl, git, bash, python3…</string>
+    <string name="boot_stage4_resolving">Этап 4/7: Поиск последней Node.js LTS</string>
+    <string name="boot_stage4_detail">Проверка ARM64 LTS и официального SHA-256…</string>
+    <string name="boot_stage4_installing">Этап 4/7: Установка Node.js v%1$s</string>
+    <string name="boot_stage5_title">Этап 5/7: Установка движка Paseo</string>
+    <string name="boot_stage5_detail">Установка @getpaseo/cli и проверка node-pty…</string>
+    <string name="boot_stage6_title">Этап 6/7: Настройка рабочей области и плагина</string>
+    <string name="boot_stage6_detail">Запись изолированной конфигурации Paseo и taseo-control…</string>
+    <string name="boot_stage7_title">Этап 7/7: Запуск демона Paseo</string>
+    <string name="boot_stage7_detail">Ожидание готовности локальных HTTP и WebSocket…</string>
+    <string name="boot_loading_plugins">Загрузка плагинов Paseo (%1$d)…</string>
+    <string name="boot_waiting_ws">Ожидание WebSocket и плагинов…</string>
+
+    <string name="btn_retry">Повторить</string>
+    <string name="btn_start_env">Запустить</string>
+    <string name="btn_reset_env">Сбросить</string>
+    <string name="btn_manage_envs">Среды</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_close">Закрыть</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_delete">Удалить</string>
+    <string name="btn_create_env">Новая среда</string>
+    <string name="btn_create_and_start">Создать и запустить</string>
+    <string name="btn_enter">Войти</string>
+    <string name="btn_stop">Остановить</string>
+    <string name="btn_configure">Настроить</string>
+
+    <string name="toast_press_back_again">Смахните ещё раз, чтобы свернуть в фон</string>
+    <string name="toast_storage_perm_denied">Доступ ко всем файлам не выдан; монтирование отключено</string>
+    <string name="toast_storage_perm_granted">Разрешение предоставлено</string>
+    <string name="toast_env_restarting">Перезапуск среды для применения настроек…</string>
+    <string name="toast_env_stopped">Остановлено: %1$s</string>
+    <string name="toast_env_created">Создана среда: %1$s</string>
+    <string name="toast_env_updated">Настройки среды сохранены</string>
+
+    <string name="dialog_reset_title">Сбросить среду Linux?</string>
+    <string name="dialog_reset_msg">Rootfs среды %1$s будет удалена и установлена заново. Другие среды не затронуты.</string>
+    <string name="dialog_reset_confirm">Сбросить</string>
+    <string name="dialog_delete_title">Удалить %1$s?</string>
+    <string name="dialog_delete_msg">Среда %1$s и все её изолированные файлы будут удалены навсегда. Общая память телефона не затрагивается.</string>
+    <string name="dialog_capacity_title">Активные среды заняты</string>
+    <string name="dialog_capacity_stop_btn">Остановить %1$s и продолжить</string>
+
+    <string name="env_mgr_title">Среды Linux</string>
+    <string name="env_mgr_subtitle">Активно %1$d / %2$d · Свободно %3$s</string>
+    <string name="env_policy_section">Политика параллельной работы</string>
+    <string name="env_policy_concurrency">Макс. активных</string>
+    <string name="env_policy_concurrency_val">%1$d</string>
+    <string name="env_policy_concurrency_exp">%1$d (Эксп)</string>
+    <string name="env_policy_idle">Автостоп</string>
+    <string name="env_policy_idle_off">Выкл</string>
+    <string name="env_policy_idle_mins">%1$d м</string>
+    <string name="env_status_primary_running">Активна · Основная</string>
+    <string name="env_status_bg_running">В фоне</string>
+    <string name="env_status_starting">Запуск %1$d%%</string>
+    <string name="env_status_error">Ошибка</string>
+    <string name="env_status_stopped">Остановлена</string>
+    <string name="env_status_locked_by">Смонтирована в %1$s</string>
+    <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Папки)</string>
+    <string name="env_badge_storage_full">⚠ /mnt/sdcard (Весь)</string>
+    <string name="env_badge_rescue">📂 Среда: %1$s</string>
+    <string name="env_size_unknown">Не установлена</string>
+
+    <string name="env_create_title">Создать среду Linux</string>
+    <string name="env_create_name_label">Название среды</string>
+    <string name="env_create_name_hint">Напр.: Работа, Ubuntu, Fedora</string>
+    <string name="env_create_distro_label">Дистрибутив (glibc ARM64 · полная изоляция)</string>
+    <string name="env_create_space_hint">Свободно на диске: %1$s (требуется ~1.0–1.5 ГБ на среду)</string>
+    <string name="env_create_set_primary">Сразу переключиться на эту среду</string>
+
+    <string name="env_config_title">Настройка %1$s</string>
+    <string name="env_config_name_label">Название среды</string>
+    <string name="env_config_storage_label">Монтирование памяти телефона (По умолч.: Выкл)</string>
+    <string name="env_config_storage_off">Выкл</string>
+    <string name="env_config_storage_scoped">Папки</string>
+    <string name="env_config_storage_full">Полный</string>
+    <string name="env_config_storage_restart_hint">Изменения монтирования вступят в силу после перезапуска среды.</string>
+    <string name="env_config_rescue_label">Монтировать другую среду (1 остановленная)</string>
+    <string name="env_config_rescue_none">Нет (полная изоляция)</string>
+    <string name="env_config_rescue_hint">Монтирует остановленную среду в /mnt/taseo-envs/&lt;id&gt; для чтения, копирования или восстановления файлов с ИИ. Блокирует цель во время работы и отключается при остановке.</string>
+    <string name="env_config_rescue_no_stopped">Нет остановленных сред для монтирования.</string>
+
+    <string name="env_storage_risk_title">Предупреждение о безопасности</string>
+    <string name="env_storage_risk_body_scoped">Папки Download, Documents и Taseo будут смонтированы в /mnt/sdcard внутри Linux.\n\n• ИИ-агенты и команды смогут читать, изменять и безвозвратно удалять файлы в этих папках.\n• На Android 11+ требуется доступ ко всем файлам для PRoot.\n• Включайте только при доверии к задачам в этой среде.</string>
+    <string name="env_storage_risk_body_full">ВНИМАНИЕ: Будет смонтирована ВСЯ общая память телефона (/mnt/sdcard)!\n\n• ИИ-агенты и команды получат полный доступ на чтение, запись и удаление фото, загрузок и личных файлов.\n• Ошибочная команда rm -rf может безвозвратно стереть личные данные.\n• На Android 11+ требуется доступ ко всем файлам.</string>
+    <string name="env_storage_risk_checkbox">Я понимаю риски и принимаю полную ответственность</string>
+    <string name="env_storage_risk_confirm">Подтвердить и включить</string>
+    <string name="env_storage_android_version_unsupported">Монтирование общей памяти требует Android 11 или выше.</string>
+
+    <string name="env_restart_prompt_title">Перезапустить среду сейчас?</string>
+    <string name="env_restart_prompt_msg">Настройки сохранены. Перезапустить среду сейчас для применения монтирования?</string>
+    <string name="env_restart_now">Перезапустить</string>
+    <string name="env_restart_later">Позже</string>
+
+    <string name="err_env_locked_by_rescue">Среда сейчас смонтирована в %1$s. Сначала остановите %1$s.</string>
+    <string name="err_low_memory_capacity">Недостаточно свободной ОЗУ (%1$d МБ), активные среды заняты.</string>
+    <string name="err_concurrency_limit_busy">Достигнут лимит активных сред (%1$d), все работающие среды заняты.</string>
+    <string name="err_daemon_exited">Демон Paseo неожиданно завершился (exit=%1$d)</string>
+    <string name="err_daemon_timeout">Превышено время ожидания запуска Paseo (&gt;120с)</string>
+    <string name="err_cannot_delete_last_env">Нельзя удалить последнюю оставшуюся среду.</string>
+    <string name="err_stop_before_delete">Сначала остановите эту среду перед удалением.</string>
+    <string name="err_delete_partial">Не удалось удалить часть файлов. Попробуйте снова.</string>
+    <string name="err_low_disk_space">Недостаточно места: свободно %1$d МБ, требуется минимум 1500 МБ.</string>
+    <string name="msg_env_deleted">Удалено: %1$s</string>
+</resources>

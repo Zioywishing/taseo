@@ -1,0 +1,18 @@
+{
+  "id": "taseo-control",
+  "name": "Taseo Control",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.22.0"
+  },
+  "translations": {
+    "zh-CN": { "name": "Taseo 控制中心" },
+    "ja": { "name": "Taseo コントロール" },
+    "ko": { "name": "Taseo 제어 센터" },
+    "es": { "name": "Control de Taseo" },
+    "fr": { "name": "Contrôle Taseo" },
+    "pt-BR": { "name": "Controle Taseo" },
+    "ru": { "name": "Управление Taseo" },
+    "ar": { "name": "تحكم Taseo" }
+  }
+}

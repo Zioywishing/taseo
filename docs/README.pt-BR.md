@@ -5,7 +5,8 @@
 <h1 align="center">Taseo</h1>
 
 <p align="center">
-  <strong>Estação de trabalho móvel de programação com IA para Android</strong>
+  <strong>Um computador Linux para sua IA. Um espaço para trabalhar com ela. Tudo no seu celular.</strong><br>
+  <em dir="ltr">A Linux computer for your AI. A workspace for you. All on your phone.</em>
 </p>
 
 <p align="center">
@@ -22,77 +23,149 @@
 
 ---
 
-**Taseo** transforma seu celular Android em uma estação de trabalho local com Linux e agentes de programação com IA em um único APK leve (~4 MB) — sem root e sem configuração manual de terminal. Abra o app, adicione sua chave de API, instale seus agentes favoritos e programe de qualquer lugar.
+**Taseo = [PRoot](https://github.com/termux/proot) + [Paseo](https://github.com/getpaseo/paseo)**
 
-## O que você pode fazer com o Taseo
+O Taseo é um aplicativo leve para Android que oferece à sua IA um ambiente Linux próprio no celular. Você escolhe quais agentes de IA instalar e executar.
 
-### Agentes de programação com IA em um toque
-- Instale, ative, atualize e desinstale agentes CLI populares direto no aplicativo, com progresso por etapas e logs em tempo real:
-  - **Pi** (`@earendil-works/pi-coding-agent`)
-  - **Codex** (`@openai/codex`)
-  - **OpenCode** (V2)
-  - **Oh My Pi** (`omp`)
-- As instalações continuam em segundo plano mesmo se você mudar de tela.
-- Precisa de outro agente (como Claude Code ou Gemini CLI)? Basta instalá-lo no seu ambiente Linux ou pedir para um agente existente instalar — o Taseo o detecta automaticamente.
+O Paseo oferece um ambiente de desenvolvimento com agentes (ADE) para conversar e colaborar com diferentes agentes e gerenciar tarefas em uma única interface.
 
-### Gerenciador de múltiplos ambientes Linux
-- Crie e gerencie vários ambientes Linux totalmente isolados no mesmo dispositivo.
-- Escolha entre **10 distribuições ARM64 selecionadas**:
-  - **APT**: Debian 13 (Trixie), Debian 12 (Bookworm), Ubuntu 24.04 LTS (Noble), Ubuntu 26.04 LTS (Resolute), Kali Linux
-  - **DNF**: Fedora Linux (Latest), Rocky Linux 9, AlmaLinux 9
-  - **Pacman / Zypper**: Arch Linux ARM, openSUSE Tumbleweed
-- Execute vários ambientes simultaneamente com limites configuráveis e encerramento automático por inatividade.
-- **Montagem de resgate**: monte um ambiente parado dentro de outro ambiente em execução para inspecionar arquivos, copiar dados ou reparar problemas.
+**O APK tem cerca de 4 MB. Você não precisa de root, de um computador nem de configurar o terminal manualmente.**
 
-### Chaves de API unificadas e descoberta de modelos ao vivo
-- Predefinições rápidas para **DeepSeek**, **OpenAI**, **OpenRouter**, **OpenCode Go** e qualquer **gateway personalizado compatível com OpenAI**.
-- Teste a conectividade, consulte `/models` em tempo real, filtre e copie IDs de modelos, personalize ícones e escolha quais agentes usam cada chave.
+[Baixar a versão mais recente](https://github.com/Zioywishing/taseo/releases/latest)
+
+## Filosofia de design
+
+**Reutilizar o máximo possível e reduzir a manutenção ao mínimo.**
+
+O Linux já conta com um rico ecossistema de software. O Paseo facilita a colaboração com agentes, e os próprios agentes de IA evoluem rapidamente.
+
+O Taseo reúne tudo isso no seu celular Android.
+
+- O **PRoot** permite executar o ambiente Linux.
+- O **Paseo** oferece uma interface única para interagir com os agentes e gerenciá-los.
+- Os **agentes de IA** podem ser instalados e atualizados de forma independente.
+
+Sempre que possível, usamos diretamente as versões publicadas pelos projetos de origem. Evitamos duplicar esforços e manter forks próprios, cuidando apenas das integrações e adaptações necessárias.
+
+**Manter o custo de manutenção baixo é um objetivo do projeto Taseo.**
+
+Queremos que você continue aproveitando os avanços da comunidade de código aberto mesmo que as atualizações do Taseo sejam pouco frequentes.
+
+## Principais recursos
+
+### Gerenciamento de agentes de IA
+
+Instale, ative, atualize e desinstale os principais agentes de IA no próprio aplicativo.
+
+- [Pi](https://github.com/earendil-works/pi)
+- [Codex](https://github.com/openai/codex)
+- [OpenCode](https://github.com/anomalyco/opencode)
+- [Oh My Pi](https://github.com/can1357/oh-my-pi)
+
+Você também pode instalar outros agentes no Linux ou pedir a um agente que faça isso. O Paseo detecta automaticamente os agentes compatíveis.
+
+### Vários ambientes Linux
+
+Crie e execute vários ambientes Linux independentes ao mesmo tempo em um só celular. Escolha entre 10 combinações de distribuições e versões para ARM64.
+
+| Distribuição | Versão |
+| --- | --- |
+| Debian | 12 / 13 |
+| Ubuntu | 24.04 LTS / 26.04 LTS |
+| Kali Linux | Rolling |
+| Fedora | Latest |
+| Rocky Linux | 9 |
+| AlmaLinux | 9 |
+| Arch Linux ARM | Rolling |
+| openSUSE | Tumbleweed |
+
+Defina um limite de ambientes simultâneos, encerre os ociosos automaticamente ou monte um ambiente parado dentro de outro para recuperar arquivos.
+
+### Configuração unificada de APIs
+
+- Use as configurações predefinidas para DeepSeek, OpenAI, OpenRouter e OpenCode Go.
+- Adicione serviços personalizados compatíveis com a OpenAI.
+- Teste conexões e consulte a lista atualizada de modelos.
+- Escolha configurações de API diferentes para cada agente.
 
 ### Acesso opcional ao armazenamento do celular
-- Todo ambiente Linux permanece totalmente isolado por padrão.
-- Quando precisar acessar arquivos do celular (Android 11+), você pode habilitar após confirmação explícita de risco a montagem de pastas selecionadas (`Download`, `Documents`, `Taseo`) ou do armazenamento compartilhado completo em `/mnt/sdcard`.
 
-### Manutenção, logs e suporte multilíngue
-- Acompanhe o espaço ocupado pelo ambiente Linux e o armazenamento livre do dispositivo.
-- Limpeza de cache em um toque, atualização de provedores, logs com segredos ocultados e filtro de erros, atualização do Paseo e reinicialização do motor local.
-- Foco local-first e interface completa em **9 idiomas** (incluindo suporte RTL para árabe).
+Por padrão, o armazenamento compartilhado não é montado. Você pode montar pastas específicas ou todo o armazenamento compartilhado em `/mnt/sdcard` no Linux.
 
-## Requisitos
+### Manutenção dos ambientes
 
-- **Dispositivo**: Android 8.0+ (API 26+), **ARM64 (`arm64-v8a`)**
-- **Armazenamento**: ~1,5 GB livres por ambiente Linux
-- **Rede**: Necessária para a inicialização, instalação de agentes e chamadas às APIs
-- **Opcional**: Android 11+ para habilitar a montagem do armazenamento compartilhado
+- Confira o espaço ocupado pelo Linux e o espaço livre no celular.
+- Limpe os caches do sistema e do npm.
+- Visualize e copie os logs com dados sensíveis ocultos.
+- Atualize o Paseo no aplicativo.
+- Reinicie o mecanismo local com um toque.
+
+### Idiomas
+
+A interface está disponível em inglês, chinês simplificado, japonês, coreano, espanhol, francês, português do Brasil, russo e árabe.
 
 ## Início rápido
 
-1. Baixe e instale o APK mais recente em **GitHub Releases**.
-2. Abra o **Taseo** e aguarde a inicialização automática.
-3. Acesse **Controle Taseo → Chaves de API** e adicione sua chave de provedor de modelos.
-4. Em **Agentes**, instale **Pi**, **Codex**, **OpenCode** ou **Oh My Pi** e comece a programar.
+1. Baixe e instale o APK mais recente em [GitHub Releases](https://github.com/Zioywishing/taseo/releases/latest).
+2. Abra o Taseo e aguarde o fim da configuração inicial.
+3. Instale o agente de IA de sua preferência no Taseo Control.
+4. Configure uma chave de API ou entre com a conta correspondente.
+
+Agora você já pode trabalhar com sua IA.
+
+## Requisitos
+
+| Item | Requisito |
+| --- | --- |
+| Sistema operacional | Android 8.0 ou superior |
+| Arquitetura da CPU | ARM64 (`arm64-v8a`) |
+| Armazenamento | Reserve cerca de 1,5 GB por ambiente Linux |
+| Rede | Necessária para a configuração inicial, a instalação de agentes e o acesso a modelos on-line |
+| Armazenamento compartilhado | Opcional, requer Android 11 ou superior |
+
+O APK contém apenas os componentes básicos. O Taseo baixa o Linux e as ferramentas necessárias durante a configuração inicial.
 
 ## Compilar a partir do código-fonte
 
+Verifique os tipos do plugin incluído.
+
 ```bash
-# 1. Verificar tipos do plugin integrado
 cd plugin
 npm ci
 npm run typecheck
+```
 
-# 2. Compilar APK Debug do Android
+Gere o APK de depuração.
+
+```bash
 cd ../android
 ./gradlew :app:assembleDebug
 ```
 
-Para compilar um APK / AAB Release assinado localmente, copie [android/keystore.properties.example](../android/keystore.properties.example) para `android/keystore.properties` (ignorado pelo Git) e execute:
+Para gerar um APK ou AAB de lançamento assinado, configure a assinatura com base em [keystore.properties.example](../android/keystore.properties.example) e execute o comando a seguir no diretório `android`.
 
 ```bash
-cd android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-Builds automatizados e releases assinados são executados via GitHub Actions ([CI](../.github/workflows/ci.yml) e [Release](../.github/workflows/release.yml)).
+O GitHub Actions automatiza a compilação e a publicação de versões assinadas.
 
-## Avisos de terceiros
+[CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 
-Veja [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) para os componentes incluídos e suas licenças de código aberto.
+## Agradecimentos
+
+O Taseo se apoia em muitos projetos de código aberto. Agradecemos em especial aos seguintes projetos e a todos que contribuem com eles.
+
+- [PRoot](https://github.com/termux/proot)
+- [Paseo](https://github.com/getpaseo/paseo)
+- [Termux](https://github.com/termux)
+- [Node.js](https://github.com/nodejs/node)
+- Comunidades das distribuições Linux e dos agentes de IA
+
+Agradecemos a todos que tornam este projeto possível.
+
+## Licença
+
+O código e a documentação originais do Taseo são distribuídos sob a [licença MIT + NO CLAUDE (MITNC-1.0)](../LICENSE).
+
+Os componentes de terceiros mantêm suas licenças originais. Consulte [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).

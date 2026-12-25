@@ -5,7 +5,7 @@
 <h1 align="center">Taseo</h1>
 
 <p align="center">
-  <strong>Mobile AI Coding Workstation for Android</strong>
+  <strong>A Linux computer for your AI. A workspace for you. All on your phone.</strong>
 </p>
 
 <p align="center">
@@ -22,77 +22,149 @@
 
 ---
 
-**Taseo** turns your Android phone into a standalone local Linux and AI coding workstation in a single lightweight APK (~4 MB) — no root required and no manual terminal setup needed. Open the app, add an API key, install your favorite coding agents, and start building anywhere.
+**Taseo = [PRoot](https://github.com/termux/proot) + [Paseo](https://github.com/getpaseo/paseo)**
 
-## What You Can Do with Taseo
+Taseo is a lightweight Android app that gives your AI its own Linux environment on your phone. Install and run the AI agents you choose.
 
-### One-Tap AI Coding Agents
-- Install, enable, update, and uninstall popular CLI coding agents directly inside the app with live step progress and streaming logs:
-  - **Pi** (`@earendil-works/pi-coding-agent`)
-  - **Codex** (`@openai/codex`)
-  - **OpenCode** (V2)
-  - **Oh My Pi** (`omp`)
-- Installations run in the background, so switching pages won't interrupt them.
-- Need another agent (such as Claude Code or Gemini CLI)? Simply install it inside your Linux workspace or ask an existing agent to install it — Taseo automatically discovers it.
+Paseo provides an agentic development environment (ADE) where you can talk to different agents, work with them, and manage tasks in one interface.
 
-### Multi-Environment Linux Manager
-- Create and manage multiple completely isolated Linux environments on a single device.
-- Choose from **10 curated ARM64 Linux distributions**:
-  - **APT**: Debian 13 (Trixie), Debian 12 (Bookworm), Ubuntu 24.04 LTS (Noble), Ubuntu 26.04 LTS (Resolute), Kali Linux
-  - **DNF**: Fedora Linux (Latest), Rocky Linux 9, AlmaLinux 9
-  - **Pacman / Zypper**: Arch Linux ARM, openSUSE Tumbleweed
-- Run multiple environments concurrently with configurable limits and automatic idle reclamation.
-- **Rescue Mount**: Mount a stopped environment inside another running environment to inspect files, copy data, or repair a broken setup.
+**The APK is about 4 MB. No root, computer, or manual terminal setup required.**
 
-### Unified API Keys & Live Model Discovery
-- Built-in quick presets for **DeepSeek**, **OpenAI**, **OpenRouter**, **OpenCode Go**, plus any **OpenAI-compatible custom gateway**.
-- Test connectivity and fetch live `/models` directly inside the app, search and copy model IDs, customize provider badges/icons, and pick which agents use each key.
+[Download the latest release](https://github.com/Zioywishing/taseo/releases/latest)
 
-### Optional Phone Storage Access
-- Every Linux environment stays completely isolated by default.
-- When you need access to files on your phone (Android 11+), you can opt in after an explicit risk confirmation to mount either selected folders (`Download`, `Documents`, `Taseo`) or full shared storage under `/mnt/sdcard`.
+## Design philosophy
 
-### Maintenance, Logs & Global Support
-- Inspect Linux environment storage usage and remaining phone space at a glance.
-- One-tap cache cleanup, provider refresh, redacted engine logs with error filtering, Paseo upgrades, and local engine restart.
-- Local-first and private by default, with full UI localization in **9 languages** (including RTL support for Arabic).
+**Reuse as much as possible. Keep maintenance to a minimum.**
+
+Linux already has a rich software ecosystem. Paseo makes working with agents easy, and the agents themselves are evolving quickly.
+
+Taseo brings these pieces together on Android.
+
+- **PRoot** runs the Linux environment.
+- **Paseo** gives you one place to interact with and manage your agents.
+- **AI agents** can be installed and updated independently.
+
+We use upstream releases directly wherever possible. We maintain only the integrations and Android adaptations we need, so we can avoid duplicating work or maintaining our own forks.
+
+**Low maintenance is an explicit design goal for Taseo.**
+
+Even if Taseo releases are few and far between, we want you to keep benefiting from the work of the open-source community.
+
+## Features
+
+### AI agent management
+
+Install, enable, update, and uninstall popular agents right in the app.
+
+- [Pi](https://github.com/earendil-works/pi)
+- [Codex](https://github.com/openai/codex)
+- [OpenCode](https://github.com/anomalyco/opencode)
+- [Oh My Pi](https://github.com/can1357/oh-my-pi)
+
+You can also install other agents inside Linux or ask an existing agent to do it for you. Paseo automatically discovers the agents it supports.
+
+### Multiple Linux environments
+
+Create and run several independent Linux environments on one phone. Choose from 10 ARM64 distribution and release combinations.
+
+| Distribution | Release |
+| --- | --- |
+| Debian | 12 / 13 |
+| Ubuntu | 24.04 LTS / 26.04 LTS |
+| Kali Linux | Rolling |
+| Fedora | Latest |
+| Rocky Linux | 9 |
+| AlmaLinux | 9 |
+| Arch Linux ARM | Rolling |
+| openSUSE | Tumbleweed |
+
+Limit how many environments can run at once, stop idle ones automatically, or mount a stopped environment inside another to recover files.
+
+### API settings
+
+- Start with presets for DeepSeek, OpenAI, OpenRouter, and OpenCode Go.
+- Add custom OpenAI-compatible services.
+- Test connections and fetch live model lists.
+- Choose separate API settings for each agent.
+
+### Optional access to phone storage
+
+Shared storage is unmounted by default. You can mount selected folders or all shared storage under `/mnt/sdcard` in Linux.
+
+### Environment maintenance
+
+- Check Linux storage usage and free space on your phone.
+- Clear system and npm caches.
+- View and copy redacted logs.
+- Upgrade Paseo from the app.
+- Restart the local engine with one tap.
+
+### Languages
+
+The interface supports English, Simplified Chinese, Japanese, Korean, Spanish, French, Brazilian Portuguese, Russian, and Arabic.
+
+## Quick start
+
+1. Download and install the latest APK from [GitHub Releases](https://github.com/Zioywishing/taseo/releases/latest).
+2. Open Taseo and let it finish the initial setup.
+3. Install an AI agent from Taseo Control.
+4. Add an API key or sign in with the appropriate account.
+
+You're ready to work with your AI.
 
 ## Requirements
 
-- **Device**: Android 8.0+ (API 26+), **ARM64 (`arm64-v8a`)**
-- **Storage**: ~1.5 GB free space per Linux environment
-- **Network**: Required for initial setup, agent installation, and model API access
-- **Optional**: Android 11+ if you choose to enable phone shared storage mounting
+| Item | Requirement |
+| --- | --- |
+| Operating system | Android 8.0 or later |
+| CPU architecture | ARM64 (`arm64-v8a`) |
+| Storage | Allow about 1.5 GB per Linux environment |
+| Network | Required for initial setup, agent installation, and online model access |
+| Shared storage access | Optional, requires Android 11 or later |
 
-## Quick Start
+The APK contains the core components. Taseo downloads Linux and the tools it needs during setup.
 
-1. Download and install the latest APK from **GitHub Releases**.
-2. Launch **Taseo** and wait for first-time initialization to complete automatically.
-3. Open **Taseo Control → API Keys** to add your model provider key.
-4. Go to **Agents**, tap to install **Pi**, **Codex**, **OpenCode**, or **Oh My Pi**, and start coding.
+## Build from source
 
-## Build from Source
+Type-check the bundled plugin.
 
 ```bash
-# 1. Typecheck the bundled plugin
 cd plugin
 npm ci
 npm run typecheck
+```
 
-# 2. Build Android APKs
+Build a debug APK.
+
+```bash
 cd ../android
 ./gradlew :app:assembleDebug
 ```
 
-To build a signed release APK / AAB locally, copy [android/keystore.properties.example](android/keystore.properties.example) to `android/keystore.properties` (gitignored) and run:
+To build a signed release APK or AAB, use [keystore.properties.example](android/keystore.properties.example) to configure signing, then run the following in the `android` directory.
 
 ```bash
-cd android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-Automated builds and signed releases are handled by GitHub Actions ([CI](.github/workflows/ci.yml) & [Release](.github/workflows/release.yml)).
+GitHub Actions automates builds and signed releases.
 
-## Third-Party Notices
+[CI](.github/workflows/ci.yml) · [Release](.github/workflows/release.yml)
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled components and upstream open-source licenses.
+## Acknowledgments
+
+Taseo builds on the work of many open-source projects. Special thanks to these projects and their contributors.
+
+- [PRoot](https://github.com/termux/proot)
+- [Paseo](https://github.com/getpaseo/paseo)
+- [Termux](https://github.com/termux)
+- [Node.js](https://github.com/nodejs/node)
+- The Linux distribution and AI agent communities
+
+Thank you to everyone who makes this possible.
+
+## License
+
+Taseo's original code and documentation are available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+
+Third-party components retain their original licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

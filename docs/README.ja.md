@@ -5,7 +5,8 @@
 <h1 align="center">Taseo</h1>
 
 <p align="center">
-  <strong>Android 向けモバイル AI コーディングワークステーション</strong>
+  <strong>AI には専用の Linux マシンを。あなたには AI と協働する場所を。すべてをスマートフォンに。</strong><br>
+  <em dir="ltr">A Linux computer for your AI. A workspace for you. All on your phone.</em>
 </p>
 
 <p align="center">
@@ -22,77 +23,149 @@
 
 ---
 
-**Taseo** は、約 4 MB の軽量 APK ひとつで Android スマートフォンを独立したローカル Linux ＆ AI コーディングワークステーションに変えるアプリです。Root 権限や面倒なターミナル構築は不要。アプリを開き、API キーを設定してコーディングエージェントをインストールするだけで、どこでも開発を始められます。
+**Taseo = [PRoot](https://github.com/termux/proot) + [Paseo](https://github.com/getpaseo/paseo)**
+
+Taseo は、スマートフォン上に AI 専用の Linux 環境を用意する軽量な Android アプリです。好きな AI エージェントをインストールして実行できます。
+
+Paseo が提供するエージェント開発環境（ADE）では、さまざまなエージェントとの対話や共同作業、タスクの管理を一つの画面で行えます。
+
+**APK は約 4 MB。Root 権限やパソコン、ターミナルでの手動設定は必要ありません。**
+
+[最新版をダウンロード](https://github.com/Zioywishing/taseo/releases/latest)
+
+## 設計理念
+
+**既存のものを最大限に活用し、保守の手間を最小限に。**
+
+Linux には豊富なソフトウェアがあり、Paseo にはエージェントと協働できる環境があります。AI エージェント自体も急速に進化しています。
+
+Taseo の役割は、これらを Android スマートフォン上で使えるようにすることです。
+
+- **PRoot** が Linux 環境を動かします。
+- **Paseo** がエージェントとの対話と管理のための共通画面を提供します。
+- **AI エージェント** はそれぞれ個別にインストール、更新できます。
+
+できる限り開発元のリリースをそのまま利用し、独自の実装やフォークの保守を避け、必要な統合と Android への対応に絞っています。
+
+**保守コストを低く抑えることは、Taseo の設計目標の一つです。**
+
+Taseo 自体の更新頻度が低くても、オープンソースコミュニティの成果を継続して利用できることを目指しています。
 
 ## 主な機能
 
-### ワンタップで AI コーディングエージェント管理
-- 主要な CLI コーディングエージェントのインストール・有効化・更新・アンインストールを、ステップ進捗とリアルタイムログ付きでアプリ内から実行できます：
-  - **Pi**（`@earendil-works/pi-coding-agent`）
-  - **Codex**（`@openai/codex`）
-  - **OpenCode**（V2）
-  - **Oh My Pi**（`omp`）
-- インストールはバックグラウンドで継続されるため、画面を切り替えても中断されません。
-- Claude Code や Gemini CLI など他のエージェントを使いたい場合も、Linux 環境内にインストールするだけで自動的に検出されます。
+### AI エージェントの管理
 
-### マルチ Linux 環境マネージャー
-- 1 台の端末上で、完全に隔離された複数の Linux 環境を作成・切り替えできます。
-- **10 種類の厳選 ARM64 Linux ディストリビューション** に対応：
-  - **APT**：Debian 13 (Trixie)、Debian 12 (Bookworm)、Ubuntu 24.04 LTS (Noble)、Ubuntu 26.04 LTS (Resolute)、Kali Linux
-  - **DNF**：Fedora Linux (Latest)、Rocky Linux 9、AlmaLinux 9
-  - **Pacman / Zypper**：Arch Linux ARM、openSUSE Tumbleweed
-- 同時起動数の上限設定やアイドル時の自動回収ポリシーに対応。
-- **レスキューマウント**：停止中の環境を稼働中の別環境へマウントし、ファイルの閲覧・コピーや環境修復を行えます。
+主要な AI エージェントのインストール、有効化、更新、アンインストールをアプリ内で行えます。
 
-### 統合 API キー管理 ＆ ライブモデル取得
-- **DeepSeek**、**OpenAI**、**OpenRouter**、**OpenCode Go** のプリセットに加え、任意の **OpenAI 互換カスタムゲートウェイ** に対応。
-- アプリ内で接続テストと `/models` のリアルタイム取得、モデル ID の検索・コピー、アイコンのカスタマイズ、適用先エージェントの選択が可能です。
+- [Pi](https://github.com/earendil-works/pi)
+- [Codex](https://github.com/openai/codex)
+- [OpenCode](https://github.com/anomalyco/opencode)
+- [Oh My Pi](https://github.com/can1357/oh-my-pi)
 
-### 任意の端末ストレージアクセス（デフォルト無効）
-- 各 Linux 環境はデフォルトで完全に隔離されています。
-- 端末のファイルを扱いたい場合（Android 11 以上）は、明示的なリスク確認のうえ、限定フォルダー（`Download`、`Documents`、`Taseo`）または共有ストレージ全体を `/mnt/sdcard` にマウントできます。
+別のエージェントを Linux 環境に自分でインストールしたり、既存のエージェントに依頼したりすることもできます。Paseo が対応するエージェントを自動検出します。
 
-### メンテナンス・ログ・多言語対応
-- Linux 環境の使用容量と端末の空き容量をひと目で確認可能。
-- キャッシュ一括削除、プロバイダー再検出、マスク済みエンジンログの閲覧・コピー、Paseo アップグレード、ローカルエンジン再起動に対応。
-- ローカルファースト設計で、**9 言語**（アラビア語 RTL 含む）の UI に完全対応しています。
+### 複数の Linux 環境
 
-## 動作要件
+1 台のスマートフォンで独立した複数の Linux 環境を作成し、同時に実行できます。ARM64 向けのディストリビューションとバージョンの組み合わせは 10 種類です。
 
-- **端末**：Android 8.0 以上（API 26+）、**ARM64（`arm64-v8a`）**
-- **空き容量**：Linux 環境 1 つあたり約 1.5 GB 以上
-- **ネットワーク**：初回セットアップ、エージェント導入、モデル API 利用時に必要
-- **任意**：端末共有ストレージのマウントには Android 11 以上が必要
+| ディストリビューション | バージョン |
+| --- | --- |
+| Debian | 12 / 13 |
+| Ubuntu | 24.04 LTS / 26.04 LTS |
+| Kali Linux | Rolling |
+| Fedora | Latest |
+| Rocky Linux | 9 |
+| AlmaLinux | 9 |
+| Arch Linux ARM | Rolling |
+| openSUSE | Tumbleweed |
+
+同時実行数の制限、アイドル状態の環境の自動停止、復旧のための別環境へのマウントに対応しています。
+
+### API 設定の一元管理
+
+- DeepSeek、OpenAI、OpenRouter、OpenCode Go のプリセットを利用できます。
+- 任意の OpenAI 互換サービスを追加できます。
+- 接続をテストし、最新のモデル一覧を取得できます。
+- エージェントごとに API 設定を選べます。
+
+### スマートフォンのストレージへのアクセス（任意）
+
+初期設定では共有ストレージをマウントしません。必要に応じて指定したフォルダーまたは共有ストレージ全体を Linux の `/mnt/sdcard` にマウントできます。
+
+### 環境の管理とメンテナンス
+
+- Linux 環境の使用容量と端末の空き容量を確認。
+- システムと npm のキャッシュを削除。
+- 機密情報をマスクしたログを表示、コピー。
+- アプリ内で Paseo を更新。
+- ワンタップでローカルエンジンを再起動。
+
+### 対応言語
+
+英語、簡体字中国語、日本語、韓国語、スペイン語、フランス語、ポルトガル語（ブラジル）、ロシア語、アラビア語に対応しています。
 
 ## クイックスタート
 
-1. **GitHub Releases** から最新の APK をダウンロードしてインストールします。
-2. **Taseo** を起動し、初回の自動セットアップが完了するまで待ちます。
-3. **Taseo コントロール → API キー** からモデルプロバイダーのキーを追加します。
-4. **エージェント** から **Pi**・**Codex**・**OpenCode**・**Oh My Pi** をインストールして開発を始めましょう。
+1. [GitHub Releases](https://github.com/Zioywishing/taseo/releases/latest) から最新版の APK をダウンロードしてインストールします。
+2. Taseo を開き、初期設定の完了を待ちます。
+3. Taseo Control から好きな AI エージェントをインストールします。
+4. API キーを設定するか、対応するアカウントで認証します。
 
-## ソースからビルド
+これで AI との共同作業を始められます。
+
+## 動作要件
+
+| 項目 | 要件 |
+| --- | --- |
+| OS | Android 8.0 以上 |
+| CPU | ARM64（`arm64-v8a`） |
+| 空き容量 | Linux 環境ごとに約 1.5 GB を推奨 |
+| ネットワーク | 初期設定、エージェントのインストール、オンラインモデルの利用時に必要 |
+| 共有ストレージのマウント | 任意、Android 11 以上 |
+
+APK には基本コンポーネントのみが含まれます。Linux 環境と必要なツールは初期設定時にダウンロードされます。
+
+## ソースからのビルド
+
+同梱プラグインの型をチェックします。
 
 ```bash
-# 1. 内蔵プラグインの型チェック
 cd plugin
 npm ci
 npm run typecheck
+```
 
-# 2. Android Debug APK をビルド
+デバッグ用 APK をビルドします。
+
+```bash
 cd ../android
 ./gradlew :app:assembleDebug
 ```
 
-署名済み Release APK / AAB をローカルでビルドする場合は、[android/keystore.properties.example](../android/keystore.properties.example) を `android/keystore.properties` にコピーして設定したうえで実行します：
+署名付きのリリース用 APK または AAB をビルドする場合は、[keystore.properties.example](../android/keystore.properties.example) を参考に署名を設定し、`android` ディレクトリで以下を実行します。
 
 ```bash
-cd android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-自動ビルドおよび署名済みリリースは GitHub Actions（[CI](../.github/workflows/ci.yml) / [Release](../.github/workflows/release.yml)）で実行されます。
+GitHub Actions でビルドと署名付きリリースを自動化しています。
 
-## サードパーティライセンス
+[CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 
-バンドルされたコンポーネントとライセンス一覧は [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) をご覧ください。
+## 謝辞
+
+Taseo は多くのオープンソースプロジェクトに支えられています。特に以下のプロジェクトと貢献者の皆さまに感謝します。
+
+- [PRoot](https://github.com/termux/proot)
+- [Paseo](https://github.com/getpaseo/paseo)
+- [Termux](https://github.com/termux)
+- [Node.js](https://github.com/nodejs/node)
+- 各 Linux ディストリビューションと AI エージェントのコミュニティ
+
+このプロジェクトを支えてくださるすべての方に感謝します。
+
+## ライセンス
+
+Taseo 独自のコードとドキュメントには [MIT + NO CLAUDE License（MITNC-1.0）](../LICENSE) が適用されます。
+
+第三者のコンポーネントにはそれぞれのライセンスが適用されます。詳細は [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) をご覧ください。

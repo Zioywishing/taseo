@@ -148,7 +148,7 @@ Pour générer un APK ou un AAB de production signé, configurez la signature en
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-GitHub Actions automatise la compilation et la publication des versions signées.
+Sur `main`, GitHub Actions exécute uniquement les vérifications. Seule la branche `release` produit les APK et AAB signés. Pour publier une version sur GitHub, poussez sur cette branche les modifications Android, du plugin ou de l’environnement d’exécution avec un nouveau `versionName`. Si seul le README change, les deux workflows sont ignorés.
 
 [CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 

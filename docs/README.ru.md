@@ -148,7 +148,7 @@ cd ../android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-Сборка и публикация подписанных выпусков автоматизированы с помощью GitHub Actions.
+В ветке `main` GitHub Actions выполняет только проверки. Подписанные APK и AAB собираются только в ветке `release`. Чтобы опубликовать релиз на GitHub, отправьте в неё изменения Android, плагина или среды выполнения с новым `versionName`. Если изменился только README, оба процесса пропускаются.
 
 [CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 

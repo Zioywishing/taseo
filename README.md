@@ -147,7 +147,7 @@ To build a signed release APK or AAB, use [keystore.properties.example](android/
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-GitHub Actions automates builds and signed releases.
+GitHub Actions runs checks on `main`. Only `release` builds signed APKs and AABs. Push Android, plugin, or runtime changes there with a new `versionName` to publish a GitHub Release. README-only changes skip both workflows.
 
 [CI](.github/workflows/ci.yml) · [Release](.github/workflows/release.yml)
 

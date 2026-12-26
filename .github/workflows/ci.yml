@@ -1,17 +1,19 @@
 name: CI
 
 on:
-  # plugin/OVERVIEW.md ships in the APK, so only ignore Markdown at the root.
+  # Keep checking plugin/OVERVIEW.md because it ships in the APK.
   push:
     branches: [main]
     paths-ignore:
       - '*.md'
+      - '**/README*.md'
       - 'docs/**'
       - 'LICENSE'
   pull_request:
     branches: [main]
     paths-ignore:
       - '*.md'
+      - '**/README*.md'
       - 'docs/**'
       - 'LICENSE'
   workflow_dispatch:
@@ -47,8 +49,8 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
-  android-build:
-    name: Android Build & Verify
+  android-check:
+    name: Android Unit Tests & Translations
     runs-on: ubuntu-latest
     needs: [plugin-check]
     steps:
@@ -69,67 +71,6 @@ jobs:
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
-      - name: Verify plugin i18n and build Debug APK
+      - name: Check plugin translations and run Android unit tests
         working-directory: android
-        run: ./gradlew :app:verifyPluginI18n :app:testDebugUnitTest :app:assembleDebug --stacktrace
-
-      - name: Decode release keystore (when signing secrets are configured)
-        id: keystore
-        env:
-          TASEO_KEYSTORE_BASE64: ${{ secrets.TASEO_KEYSTORE_BASE64 }}
-          TASEO_KEYSTORE_PASSWORD: ${{ secrets.TASEO_KEYSTORE_PASSWORD }}
-          TASEO_KEY_ALIAS: ${{ secrets.TASEO_KEY_ALIAS }}
-          TASEO_KEY_PASSWORD: ${{ secrets.TASEO_KEY_PASSWORD }}
-        run: |
-          if [ -n "$TASEO_KEYSTORE_BASE64" ] && [ -n "$TASEO_KEYSTORE_PASSWORD" ] && [ -n "$TASEO_KEY_ALIAS" ] && [ -n "$TASEO_KEY_PASSWORD" ]; then
-            KEYSTORE_FILE="$RUNNER_TEMP/taseo-release.p12"
-            printf '%s' "$TASEO_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
-            chmod 600 "$KEYSTORE_FILE"
-            echo "signed=true" >> "$GITHUB_OUTPUT"
-            echo "path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
-          else
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            echo "Signing secrets not configured; building unsigned release APK for verification only."
-          fi
-
-      - name: Build Release APK & AAB
-        working-directory: android
-        env:
-          TASEO_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
-          TASEO_KEYSTORE_PASSWORD: ${{ secrets.TASEO_KEYSTORE_PASSWORD }}
-          TASEO_KEY_ALIAS: ${{ secrets.TASEO_KEY_ALIAS }}
-          TASEO_KEY_PASSWORD: ${{ secrets.TASEO_KEY_PASSWORD }}
-        run: |
-          if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
-            ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace
-          else
-            ./gradlew :app:assembleRelease --stacktrace
-          fi
-
-      - name: Verify Release APK & AAB signatures
-        if: steps.keystore.outputs.signed == 'true'
-        run: |
-          APKSIGNER="$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
-          "$APKSIGNER" verify --verbose --print-certs android/app/build/outputs/apk/release/app-release.apk
-          jarsigner -verify -verbose:summary android/app/build/outputs/bundle/release/app-release.aab
-
-      - name: Cleanup temporary keystore
-        if: always()
-        run: rm -f "$RUNNER_TEMP/taseo-release.p12"
-
-      - name: Upload Debug APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: taseo-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          retention-days: 14
-
-      - name: Upload Signed Release APK & AAB artifacts
-        if: steps.keystore.outputs.signed == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: taseo-release-signed
-          path: |
-            android/app/build/outputs/apk/release/app-release.apk
-            android/app/build/outputs/bundle/release/app-release.aab
-          retention-days: 14
+        run: ./gradlew :app:verifyPluginI18n :app:testDebugUnitTest --stacktrace

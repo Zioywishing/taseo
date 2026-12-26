@@ -148,7 +148,7 @@ cd ../android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-项目已配置 GitHub Actions 自动构建与签名发布流程。
+GitHub Actions 在 `main` 上只做检查。仅 `release` 分支构建签名 APK 和 AAB。将 Android、插件或运行时的改动连同新的 `versionName` 推送到该分支，即可自动发布 GitHub Release。只改 README 会跳过这两个工作流。
 
 [CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 

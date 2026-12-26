@@ -148,7 +148,7 @@ cd ../android
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-GitHub Actions로 빌드와 서명된 릴리스 배포를 자동화합니다.
+GitHub Actions는 `main`에서 검사만 실행합니다. 서명된 APK와 AAB는 `release` 브랜치에서만 빌드합니다. Android, 플러그인 또는 런타임 변경 사항을 새 `versionName`과 함께 이 브랜치에 푸시하면 GitHub Release가 게시됩니다. README만 변경하면 두 워크플로 모두 건너뜁니다.
 
 [CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 

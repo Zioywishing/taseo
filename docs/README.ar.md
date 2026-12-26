@@ -166,7 +166,7 @@ cd ../android
 
 <div dir="rtl">
 
-تتولى GitHub Actions أتمتة البناء ونشر الإصدارات الموقّعة.
+تُجري GitHub Actions الفحوصات فقط على فرع `main`. يقتصر إنشاء ملفات APK وAAB الموقّعة على فرع `release`. لنشر إصدار على GitHub، ادفع تغييرات Android أو الإضافة أو بيئة التشغيل إلى هذا الفرع مع قيمة جديدة لـ `versionName`. إذا اقتصر التغيير على README، فلن يعمل أيّ من مساري العمل.
 
 [CI](../.github/workflows/ci.yml) · [Release](../.github/workflows/release.yml)
 

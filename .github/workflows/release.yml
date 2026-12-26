@@ -2,19 +2,13 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [release]
+    paths:
+      - 'android/**'
+      - 'plugin/**'
+      - 'runtime/**'
+      - '!**/README*.md'
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag name (e.g. v0.4.1; defaults to v<versionName>)"
-        required: false
-        type: string
-      prerelease:
-        description: "Mark as GitHub prerelease"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: write
@@ -26,6 +20,8 @@ concurrency:
 jobs:
   release:
     name: Build & Publish Signed Release
+    # Manual runs must use the same branch as automatic releases.
+    if: github.ref == 'refs/heads/release'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -55,8 +51,8 @@ jobs:
         with:
           gradle-home-cache-cleanup: true
 
-      - name: Resolve release tag & validate signing secrets
-        id: meta
+      - name: Prepare release signing key
+        id: signing
         env:
           TASEO_KEYSTORE_BASE64: ${{ secrets.TASEO_KEYSTORE_BASE64 }}
           TASEO_KEYSTORE_PASSWORD: ${{ secrets.TASEO_KEYSTORE_PASSWORD }}
@@ -68,26 +64,10 @@ jobs:
             exit 1
           fi
 
-          if [ "${{ github.event_name }}" = "push" ]; then
-            TAG="${{ github.ref_name }}"
-          elif [ -n "${{ inputs.tag }}" ]; then
-            TAG="${{ inputs.tag }}"
-          else
-            VER="$(grep -oE 'versionName\s*=.*"[0-9]+\.[0-9]+\.[0-9]+[^"]*"' android/app/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+[^"]*' | head -n 1)"
-            TAG="v${VER:-0.0.0}"
-          fi
-
-          IS_PRE="false"
-          if [ "${{ inputs.prerelease }}" = "true" ] || [[ "$TAG" == *-* ]]; then
-            IS_PRE="true"
-          fi
-
+          umask 077
           KEYSTORE_FILE="$RUNNER_TEMP/taseo-release.p12"
           printf '%s' "$TASEO_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
-          chmod 600 "$KEYSTORE_FILE"
 
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$IS_PRE" >> "$GITHUB_OUTPUT"
           echo "keystore=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
 
       - name: Ensure gradlew is executable
@@ -96,7 +76,7 @@ jobs:
       - name: Build Signed Release APK & AAB
         working-directory: android
         env:
-          TASEO_KEYSTORE_PATH: ${{ steps.meta.outputs.keystore }}
+          TASEO_KEYSTORE_PATH: ${{ steps.signing.outputs.keystore }}
           TASEO_KEYSTORE_PASSWORD: ${{ secrets.TASEO_KEYSTORE_PASSWORD }}
           TASEO_KEY_ALIAS: ${{ secrets.TASEO_KEY_ALIAS }}
           TASEO_KEY_PASSWORD: ${{ secrets.TASEO_KEY_PASSWORD }}
@@ -109,8 +89,12 @@ jobs:
           jarsigner -verify -verbose:summary android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Prepare release assets & SHA-256 checksums
+        id: assets
         run: |
-          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="$(jq -er '.elements[0].versionName' android/app/build/outputs/apk/release/output-metadata.json)"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::Invalid release version"; exit 1; }
+          TAG="v$VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           mkdir -p release-assets
           cp android/app/build/outputs/apk/release/app-release.apk "release-assets/taseo-${TAG}-arm64-v8a.apk"
           cp android/app/build/outputs/bundle/release/app-release.aab "release-assets/taseo-${TAG}-arm64-v8a.aab"
@@ -124,18 +108,26 @@ jobs:
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: taseo-${{ steps.meta.outputs.tag }}
+          name: taseo-${{ steps.assets.outputs.tag }}
           path: release-assets/*
           retention-days: 30
 
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.meta.outputs.tag }}
-          name: Taseo ${{ steps.meta.outputs.tag }}
-          prerelease: ${{ steps.meta.outputs.prerelease == 'true' }}
-          generate_release_notes: true
-          files: |
-            release-assets/*.apk
-            release-assets/*.aab
-            release-assets/SHA256SUMS.txt
+      - name: Publish a new version from this release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.assets.outputs.tag }}
+        run: |
+          existing="$(git ls-remote --tags origin "refs/tags/$TAG")"
+          if [[ -n "$existing" ]]; then
+            echo "::notice::Tag $TAG already exists. Keeping the original release. New builds are available as workflow artifacts."
+            exit 0
+          fi
+
+          args=(--target "$GITHUB_SHA" --title "Taseo $TAG" --generate-notes)
+          if [[ "$TAG" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          if [[ -f "docs/releases/$TAG.md" ]]; then
+            args+=(--notes-file "docs/releases/$TAG.md")
+          fi
+          gh release create "$TAG" "${args[@]}" release-assets/*

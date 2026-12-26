@@ -32,6 +32,9 @@ android {
 
     defaultConfig {
         applicationId = "com.miaospring.taseo"
+        if (providers.gradleProperty("accessLab").isPresent) {
+            testInstrumentationRunner = "com.miaospring.taseo.AccessProbe"
+        }
         if (providers.gradleProperty("migrationLab").isPresent) {
             testInstrumentationRunner = "com.miaospring.taseo.MigrationProbe"
         }
@@ -68,6 +71,7 @@ android {
     buildTypes {
         debug {
             if (providers.gradleProperty("migrationLab").isPresent) applicationIdSuffix = ".migrationlab"
+            if (providers.gradleProperty("accessLab").isPresent) applicationIdSuffix = ".accesslab"
         }
         release {
             isMinifyEnabled = false

@@ -124,4 +124,13 @@
     <string name="err_delete_partial">일부 파일을 삭제하지 못했습니다. 다시 시도해 주세요.</string>
     <string name="err_low_disk_space">저장 공간 부족: %1$d MB 남음 (최소 1500 MB 필요).</string>
     <string name="msg_env_deleted">%1$s 삭제 완료</string>
+    <string name="access_from">%1$s에서 다른 환경에 접근</string>
+    <string name="access_hint">이 환경의 모든 프로세스가 정지 시까지 권한을 공유합니다. 명령은 SSH를 사용하세요. MCP는 개인 파일을 읽을 수 있으며 대상이 정지된 경우 쓸 수 있습니다. 신뢰하는 환경만 허용하고 에이전트 세션을 다시 여세요.</string>
+    <string name="access_failed">접근 실패. 대상 환경을 확인하거나 MCP를 사용하세요.</string>
+    <string-array name="access_modes">
+        <item>끔</item>
+        <item>SSH · 전체 셸 권한</item>
+        <item>MCP · 읽기</item>
+        <item>MCP · 읽기 및 쓰기</item>
+    </string-array>
 </resources>

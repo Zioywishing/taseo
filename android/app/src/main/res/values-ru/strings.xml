@@ -124,4 +124,13 @@
     <string name="err_delete_partial">Не удалось удалить часть файлов. Попробуйте снова.</string>
     <string name="err_low_disk_space">Недостаточно места: свободно %1$d МБ, требуется минимум 1500 МБ.</string>
     <string name="msg_env_deleted">Удалено: %1$s</string>
+    <string name="access_from">Доступ из %1$s</string>
+    <string name="access_hint">Разрешение действует для всех процессов этой среды до её остановки. Для команд используйте SSH. MCP может читать личные файлы и изменять файлы остановленной среды. Доверяйте доступ только проверенным средам. Откройте сеанс агента заново для загрузки MCP.</string>
+    <string name="access_failed">Нет доступа. Проверьте целевую среду или попробуйте MCP.</string>
+    <string-array name="access_modes">
+        <item>Выкл.</item>
+        <item>SSH · полный доступ к оболочке</item>
+        <item>MCP · чтение</item>
+        <item>MCP · чтение и запись</item>
+    </string-array>
 </resources>

@@ -71,7 +71,7 @@ object BootstrapManager {
     private val _states = MutableStateFlow<Map<String, BootstrapState>>(emptyMap())
     val states: StateFlow<Map<String, BootstrapState>> = _states.asStateFlow()
 
-    private fun mutexFor(envId: String): Mutex = envMutexes.computeIfAbsent(envId) { Mutex() }
+    internal fun mutexFor(envId: String): Mutex = envMutexes.computeIfAbsent(envId) { Mutex() }
 
     fun getState(envId: String): BootstrapState =
         stateMap[envId] ?: BootstrapState(envId = envId)
@@ -186,13 +186,15 @@ object BootstrapManager {
                     val existing = config.isStageDone("2_extract") || config.hasGuestShell() ||
                         File(config.rootfsDir, "root/.paseo").exists()
                     if (existing) {
-                        migrateLinks(appContext, config)
+                        // A live SSH listener already completed migration before entering this root.
+                        if (!EnvironmentAccess.hasSsh(envId)) migrateLinks(appContext, config)
                         check(config.hasGuestShell()) { "Missing guest shell. Existing environment preserved." }
                         if (!config.isStageDone("2_extract")) config.markStageDone("2_extract", "recovered")
                     }
                     syncAssets(appContext, config)
 
                     if (!existing) {
+                        check(!EnvironmentAccess.hasSsh(envId))
                         updateStage(
                             envId,
                             1,
@@ -441,9 +443,10 @@ object BootstrapManager {
             withContext(Dispatchers.IO) {
                 DaemonService.stopEnvSync(appContext, envId, markUserStopped = false)
                 val config = RuntimeConfig(appContext, env)
+                EnvironmentAccess.closeTarget(envId)
                 appendLog(envId, "[reset] Clearing rootfs for ${env.name}...")
                 if (!RootfsExtractor.deleteRecursivelySafe(config.rootfsDir)) return@withContext false
-                LinkMigration(config.rootfsDir, config.stateDir).reset()
+                config.links().reset()
                 RootfsExtractor.deleteRecursivelySafe(config.stagingRootfsDir)
                 config.clearAllStages()
                 EnvironmentStore.updateEnv(appContext, envId) { it.copy(cachedSizeMb = 0L) }
@@ -473,6 +476,7 @@ object BootstrapManager {
                 if (DaemonService.isEnvProcessAlive(envId)) {
                     return@withContext false to appContext.getString(R.string.err_stop_before_delete)
                 }
+                EnvironmentAccess.closeTarget(envId)
                 val deleted = if (env.layout == EnvLayout.ISOLATED) {
                     RootfsExtractor.deleteRecursivelySafe(config.baseDir)
                 } else {

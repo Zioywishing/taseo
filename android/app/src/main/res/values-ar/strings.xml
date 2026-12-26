@@ -124,4 +124,13 @@
     <string name="err_delete_partial">تعذر حذف بعض الملفات. حاول مجددًا.</string>
     <string name="err_low_disk_space">مساحة التخزين غير كافية: المتاح %1$d ميجابايت والمطلوب 1500 ميجابايت على الأقل.</string>
     <string name="msg_env_deleted">تم حذف %1$s</string>
+    <string name="access_from">الوصول من %1$s</string>
+    <string name="access_hint">تشترك جميع عمليات هذه البيئة في الإذن حتى تتوقف. استخدم SSH للأوامر. يمكن لـ MCP قراءة الملفات الخاصة وتعديل بيئة متوقفة. امنح الإذن للبيئات الموثوقة فقط. أعد فتح جلسة الوكيل لتحميل MCP.</string>
+    <string name="access_failed">تعذر الوصول. تحقق من البيئة أو جرّب MCP.</string>
+    <string-array name="access_modes">
+        <item>إيقاف</item>
+        <item>SSH · وصول كامل لسطر الأوامر</item>
+        <item>MCP · قراءة الملفات</item>
+        <item>MCP · قراءة وكتابة الملفات</item>
+    </string-array>
 </resources>

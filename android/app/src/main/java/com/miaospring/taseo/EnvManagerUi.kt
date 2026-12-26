@@ -513,8 +513,68 @@ class EnvManagerController(
             }
 
             card.addView(actionRow)
+            if (inst != null && isRunning && snap.envs.size > 1) {
+                card.addView(createPillButton(activity.getString(R.string.access_from, env.name), "#192B36", "#7DD3FC") {
+                    accessDialog(inst, snap.envs.filter { it.id != env.id })
+                }.apply { maxLines = 2 }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+            }
             container.addView(card)
         }
+    }
+
+    private fun accessDialog(source: RunningEnvInstance, targets: List<EnvRecord>) {
+        val modes = EnvironmentAccess.Mode.entries
+        val labels = activity.resources.getStringArray(R.array.access_modes)
+        val layout = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+            addView(TextView(activity).apply {
+                setText(R.string.access_hint)
+                setTextColor(Color.LTGRAY)
+                setPadding(0, 0, 0, dp(10))
+            })
+        }
+        for (target in targets) {
+            val id = target.id
+            val button = createPillButton("", "#242832", "#F5F6FA") {}
+            fun refresh() {
+                val mode = EnvironmentAccess.mode(source, id)
+                val command = if (mode == EnvironmentAccess.Mode.SSH) "\ntaseo-ssh $id" else ""
+                button.text = "${target.name} · $id\n${labels[mode.ordinal]}$command"
+                button.isEnabled = true
+            }
+            refresh()
+            button.setOnClickListener {
+                val current = EnvironmentAccess.mode(source, id)
+                var selected = current
+                AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle("${source.envName} → ${target.name} · $id")
+                    .setSingleChoiceItems(labels, current.ordinal) { _, i -> selected = modes[i] }
+                    .setNegativeButton(R.string.btn_cancel, null)
+                    .setPositiveButton(R.string.btn_save) { _, _ ->
+                        if (current != selected) {
+                            button.isEnabled = false
+                            activity.lifecycleScope.launch {
+                                val result = runCatching {
+                                    withContext(Dispatchers.IO) {
+                                        EnvironmentAccess.configure(activity.applicationContext, source, id, selected)
+                                    }
+                                }
+                                refresh()
+                                if (result.isFailure) {
+                                    Toast.makeText(activity, R.string.access_failed, Toast.LENGTH_LONG).show()
+                                }
+                            }
+                        }
+                    }.show()
+            }
+            layout.addView(button, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        }
+        AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(activity.getString(R.string.access_from, source.envName))
+            .setView(ScrollView(activity).apply { addView(layout) })
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun showCreateEnvDialog() {
@@ -665,7 +725,6 @@ class EnvManagerController(
 
     fun showEnvConfigDialog(initialEnv: EnvRecord) {
         val env = EnvironmentStore.getEnv(activity, initialEnv.id) ?: return
-        val snap = EnvironmentStore.ensureLoaded(activity)
         val runningIds = DaemonService.runningEnvs.value.keys
         val isRunning = env.id in runningIds
 

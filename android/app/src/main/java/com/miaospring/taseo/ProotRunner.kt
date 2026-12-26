@@ -55,7 +55,8 @@ class ProotRunner(
     private fun buildCommand(
         guestCommand: String,
         extraEnv: Map<String, String> = emptyMap(),
-        enableOptionalMounts: Boolean = true
+        enableOptionalMounts: Boolean = true,
+        sshServer: File? = null
     ): ProcessBuilder {
         config.ensureBaseDirs()
 
@@ -64,9 +65,10 @@ class ProotRunner(
         val mountPointRelDirs = mutableListOf<String>()
         hostBinds.forEach { (_, guestPath) -> mountPointRelDirs.add(guestPath.trimStart('/')) }
 
+        if (enableOptionalMounts || sshServer != null) mountPointRelDirs.add("opt/taseo-access")
         ensureGuestMountPoints(mountPointRelDirs)
         FakeProcGenerator.ensureFakeProcFiles(config.fakeProcDir)
-        FakeProcGenerator.writeResolvConf(context, config.rootfsDir)
+        if (sshServer == null) FakeProcGenerator.writeResolvConf(context, config.rootfsDir)
 
         val prootBin = config.prootBin
         val loaderBin = config.prootLoaderBin
@@ -91,6 +93,11 @@ class ProotRunner(
             "-b", "${config.scriptsDir.absolutePath}:/opt/taseo-scripts"
         )
 
+        if (enableOptionalMounts || sshServer != null) {
+            val access = sshServer ?: config.accessDir
+            args.addAll(listOf("-b", "${access.absolutePath}:/opt/taseo-access",
+                "-b", "${config.sshBinary.absolutePath}:/opt/taseo-dropbear"))
+        }
         hostBinds.forEach { (hostDir, guestPath) ->
             args.add("-b")
             args.add("${hostDir.absolutePath}:$guestPath")
@@ -136,6 +143,16 @@ class ProotRunner(
                 remove("PROOT_NO_SECCOMP")
             }
         }
+    }
+
+    fun startSsh(directory: File, port: Int): Process {
+        val dir = "/opt/taseo-access"
+        return buildCommand(
+            // PRoot kills all descendants when this shell exits. EOF also revokes
+            // the grant if Android kills Taseo without a lifecycle callback.
+            "/opt/taseo-dropbear dropbear -F -m -p 127.0.0.1:$port -P $dir/pid -D $dir -r $dir/host </dev/null & read -r stop",
+            enableOptionalMounts = false, sshServer = directory
+        ).start()
     }
 
     fun runBlocking(

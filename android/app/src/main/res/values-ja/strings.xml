@@ -124,4 +124,13 @@
     <string name="err_delete_partial">一部のファイルを削除できませんでした。再度お試しください。</string>
     <string name="err_low_disk_space">空き容量不足: 現在 %1$d MB（最低 1500 MB 必要）。</string>
     <string name="msg_env_deleted">%1$s を削除しました</string>
+    <string name="access_from">%1$s からのアクセス</string>
+    <string name="access_hint">権限はこの環境の全プロセスに適用され、停止時に失効します。コマンドには SSH を使用してください。MCP は機密ファイルも読めます。書き込みには対象の停止が必要です。信頼できる環境のみ許可し、エージェントのセッションを開き直してください。</string>
+    <string name="access_failed">アクセスできません。対象を確認するか MCP をお試しください。</string>
+    <string-array name="access_modes">
+        <item>オフ</item>
+        <item>SSH · シェルの全権限</item>
+        <item>MCP · 読み取り</item>
+        <item>MCP · 読み書き</item>
+    </string-array>
 </resources>

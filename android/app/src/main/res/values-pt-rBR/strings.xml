@@ -124,4 +124,13 @@
     <string name="err_delete_partial">Alguns arquivos não puderam ser removidos. Tente novamente.</string>
     <string name="err_low_disk_space">Espaço insuficiente: %1$d MB disponíveis, mínimo de 1500 MB necessário.</string>
     <string name="msg_env_deleted">%1$s excluído</string>
+    <string name="access_from">Acesso de %1$s</string>
+    <string name="access_hint">Todos os processos deste ambiente recebem acesso até que ele pare. Use SSH para comandos. O MCP pode ler arquivos privados e alterar um ambiente parado. Autorize apenas ambientes confiáveis. Reabra a sessão do agente para carregar o MCP.</string>
+    <string name="access_failed">Falha de acesso. Confira o destino ou tente o MCP.</string>
+    <string-array name="access_modes">
+        <item>Desativado</item>
+        <item>SSH · acesso completo ao shell</item>
+        <item>MCP · leitura</item>
+        <item>MCP · leitura e gravação</item>
+    </string-array>
 </resources>

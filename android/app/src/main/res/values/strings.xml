@@ -124,4 +124,13 @@
     <string name="err_delete_partial">Some files could not be removed. Please try again.</string>
     <string name="err_low_disk_space">Insufficient storage: %1$d MB available, at least 1500 MB required.</string>
     <string name="msg_env_deleted">Deleted %1$s</string>
+    <string name="access_from">Access from %1$s</string>
+    <string name="access_hint">All processes in this environment share the grant until it stops. Use SSH for commands. MCP can read private files or change a stopped environment. Only grant access to trusted environments. Reopen the agent session to load MCP.</string>
+    <string name="access_failed">Access failed. Check the target or try MCP file access.</string>
+    <string-array name="access_modes">
+        <item>Off</item>
+        <item>SSH · full shell access</item>
+        <item>MCP · read files</item>
+        <item>MCP · read and write files</item>
+    </string-array>
 </resources>

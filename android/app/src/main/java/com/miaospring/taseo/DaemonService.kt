@@ -270,6 +270,7 @@ class DaemonService : Service() {
         fun stopEnvSync(context: Context, envId: String, markUserStopped: Boolean = true) {
             val appCtx = context.applicationContext
             val inst = runningMap.remove(envId)
+            if (inst != null) EnvironmentAccess.closeSource(inst)
             currentService?.detachEnvWatcher(envId)
             synchronized(coordinationLock) {
                 if (inst != null) reservedPorts.remove(inst.port)
@@ -342,6 +343,7 @@ class DaemonService : Service() {
 
             val loadedPlugins = AtomicInteger(0)
             val proc = try {
+                EnvironmentAccess.prepare(config)
                 runner.startLongRunning(
                     guestCommand = "/bin/sh /opt/taseo-scripts/start-daemon.sh",
                     extraEnv = mapOf(
@@ -640,6 +642,7 @@ class DaemonService : Service() {
             Log.w(TAG, "FileObserver startWatching failed for $envId: ${e.message}")
         }
 
+        dir.list()?.filter(EnvironmentAccess.request::matches)?.forEach { onPaseoDirEvent(envId, inst, it) }
         // Consume any pending action written just before observer attached
         consumePendingAction(envId, inst)
 
@@ -653,6 +656,7 @@ class DaemonService : Service() {
             val current = runningMap[envId]
             if (current === inst && runningMap.remove(envId, inst)) {
                 Log.w(TAG, "Environment $envId exited unexpectedly")
+                EnvironmentAccess.closeSource(inst)
                 detachEnvWatcher(envId)
                 synchronized(coordinationLock) { reservedPorts.remove(inst.port) }
                 publishRunningSnapshot()
@@ -676,6 +680,10 @@ class DaemonService : Service() {
     }
 
     private fun onPaseoDirEvent(envId: String, inst: RunningEnvInstance, fileName: String?) {
+        if (fileName != null && EnvironmentAccess.request.matches(fileName)) {
+            serviceScope.launch { EnvironmentAccess.onRequest(applicationContext, inst, fileName) }
+            return
+        }
         when (fileName) {
             "taseo-control.action" -> consumePendingAction(envId, inst)
             "taseo-idle.json" -> {

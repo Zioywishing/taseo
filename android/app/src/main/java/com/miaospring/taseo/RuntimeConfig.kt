@@ -62,6 +62,9 @@ class RuntimeConfig(
     val stateDir: File = File(baseDir, "state")
     val fakeProcDir: File = File(baseDir, "fake-proc")
     val scriptsDir: File = File(baseDir, "scripts")
+    // Credentials are scoped to the lifetime of the source daemon.
+    val accessDir = File(baseDir, "access")
+    val sshBinary get() = File(nativeLibDir, "libtaseo-ssh.so")
     val pluginDir: File = File(baseDir, "plugin")
     val shmDir: File = File(baseDir, "shm")
     val prootTmpDir: File = File(baseDir, "proot-tmp")

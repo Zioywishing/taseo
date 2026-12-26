@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { PluginServerContext } from "@getpaseo/plugin/server";
 import {
   capturePaseoForIdleProbe,
@@ -46,6 +47,22 @@ import {
 } from "./shared/contracts";
 
 export default function contribute(server: PluginServerContext) {
+  const stopSessions = server.addHook("agent.open.before", async ({ request }) => {
+    const hostId = process.env.TASEO_RUN_ID;
+    if (!hostId || !request.capabilities.mcpServers || request.mcpServers.taseo ||
+        request.purpose !== "interactive" || request.background ||
+        !existsSync("/opt/taseo-access/enabled")) return;
+    return {
+      ...request,
+      mcpServers: {
+        ...request.mcpServers,
+        taseo: {
+          type: "stdio" as const, command: "/opt/node/bin/node",
+          args: ["/opt/taseo-plugin/server/taseo.mjs", "/root/.paseo", hostId],
+        },
+      },
+    };
+  });
   setJobLifecycleListener(() => {
     noteJobStateChanged();
   });
@@ -166,6 +183,7 @@ export default function contribute(server: PluginServerContext) {
   // Publish this launch's first status only after all hooks and RPCs are registered.
   startIdleStatusPublisher();
   return () => {
+    stopSessions();
     setJobLifecycleListener(null);
     stopAgentClose();
     stopTurnAfter();

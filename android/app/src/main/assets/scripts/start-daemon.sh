@@ -9,7 +9,7 @@ export PASEO_RELAY_ENABLED="false"
 export PASEO_VOICE_MODE_ENABLED="false"
 export PASEO_DICTATION_ENABLED="false"
 export PASEO_CORS_ORIGINS="${PASEO_CORS_ORIGINS:-http://127.0.0.1:6767,http://localhost:6767}"
-export PATH="/opt/node/bin:/root/.local/bin:/root/.opencode/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+export PATH="/opt/node/bin:/root/.local/bin:/root/.opencode/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/taseo-scripts"
 export npm_config_registry="${TASEO_NPM_REGISTRY:-https://registry.npmmirror.com}"
 
 mkdir -p /root/.paseo /root/workspace

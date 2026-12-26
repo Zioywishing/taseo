@@ -84,10 +84,8 @@
     <string name="env_status_starting">起動中 %1$d%%</string>
     <string name="env_status_error">エラー</string>
     <string name="env_status_stopped">停止中</string>
-    <string name="env_status_locked_by">%1$s にマウント中</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (限定)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (全体)</string>
-    <string name="env_badge_rescue">📂 マウント環境: %1$s</string>
     <string name="env_size_unknown">未初期化</string>
 
     <string name="env_create_title">Linux 環境を作成</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">限定フォルダ</string>
     <string name="env_config_storage_full">全体</string>
     <string name="env_config_storage_restart_hint">マウント設定の変更は環境を再起動すると反映されます。</string>
-    <string name="env_config_rescue_label">他の環境をマウント（停止中の環境 1 件）</string>
-    <string name="env_config_rescue_none">なし（完全隔離）</string>
-    <string name="env_config_rescue_hint">停止中の環境を /mnt/taseo-envs/&lt;id&gt; にマウントし、AI からのファイル参照・コピーや修復に利用できます。稼働中は対象をロックし、停止時に自動解除されます。</string>
-    <string name="env_config_rescue_no_stopped">マウント可能な停止中の環境がありません。</string>
 
     <string name="env_storage_risk_title">セキュリティリスク警告</string>
     <string name="env_storage_risk_body_scoped">端末の Download、Documents、Taseo フォルダをこの Linux 環境の /mnt/sdcard にマウントします。\n\n• AI エージェントやシェルコマンドは対象フォルダ内のファイルを読み書き・完全削除できます。\n• Android 11 以降では全ファイルアクセス権限の許可が必要です。\n• 実行するタスクを信頼できる場合のみ有効にしてください。</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">今すぐ再起動</string>
     <string name="env_restart_later">後で</string>
 
-    <string name="err_env_locked_by_rescue">この環境は %1$s にマウント中です。先に %1$s を停止してください。</string>
     <string name="err_low_memory_capacity">空きメモリ不足 (%1$d MB) のため起動できません。実行中の環境は処理中です。</string>
     <string name="err_concurrency_limit_busy">同時稼働上限 (%1$d) に達しており、実行中の環境はすべて処理中です。</string>
     <string name="err_daemon_exited">Paseo デーモンが予期せず終了しました (exit=%1$d)</string>

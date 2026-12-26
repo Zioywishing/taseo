@@ -32,11 +32,13 @@ android {
 
     defaultConfig {
         applicationId = "com.miaospring.taseo"
-        testInstrumentationRunner = "com.miaospring.taseo.MigrationProbe"
+        if (providers.gradleProperty("migrationLab").isPresent) {
+            testInstrumentationRunner = "com.miaospring.taseo.MigrationProbe"
+        }
         minSdk = 26
         targetSdk = 34
-        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 7
-        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.3"
+        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 8
+        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.5.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

@@ -959,25 +959,18 @@ function EnvironmentTab({
           </View>
           <StatusPill
             theme={theme}
-            label={env?.hostStorageMode === "off" && !env?.rescueTargetEnvId ? t("env.isolatedBadge") : t("status.active")}
+            label={env?.hostStorageMode === "off" ? t("env.isolatedBadge") : t("status.active")}
             tone={env?.hostStorageMode === "full" ? "danger" : env?.hostStorageMode === "scoped" ? "warning" : "success"}
           />
         </View>
 
-        {env && (env.hostStorageMode !== "off" || env.rescueTargetEnvId) ? (
+        {env && env.hostStorageMode !== "off" ? (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
             {env.hostStorageMode === "scoped" ? (
               <StatusPill theme={theme} label={t("env.storageScopedBadge")} tone="warning" />
             ) : null}
             {env.hostStorageMode === "full" ? (
               <StatusPill theme={theme} label={t("env.storageFullBadge")} tone="danger" />
-            ) : null}
-            {env.rescueTargetEnvId ? (
-              <StatusPill
-                theme={theme}
-                label={t("env.mountedEnvBadge", { id: env.rescueTargetEnvId })}
-                tone="accent"
-              />
             ) : null}
           </View>
         ) : null}

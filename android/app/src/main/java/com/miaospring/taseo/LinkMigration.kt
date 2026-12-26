@@ -88,12 +88,13 @@ internal class LinkMigration(
     private fun relative(target: String): String? =
         prefixes.firstOrNull { target.startsWith(it) }?.let { target.substring(it.length) }
 
-    private fun inside(rel: String): File {
+    private fun inside(rel: String, allowMissingParent: Boolean = false): File? {
         val components = rel.split('/')
         check(components.first() != STORE && components.none { it.isEmpty() || it == "." || it == ".." })
         var dir = root
         for (component in components.dropLast(1)) {
             dir = File(dir, component)
+            if (allowMissingParent && Files.notExists(dir.toPath(), NOFOLLOW_LINKS)) return null
             check(Files.isDirectory(dir.toPath(), NOFOLLOW_LINKS)) { "Unsafe PRoot link parent" }
         }
         return File(dir, components.last())
@@ -125,11 +126,11 @@ internal class LinkMigration(
         })
         val occupied = mutableSetOf<String>()
         return aliases.toSortedMap().mapNotNull { (old, refs) ->
-            val mid = inside(checkNotNull(relative(old)))
+            val mid = inside(checkNotNull(relative(old)), allowMissingParent = true)
             // A prior package replacement can already have lost its backing.
             // Do not invent contents or lock the user out of their other files.
-            val payload = mid.link()
-            if (payload == null) {
+            val payload = mid?.link()
+            if (mid == null || payload == null) {
                 progress("unavailable", refs.size, 0)
                 return@mapNotNull null
             }
@@ -144,7 +145,7 @@ internal class LinkMigration(
             }
             check(data.regular()) { "Unsafe PRoot link data" }
             var g = Group(old, suffix, refs.sorted(), digest(data))
-            // A later rescue session may reuse a source name that has already moved.
+            // An older installation may reuse a source name that has already moved.
             while (true) {
                 val dst = destination(g)
                 if (!dst.present() && !File(dst.path + suffix).present() && occupied.add(dst.name)) break
@@ -179,7 +180,7 @@ internal class LinkMigration(
     private fun source(g: Group): File {
         check(middle.matches(File(g.old).name) && counter.matches(g.suffix))
         check(g.refs.isNotEmpty() && g.suffix.drop(1).toInt() == g.refs.size)
-        return inside(checkNotNull(relative(g.old)))
+        return checkNotNull(inside(checkNotNull(relative(g.old))))
     }
 
     private fun prepare(g: Group) {
@@ -208,7 +209,7 @@ internal class LinkMigration(
     private fun swap(g: Group) {
         val dst = destination(g)
         for (ref in g.refs) {
-            val alias = inside(ref)
+            val alias = checkNotNull(inside(ref))
             if (alias.link() == dst.path) continue
             check(alias.link() == g.old) { "PRoot link changed during migration" }
             Files.deleteIfExists(part.toPath())
@@ -221,7 +222,7 @@ internal class LinkMigration(
         val dst = destination(g)
         val data = File(dst.path + g.suffix)
         check(data.regular() && digest(data) == g.hash && dst.link() == data.path)
-        check(g.refs.all { inside(it).link() == dst.path })
+        check(g.refs.all { inside(it)?.link() == dst.path })
     }
 
     private fun cleanup(g: Group) {
@@ -239,11 +240,6 @@ internal class LinkMigration(
     }
 
     private fun pending() = journal.present() || committed.present()
-
-    fun invalidate() {
-        check(!pending()) { "Resume the interrupted link migration before mounting this environment" }
-        if (Files.deleteIfExists(marker.toPath())) state.syncDir()
-    }
 
     fun reset() {
         listOf(part, journal, committed, marker).forEach { Files.deleteIfExists(it.toPath()) }

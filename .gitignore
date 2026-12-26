@@ -33,3 +33,11 @@ design/icons/
 .env
 .env.*
 *.secret
+
+# Shared worktree with the deferred runtime branch
+runtime/.gradle/
+runtime/.kotlin/
+runtime/build/
+runtime/node_modules/
+runtime/dist/
+runtime/local.properties

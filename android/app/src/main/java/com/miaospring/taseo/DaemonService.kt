@@ -36,7 +36,6 @@ import java.net.Socket
 import java.net.URL
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 data class RunningEnvInstance(
@@ -49,7 +48,6 @@ data class RunningEnvInstance(
     val runId: String,
     val process: Process,
     val config: RuntimeConfig,
-    val rescueTargetEnvId: String?,
     val startedAtElapsedMs: Long,
     val startedAtWallMs: Long,
     @Volatile var lastActiveElapsedMs: Long,
@@ -118,10 +116,16 @@ class DaemonService : Service() {
         }
 
         /** Blocking IO health check (MUST be called off Android main thread). */
-        fun isEnvRunningAndHealthy(envId: String): Boolean {
-            val inst = runningMap[envId] ?: return false
-            if (!inst.process.isAlive) return false
-            return probeHealth(inst.port) && probeWebSocketReady(inst.port)
+        fun isEnvRunningAndHealthy(envId: String) = healthyInstance(envId) != null
+
+        fun healthyInstance(envId: String, retry: Boolean = false): RunningEnvInstance? {
+            val inst = runningMap[envId] ?: return null
+            // Recheck a transient failure before stopping a live guest for bootstrap.
+            repeat(if (retry) 2 else 1) {
+                if (!inst.process.isAlive || runningMap[envId] !== inst) return null
+                if (probeHealth(inst.port) && probeWebSocketReady(inst.port)) return inst
+            }
+            return null
         }
 
         fun startServiceIntent(context: Context) {
@@ -203,7 +207,6 @@ class DaemonService : Service() {
 
         /**
          * Ensures capacity before starting [targetEnvId]:
-         * - Rejects if target is currently rescue-locked by another running env.
          * - If at concurrency cap, auto-reclaims the LRU non-primary IDLE env.
          * - If all running envs are BUSY/UNKNOWN, throws [CapacityBlockedException] so user chooses.
          */
@@ -213,13 +216,6 @@ class DaemonService : Service() {
             val runningIds = runningMap.keys.toSet()
 
             if (targetEnvId in runningIds) return
-
-            val rescuer = EnvironmentStore.findRescuerOf(appCtx, targetEnvId, runningIds)
-            if (rescuer != null) {
-                throw IllegalStateException(
-                    appCtx.getString(R.string.err_env_locked_by_rescue, rescuer.name)
-                )
-            }
 
             // Check memory headroom when launching a 2nd+ environment
             if (runningMap.isNotEmpty()) {
@@ -251,12 +247,11 @@ class DaemonService : Service() {
 
         private fun tryReclaimOneIdleEnv(context: Context, excludeEnvId: String): Boolean {
             val snap = EnvironmentStore.ensureLoaded(context)
-            // Never auto-reclaim primary environment or any env mounting another env
+            // Never auto-reclaim the primary environment
             val candidates = runningMap.values
                 .filter {
                     it.envId != excludeEnvId &&
-                        it.envId != snap.primaryEnvId &&
-                        it.rescueTargetEnvId == null
+                        it.envId != snap.primaryEnvId
                 }
                 .sortedBy { it.lastActiveElapsedMs }
 
@@ -282,10 +277,6 @@ class DaemonService : Service() {
             if (inst != null) {
                 val runner = ProotRunner(appCtx, inst.config)
                 runner.stopProcessGracefully(inst.process, inst.config.daemonPidFile)
-                // Release single-session rescue mount cleanly when stopping a rescuer env
-                if (inst.rescueTargetEnvId != null) {
-                    EnvironmentStore.updateEnv(appCtx, envId) { it.copy(rescueTargetEnvId = null) }
-                }
             }
             if (markUserStopped) {
                 EnvironmentStore.updateEnv(appCtx, envId) { it.copy(desiredRunning = false) }
@@ -320,24 +311,6 @@ class DaemonService : Service() {
 
             ensureCapacityOrReclaim(appCtx, envId)
 
-            // Validate rescue target (if enabled on this env) is strictly stopped & not locked
-            val rescueTargetId = config.env.rescueTargetEnvId
-            var rescueTargetCfg: RuntimeConfig? = null
-            if (rescueTargetId != null) {
-                if (rescueTargetId == envId || runningMap.containsKey(rescueTargetId)) {
-                    // Clear stale rescue target if already running or self
-                    EnvironmentStore.updateEnv(appCtx, envId) { it.copy(rescueTargetEnvId = null) }
-                } else {
-                    val targetEnv = EnvironmentStore.getEnv(appCtx, rescueTargetId)
-                    val existingRescuer = EnvironmentStore.findRescuerOf(appCtx, rescueTargetId, runningMap.keys)
-                    if (targetEnv != null && existingRescuer == null) {
-                        rescueTargetCfg = RuntimeConfig(appCtx, targetEnv)
-                    } else {
-                        EnvironmentStore.updateEnv(appCtx, envId) { it.copy(rescueTargetEnvId = null) }
-                    }
-                }
-            }
-
             try {
                 PaseoPidLock.recover(config.paseoHomeDir)?.let { backup ->
                     BootstrapManager.appendLog(envId, "[daemon] PID reused by another app. Saved stale lock as ${backup.name}")
@@ -360,7 +333,7 @@ class DaemonService : Service() {
 
             startServiceIntent(appCtx)
 
-            val runner = ProotRunner(appCtx, config, rescueTargetCfg)
+            val runner = ProotRunner(appCtx, config)
             val runId = UUID.randomUUID().toString().replace("-", "").take(16)
             val bootWallMs = System.currentTimeMillis()
             // Clear stale idle snapshot from any previous boot BEFORE launching the new daemon
@@ -368,7 +341,6 @@ class DaemonService : Service() {
             BootstrapManager.appendLog(envId, "[daemon] Starting Paseo (127.0.0.1:$port, env=${config.env.name}, id=$envId)...")
 
             val loadedPlugins = AtomicInteger(0)
-            val taseoPluginLoaded = AtomicBoolean(false)
             val proc = try {
                 runner.startLongRunning(
                     guestCommand = "/bin/sh /opt/taseo-scripts/start-daemon.sh",
@@ -387,9 +359,6 @@ class DaemonService : Service() {
                         val count = loadedPlugins.incrementAndGet()
                         val pct = (92 + (count * 7 / 22)).coerceIn(92, 99)
                         onDetail(appCtx.getString(R.string.boot_loading_plugins, count), pct)
-                        if (redacted.contains("\"pluginId\":\"${RuntimeConfig.PLUGIN_ID}\"")) {
-                            taseoPluginLoaded.set(true)
-                        }
                     }
                 }
             } catch (e: Throwable) {
@@ -424,7 +393,7 @@ class DaemonService : Service() {
                 }
                 if (verifiedServerId != null) {
                     val waitedForPluginMs = System.currentTimeMillis() - wsReadyAtMs
-                    val pluginReady = taseoPluginLoaded.get() && readIdleSnapshot(config).let {
+                    val pluginReady = readIdleSnapshot(config).let {
                         it.fresh && it.runId == runId
                     }
                     if (!pluginReady && waitedForPluginMs < 15_000L) {
@@ -454,7 +423,6 @@ class DaemonService : Service() {
                         runId = runId,
                         process = proc,
                         config = config,
-                        rescueTargetEnvId = rescueTargetCfg?.env?.id,
                         startedAtElapsedMs = nowElapsed,
                         startedAtWallMs = bootWallMs,
                         lastActiveElapsedMs = nowElapsed
@@ -687,9 +655,6 @@ class DaemonService : Service() {
                 Log.w(TAG, "Environment $envId exited unexpectedly")
                 detachEnvWatcher(envId)
                 synchronized(coordinationLock) { reservedPorts.remove(inst.port) }
-                if (inst.rescueTargetEnvId != null) {
-                    EnvironmentStore.updateEnv(applicationContext, envId) { it.copy(rescueTargetEnvId = null) }
-                }
                 publishRunningSnapshot()
                 updateOrStopForeground(applicationContext)
             }
@@ -770,7 +735,7 @@ class DaemonService : Service() {
                         val thresholdMs = curSnap.policy.idleReclaimMinutes * 60_000L
                         for (inst in runningMap.values.toList()) {
                             val isPrimary = inst.envId == curSnap.primaryEnvId
-                            if (!isPrimary && inst.rescueTargetEnvId == null && (nowElapsed - inst.lastActiveElapsedMs) >= thresholdMs) {
+                            if (!isPrimary && (nowElapsed - inst.lastActiveElapsedMs) >= thresholdMs) {
                                 val idleSnap = readIdleSnapshot(inst.config, inst)
                                 // Never reclaim an environment with open terminal sessions
                                 if (idleSnap.state == EnvIdleState.IDLE && !idleSnap.hasOpenTerminals) {

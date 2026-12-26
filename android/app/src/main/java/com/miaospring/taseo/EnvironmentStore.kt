@@ -47,7 +47,6 @@ data class EnvRecord(
     val distroId: String,
     val layout: EnvLayout,
     val hostStorageMode: HostStorageMode = HostStorageMode.OFF,
-    val rescueTargetEnvId: String? = null,
     val preferredPort: Int? = null,
     /** Tracks whether user wants this environment running; prevents auto-restart after explicit Stop. */
     val desiredRunning: Boolean = true,
@@ -131,7 +130,6 @@ object EnvironmentStore {
             distroId = DistroCatalog.DEFAULT_DISTRO_ID,
             layout = if (isLegacy) EnvLayout.LEGACY else EnvLayout.ISOLATED,
             hostStorageMode = HostStorageMode.OFF,
-            rescueTargetEnvId = null,
             preferredPort = RuntimeConfig.DAEMON_PORT_MIN,
             desiredRunning = true
         )
@@ -178,7 +176,6 @@ object EnvironmentStore {
         name: String,
         distroId: String,
         hostStorageMode: HostStorageMode = HostStorageMode.OFF,
-        rescueTargetEnvId: String? = null
     ): EnvRecord {
         synchronized(lock) {
             val snap = ensureLoaded(context)
@@ -188,9 +185,6 @@ object EnvironmentStore {
             val nextPort = (RuntimeConfig.DAEMON_PORT_MIN..RuntimeConfig.DAEMON_PORT_MAX)
                 .firstOrNull { it !in usedPorts }
 
-            val safeRescueTarget = rescueTargetEnvId?.takeIf { target ->
-                target != id && snap.envs.any { it.id == target }
-            }
             val cleanName = name.trim().ifEmpty { distro.shortName }.take(40)
             val record = EnvRecord(
                 id = id,
@@ -198,7 +192,6 @@ object EnvironmentStore {
                 distroId = distro.id,
                 layout = EnvLayout.ISOLATED,
                 hostStorageMode = hostStorageMode,
-                rescueTargetEnvId = safeRescueTarget,
                 preferredPort = nextPort,
                 desiredRunning = true,
                 createdAtMs = System.currentTimeMillis(),
@@ -261,23 +254,13 @@ object EnvironmentStore {
         synchronized(lock) {
             val snap = ensureLoaded(context)
             if (snap.envs.size <= 1) return false // Always keep at least one env slot
-            val nextList = snap.envs.filterNot { it.id == envId }.map {
-                if (it.rescueTargetEnvId == envId) it.copy(rescueTargetEnvId = null) else it
-            }
+            val nextList = snap.envs.filterNot { it.id == envId }
             if (nextList.size == snap.envs.size) return false
             val nextPrimary = if (snap.primaryEnvId == envId) nextList.first().id else snap.primaryEnvId
             val updated = snap.copy(primaryEnvId = nextPrimary, envs = nextList)
             saveLocked(context, updated)
             _snapshot.value = updated
             return true
-        }
-    }
-
-    /** Returns the running env currently holding a rescue lock on [targetEnvId], if any. */
-    fun findRescuerOf(context: Context, targetEnvId: String, runningIds: Set<String>): EnvRecord? {
-        val snap = ensureLoaded(context)
-        return snap.envs.firstOrNull {
-            it.id != targetEnvId && it.id in runningIds && it.rescueTargetEnvId == targetEnvId
         }
     }
 
@@ -335,7 +318,6 @@ object EnvironmentStore {
                         distroId = item.optString("distroId", DistroCatalog.DEFAULT_DISTRO_ID),
                         layout = EnvLayout.fromWire(item.optString("layout", "isolated")),
                         hostStorageMode = HostStorageMode.fromWire(item.optString("hostStorageMode", "off")),
-                        rescueTargetEnvId = item.optString("rescueTargetEnvId", "").takeIf { it.isNotBlank() },
                         preferredPort = if (item.has("preferredPort") && !item.isNull("preferredPort")) {
                             item.optInt("preferredPort")
                         } else null,
@@ -376,7 +358,6 @@ object EnvironmentStore {
                         put("distroId", env.distroId)
                         put("layout", env.layout.wire)
                         put("hostStorageMode", env.hostStorageMode.wire)
-                        if (env.rescueTargetEnvId != null) put("rescueTargetEnvId", env.rescueTargetEnvId)
                         if (env.preferredPort != null) put("preferredPort", env.preferredPort)
                         put("desiredRunning", env.desiredRunning)
                         put("createdAtMs", env.createdAtMs)

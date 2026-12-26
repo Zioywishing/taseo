@@ -261,7 +261,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Top Brand Row + Always-Reachable Environments Manager Button (Rescue Escape Hatch!)
+        // Top Brand Row + Always-Reachable Environments Manager Button
         val brandRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL

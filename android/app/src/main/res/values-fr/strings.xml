@@ -84,10 +84,8 @@
     <string name="env_status_starting">Démarrage %1$d%%</string>
     <string name="env_status_error">Erreur</string>
     <string name="env_status_stopped">Arrêté</string>
-    <string name="env_status_locked_by">Monté par %1$s</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Limité)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (Complet)</string>
-    <string name="env_badge_rescue">📂 Env monté : %1$s</string>
     <string name="env_size_unknown">Non initialisé</string>
 
     <string name="env_create_title">Créer un environnement Linux</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">Dossiers</string>
     <string name="env_config_storage_full">Complet</string>
     <string name="env_config_storage_restart_hint">Les modifications de montage prennent effet après redémarrage.</string>
-    <string name="env_config_rescue_label">Monter un autre environnement (1 arrêté)</string>
-    <string name="env_config_rescue_none">Aucun (isolation totale)</string>
-    <string name="env_config_rescue_hint">Monte un environnement arrêté sous /mnt/taseo-envs/&lt;id&gt; pour lire, copier ou réparer ses fichiers avec l\'IA. Verrouille la cible pendant l\'exécution et démonte à l\'arrêt.</string>
-    <string name="env_config_rescue_no_stopped">Aucun environnement arrêté disponible.</string>
 
     <string name="env_storage_risk_title">Avertissement de sécurité</string>
     <string name="env_storage_risk_body_scoped">Vous allez monter les dossiers Download, Documents et Taseo du téléphone dans /mnt/sdcard.\n\n• Les agents IA et commandes pourront lire, modifier et supprimer définitivement les fichiers de ces dossiers.\n• Android 11+ nécessite l\'autorisation d\'accès à tous les fichiers pour PRoot.\n• N\'activez cette option que si vous faites confiance aux tâches exécutées.</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">Redémarrer</string>
     <string name="env_restart_later">Plus tard</string>
 
-    <string name="err_env_locked_by_rescue">Cet environnement est monté par %1$s. Arrêtez d\'abord %1$s.</string>
     <string name="err_low_memory_capacity">Mémoire libre insuffisante (%1$d Mo) et environnements actifs occupés.</string>
     <string name="err_concurrency_limit_busy">Limite de concurrence (%1$d) atteinte et tous les environnements actifs sont occupés.</string>
     <string name="err_daemon_exited">Le démon Paseo s\'est arrêté de manière inattendue (exit=%1$d)</string>

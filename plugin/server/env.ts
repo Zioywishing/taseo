@@ -441,7 +441,6 @@ export async function getEnvStatus(): Promise<EnvStatus> {
     envName: process.env.TASEO_ENV_NAME || "Taseo",
     distroId: process.env.TASEO_DISTRO_ID || "debian-trixie",
     hostStorageMode: parseHostStorageMode(process.env.TASEO_HOST_STORAGE_MODE),
-    rescueTargetEnvId: process.env.TASEO_RESCUE_TARGET?.trim() || null,
     debianVersion: readOsPrettyName(),
     nodeVersion: process.version,
     npmVersion: versions.npmVersion,

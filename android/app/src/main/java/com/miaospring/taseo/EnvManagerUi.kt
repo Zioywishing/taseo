@@ -38,7 +38,7 @@ import java.util.Locale
 
 /**
  * Native Android Environment Manager UI for Taseo v0.4.
- * Runs in the Android host shell so users can ALWAYS create, start, stop, rescue, configure,
+ * Runs in the Android host shell so users can ALWAYS create, start, stop, configure,
  * or delete Linux environments even when the primary Linux rootfs/daemon cannot boot.
  */
 class EnvManagerController(
@@ -299,14 +299,12 @@ class EnvManagerController(
         container.addView(policyCard)
 
         // Environment Cards
-        val runningIds = running.keys
         for (env in snap.envs) {
             val inst = running[env.id]
             val boot = boots[env.id]
             val isPrimary = env.id == snap.primaryEnvId
             val isRunning = inst != null && inst.process.isAlive
             val isBooting = boot?.isRunning == true
-            val rescuer = EnvironmentStore.findRescuerOf(activity, env.id, runningIds)
             val distro = DistroCatalog.find(env.distroId)
 
             val card = LinearLayout(activity).apply {
@@ -368,7 +366,6 @@ class EnvManagerController(
                 isRunning && isPrimary -> activity.getString(R.string.env_status_primary_running) to "#10B981"
                 isRunning -> activity.getString(R.string.env_status_bg_running) to "#38BDF8"
                 isBooting -> activity.getString(R.string.env_status_starting, boot?.progressPercent ?: 0) to "#F59E0B"
-                rescuer != null -> activity.getString(R.string.env_status_locked_by, rescuer.name) to "#F97316"
                 boot?.errorMessage != null -> activity.getString(R.string.env_status_error) to "#EF4444"
                 else -> activity.getString(R.string.env_status_stopped) to "#6B7280"
             }
@@ -385,16 +382,12 @@ class EnvManagerController(
             headerRow.addView(statusBadge)
             card.addView(headerRow)
 
-            // Safety Badges (Host Storage Mount / Rescue Mount)
+            // Safety Badges (Host Storage Mount)
             val badges = mutableListOf<Pair<String, String>>()
             if (env.hostStorageMode == HostStorageMode.SCOPED) {
                 badges.add(activity.getString(R.string.env_badge_storage_scoped) to "#F59E0B")
             } else if (env.hostStorageMode == HostStorageMode.FULL) {
                 badges.add(activity.getString(R.string.env_badge_storage_full) to "#EF4444")
-            }
-            if (env.rescueTargetEnvId != null) {
-                val targetName = snap.envs.firstOrNull { it.id == env.rescueTargetEnvId }?.name ?: env.rescueTargetEnvId
-                badges.add(activity.getString(R.string.env_badge_rescue, targetName) to "#38BDF8")
             }
             if (badges.isNotEmpty()) {
                 val badgeRow = LinearLayout(activity).apply {
@@ -475,14 +468,12 @@ class EnvManagerController(
                     }.apply { marginEndDp(6) }
                 )
             } else if (!isBooting) {
-                val startDisabled = rescuer != null
                 actionRow.addView(
                     createPillButton(
                         text = activity.getString(R.string.btn_start_env),
-                        bgHex = if (startDisabled) "#1C1F26" else "#10B981",
-                        fgHex = if (startDisabled) "#6B7280" else "#07130E",
-                        bold = !startDisabled,
-                        enabled = !startDisabled
+                        bgHex = "#10B981",
+                        fgHex = "#07130E",
+                        bold = true
                     ) {
                         onStartEnv(env.id, false)
                     }.apply { marginEndDp(6) }
@@ -499,7 +490,7 @@ class EnvManagerController(
                 }.apply { marginEndDp(6) }
             )
 
-            if (!isRunning && !isBooting && snap.envs.size > 1 && rescuer == null) {
+            if (!isRunning && !isBooting && snap.envs.size > 1) {
                 actionRow.addView(
                     createPillButton(
                         text = activity.getString(R.string.btn_delete),
@@ -509,7 +500,7 @@ class EnvManagerController(
                         confirmDeleteEnv(env)
                     }
                 )
-            } else if (!isRunning && !isBooting && boot?.errorMessage != null && rescuer == null) {
+            } else if (!isRunning && !isBooting && boot?.errorMessage != null) {
                 actionRow.addView(
                     createPillButton(
                         text = activity.getString(R.string.btn_reset_env),
@@ -529,14 +520,6 @@ class EnvManagerController(
     private fun showCreateEnvDialog() {
         var selectedDistro = DistroCatalog.ALL.first()
         var selectedStorage = HostStorageMode.OFF
-        var selectedRescueId: String? = null
-
-        val snap = EnvironmentStore.ensureLoaded(activity)
-        val runningIds = DaemonService.runningEnvs.value.keys
-        val stoppedCandidates = snap.envs.filter {
-            it.id !in runningIds && EnvironmentStore.findRescuerOf(activity, it.id, runningIds) == null
-        }
-
         val scroll = ScrollView(activity)
         val col = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -646,43 +629,6 @@ class EnvManagerController(
         col.addView(storageBtnRow)
         col.addView(storageSummaryTv)
 
-        // Optional Rescue Mount (only stopped targets)
-        if (stoppedCandidates.isNotEmpty()) {
-            col.addView(TextView(activity).apply {
-                text = activity.getString(R.string.env_config_rescue_label)
-                setTextColor(Color.WHITE)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                typeface = Typeface.DEFAULT_BOLD
-                setPadding(0, dp(14), 0, dp(4))
-            })
-            val rescueGroup = RadioGroup(activity)
-            val noneRb = RadioButton(activity).apply {
-                id = View.generateViewId()
-                text = activity.getString(R.string.env_config_rescue_none)
-                setTextColor(Color.parseColor("#E5E7EB"))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                buttonTintList = ColorStateList.valueOf(Color.parseColor("#38BDF8"))
-            }
-            rescueGroup.addView(noneRb)
-            rescueGroup.check(noneRb.id)
-            val rescueMap = mutableMapOf<Int, String?>(noneRb.id to null)
-            stoppedCandidates.forEach { target ->
-                val rb = RadioButton(activity).apply {
-                    id = View.generateViewId()
-                    text = "${target.name}  (/mnt/taseo-envs/${target.id})"
-                    setTextColor(Color.parseColor("#E5E7EB"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                    buttonTintList = ColorStateList.valueOf(Color.parseColor("#38BDF8"))
-                }
-                rescueMap[rb.id] = target.id
-                rescueGroup.addView(rb)
-            }
-            rescueGroup.setOnCheckedChangeListener { _, checkedId ->
-                selectedRescueId = rescueMap[checkedId]
-            }
-            col.addView(rescueGroup)
-        }
-
         // Make primary checkbox
         val makePrimaryCb = CheckBox(activity).apply {
             text = activity.getString(R.string.env_create_set_primary)
@@ -703,7 +649,6 @@ class EnvManagerController(
                     name = nameEdit.text.toString().trim().ifEmpty { selectedDistro.shortName },
                     distroId = selectedDistro.id,
                     hostStorageMode = selectedStorage,
-                    rescueTargetEnvId = selectedRescueId
                 )
                 Toast.makeText(
                     activity,
@@ -725,14 +670,6 @@ class EnvManagerController(
         val isRunning = env.id in runningIds
 
         var selectedStorage = env.hostStorageMode
-        var selectedRescueId = env.rescueTargetEnvId
-
-        val stoppedCandidates = snap.envs.filter {
-            it.id != env.id &&
-                it.id !in runningIds &&
-                (EnvironmentStore.findRescuerOf(activity, it.id, runningIds)?.id in setOf(null, env.id))
-        }
-
         val scroll = ScrollView(activity)
         val col = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -804,70 +741,17 @@ class EnvManagerController(
             })
         }
 
-        // Single-Target Rescue Mount
-        col.addView(TextView(activity).apply {
-            text = activity.getString(R.string.env_config_rescue_label)
-            setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(0, dp(14), 0, dp(4))
-        })
-        col.addView(TextView(activity).apply {
-            text = activity.getString(R.string.env_config_rescue_hint)
-            setTextColor(Color.parseColor("#9CA3AF"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-            setPadding(0, 0, 0, dp(6))
-        })
-
-        if (stoppedCandidates.isEmpty() && selectedRescueId == null) {
-            col.addView(TextView(activity).apply {
-                text = activity.getString(R.string.env_config_rescue_no_stopped)
-                setTextColor(Color.parseColor("#6B7280"))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            })
-        } else {
-            val rescueGroup = RadioGroup(activity)
-            val noneRb = RadioButton(activity).apply {
-                id = View.generateViewId()
-                text = activity.getString(R.string.env_config_rescue_none)
-                setTextColor(Color.parseColor("#E5E7EB"))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                buttonTintList = ColorStateList.valueOf(Color.parseColor("#38BDF8"))
-            }
-            rescueGroup.addView(noneRb)
-            val rescueMap = mutableMapOf<Int, String?>(noneRb.id to null)
-            var checkedRbId = noneRb.id
-            stoppedCandidates.forEach { target ->
-                val rb = RadioButton(activity).apply {
-                    id = View.generateViewId()
-                    text = "${target.name}  (/mnt/taseo-envs/${target.id})"
-                    setTextColor(Color.parseColor("#E5E7EB"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                    buttonTintList = ColorStateList.valueOf(Color.parseColor("#38BDF8"))
-                }
-                rescueMap[rb.id] = target.id
-                rescueGroup.addView(rb)
-                if (target.id == selectedRescueId) checkedRbId = rb.id
-            }
-            rescueGroup.check(checkedRbId)
-            rescueGroup.setOnCheckedChangeListener { _, checkedId ->
-                selectedRescueId = rescueMap[checkedId]
-            }
-            col.addView(rescueGroup)
-        }
-
         AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(activity.getString(R.string.env_config_title, env.name))
             .setView(scroll)
             .setNegativeButton(activity.getString(R.string.btn_cancel), null)
             .setPositiveButton(activity.getString(R.string.btn_save)) { _, _ ->
-                val mountChanged = selectedStorage != env.hostStorageMode || selectedRescueId != env.rescueTargetEnvId
+                val mountChanged = selectedStorage != env.hostStorageMode
                 val nextName = nameEdit.text.toString().trim().ifEmpty { env.name }.take(40)
                 EnvironmentStore.updateEnv(activity, env.id) {
                     it.copy(
                         name = nextName,
                         hostStorageMode = selectedStorage,
-                        rescueTargetEnvId = selectedRescueId
                     )
                 }
                 Toast.makeText(activity, activity.getString(R.string.toast_env_updated), Toast.LENGTH_SHORT).show()

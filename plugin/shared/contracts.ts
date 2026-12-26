@@ -2,7 +2,7 @@ import { defineRpc, defineSettings, defineSubscription } from "@getpaseo/plugin"
 import { z } from "zod";
 import { KeyLogoConfigSchema } from "./logos";
 
-export const PLUGIN_VERSION = "0.4.3";
+export const PLUGIN_VERSION = "0.5.0";
 
 export const MsgParamsSchema = z.record(z.string(), z.union([z.string(), z.number()]));
 export type MsgParams = z.infer<typeof MsgParamsSchema>;
@@ -235,7 +235,6 @@ export const EnvStatusSchema = z.object({
   envName: z.string(),
   distroId: z.string(),
   hostStorageMode: HostStorageModeSchema,
-  rescueTargetEnvId: z.string().nullable(),
   debianVersion: z.string(),
   nodeVersion: z.string(),
   npmVersion: z.string(),

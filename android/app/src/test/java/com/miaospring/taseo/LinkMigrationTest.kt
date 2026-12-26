@@ -65,7 +65,6 @@ class LinkMigrationTest {
                 }.run()
             }
             for (n in 1..4) assertEquals("g$n", File(root, "g$n/alias0").readText())
-            assertThrows(IllegalStateException::class.java) { LinkMigration(root, state).invalidate() }
         }
         assertEquals(4, LinkMigration(root, state).run())
         assertEquals("stage.links-v1.done", state.list()!!.single())
@@ -139,21 +138,22 @@ class LinkMigrationTest {
         val missing = File(root, ".l2s.lost0001")
         val alias = File(root, "dangling")
         link(alias, missing)
+        link(File(root, "orphan"), File(root, "removed/pkg/.l2s.tool0001"))
         seed("ok")
         var warnings = 0
         assertEquals(1, LinkMigration(root, state) { phase, i, _ ->
             if (phase == "unavailable") warnings += i
         }.run())
-        assertEquals(1, warnings)
+        assertEquals(2, warnings)
         assertEquals(missing, target(alias))
         assertEquals("ok", File(root, "ok/alias1").readText())
     }
 
-    @Test fun rescanAfterRescueKeepsExistingCentralLinks() {
+    @Test fun upgradeWithMissingMarkerKeepsExistingCentralLinks() {
         seed("shared")
         val migration = LinkMigration(root, state)
         migration.run()
-        migration.invalidate()
+        check(File(state, "stage.links-v1.done").delete())
         val prior = File(root, "saved")
         check(File(root, "shared").renameTo(prior))
         seed("shared")

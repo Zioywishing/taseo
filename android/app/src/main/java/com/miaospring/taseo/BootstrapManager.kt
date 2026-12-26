@@ -114,9 +114,6 @@ object BootstrapManager {
         }
     }
 
-    private fun rescuerOf(id: String) = DaemonService.runningEnvs.value.values
-        .firstOrNull { it.rescueTargetEnvId == id }
-
     private fun migrateLinks(context: Context, config: RuntimeConfig) {
         val id = config.env.id
         LinkMigration(config.rootfsDir, config.stateDir) { phase, n, total ->
@@ -145,8 +142,7 @@ object BootstrapManager {
                     val config = RuntimeConfig(appContext, freshEnv)
 
                     // Check health on IO BEFORE flipping isReady=false
-                    if (DaemonService.isEnvRunningAndHealthy(envId)) {
-                        val inst = DaemonService.getRunning(envId)!!
+                    DaemonService.healthyInstance(envId, retry = true)?.let { inst ->
                         updateEnvState(envId) {
                             it.copy(
                                 envId = envId,
@@ -178,9 +174,6 @@ object BootstrapManager {
                         )
                     }
 
-                    rescuerOf(envId)?.let {
-                        error(appContext.getString(R.string.err_env_locked_by_rescue, it.envName))
-                    }
                     DaemonService.getRunning(envId)?.let {
                         DaemonService.stopEnvSync(appContext, envId, markUserStopped = false)
                         check(!it.process.isAlive) { "PRoot is still running" }
@@ -388,16 +381,8 @@ object BootstrapManager {
                         appContext.getString(R.string.boot_stage7_detail),
                         92
                     )
-                    // Reserve the other root until runningEnvs publishes the rescue mount.
-                    // Never wait for two locks in opposite order on concurrent starts.
-                    val targetLock = config.env.rescueTargetEnvId?.takeIf { it != envId }?.let(::mutexFor)
-                    check(targetLock == null || targetLock.tryLock()) { "Rescue target is busy" }
-                    val instance = try {
-                        DaemonService.startAndWaitHealthy(appContext, config) { detail, pct ->
-                            updateEnvState(envId) { it.copy(detail = detail, progressPercent = pct) }
-                        }
-                    } finally {
-                        targetLock?.unlock()
+                    val instance = DaemonService.startAndWaitHealthy(appContext, config) { detail, pct ->
+                        updateEnvState(envId) { it.copy(detail = detail, progressPercent = pct) }
                     }
 
                     updateEnvState(envId) {
@@ -448,15 +433,12 @@ object BootstrapManager {
         }
     }
 
-    /** Safely resets one environment's rootfs/stages (only when stopped & not rescue-locked). */
+    /** Safely resets one environment's rootfs/stages (only when stopped). */
     suspend fun resetEnvironment(context: Context, envId: String): Boolean {
         val appContext = context.applicationContext
         val env = EnvironmentStore.getEnv(appContext, envId) ?: return false
         return mutexFor(envId).withLock {
             withContext(Dispatchers.IO) {
-                if (rescuerOf(envId) != null) {
-                    return@withContext false
-                }
                 DaemonService.stopEnvSync(appContext, envId, markUserStopped = false)
                 val config = RuntimeConfig(appContext, env)
                 appendLog(envId, "[reset] Clearing rootfs for ${env.name}...")
@@ -473,7 +455,7 @@ object BootstrapManager {
         }
     }
 
-    /** Safely deletes an environment (must be stopped, not rescue-locked, and not the last env). */
+    /** Safely deletes an environment (must be stopped, and not the last env). */
     suspend fun deleteEnvironment(context: Context, envId: String): Pair<Boolean, String> {
         val appContext = context.applicationContext
         val snap = EnvironmentStore.ensureLoaded(appContext)
@@ -481,10 +463,6 @@ object BootstrapManager {
             return false to appContext.getString(R.string.err_cannot_delete_last_env)
         }
         val env = snap.envs.firstOrNull { it.id == envId } ?: return false to "Not found"
-        val rescuer = EnvironmentStore.findRescuerOf(appContext, envId, DaemonService.runningEnvs.value.keys)
-        if (rescuer != null) {
-            return false to appContext.getString(R.string.err_env_locked_by_rescue, rescuer.name)
-        }
         if (DaemonService.isEnvProcessAlive(envId)) {
             return false to appContext.getString(R.string.err_stop_before_delete)
         }
@@ -492,9 +470,6 @@ object BootstrapManager {
         return mutexFor(envId).withLock {
             withContext(Dispatchers.IO) {
                 val config = RuntimeConfig(appContext, env)
-                rescuerOf(envId)?.let {
-                    return@withContext false to appContext.getString(R.string.err_env_locked_by_rescue, it.envName)
-                }
                 if (DaemonService.isEnvProcessAlive(envId)) {
                     return@withContext false to appContext.getString(R.string.err_stop_before_delete)
                 }
@@ -655,7 +630,7 @@ object BootstrapManager {
             readTimeout = timeoutMs
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "Taseo/0.4.3 Android")
+            setRequestProperty("User-Agent", "Taseo/0.5.0 Android")
         }
         try {
             val code = conn.responseCode
@@ -815,7 +790,7 @@ object BootstrapManager {
                     connectTimeout = 20_000
                     readTimeout = 30_000
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "Taseo/0.4.3 Android")
+                    setRequestProperty("User-Agent", "Taseo/0.5.0 Android")
                 }
                 val code = conn.responseCode
                 if (code !in 200..299) throw IOException("HTTP $code")

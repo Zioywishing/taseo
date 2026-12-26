@@ -962,7 +962,7 @@ async function runUpgradePaseoJob(job: InternalJob): Promise<void> {
   // confirm that the installed CLI can actually load the bundled plugin.
   if (!ver || ver === "installed") {
     finishJob(job, "failed", null, "Could not verify the installed Paseo CLI version",
-      "server.jobUpgradeFailed", { code: 1 });
+      "server.jobUpgradeUnverified");
     return;
   }
   finishJob(

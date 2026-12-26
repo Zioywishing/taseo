@@ -84,10 +84,8 @@
     <string name="env_status_starting">시작 중 %1$d%%</string>
     <string name="env_status_error">오류</string>
     <string name="env_status_stopped">중지됨</string>
-    <string name="env_status_locked_by">%1$s에서 마운트 중</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (제한)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (전체)</string>
-    <string name="env_badge_rescue">📂 마운트된 환경: %1$s</string>
     <string name="env_size_unknown">초기화되지 않음</string>
 
     <string name="env_create_title">Linux 환경 만들기</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">지정 폴더</string>
     <string name="env_config_storage_full">전체 저장소</string>
     <string name="env_config_storage_restart_hint">마운트 변경 사항은 이 환경을 재시작한 후 적용됩니다.</string>
-    <string name="env_config_rescue_label">다른 환경 마운트 (중지된 환경 1개)</string>
-    <string name="env_config_rescue_none">사용 안 함 (완전 격리)</string>
-    <string name="env_config_rescue_hint">중지된 환경 1개를 /mnt/taseo-envs/&lt;id&gt;에 마운트하여 AI가 파일을 읽거나 복사하고 복구할 수 있습니다. 실행 중 대상이 잠기며 중지 시 자동 해제됩니다.</string>
-    <string name="env_config_rescue_no_stopped">마운트할 수 있는 중지된 환경이 없습니다.</string>
 
     <string name="env_storage_risk_title">보안 위험 경고</string>
     <string name="env_storage_risk_body_scoped">휴대폰의 Download, Documents, Taseo 폴더를 이 Linux 환경의 /mnt/sdcard에 마운트합니다.\n\n• AI 에이전트와 셸 명령이 해당 폴더의 파일을 읽고 수정하거나 영구 삭제할 수 있습니다.\n• Android 11 이상에서는 모든 파일 접근 권한 허용이 필요합니다.\n• 신뢰할 수 있는 작업에만 활성화하세요.</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">지금 재시작</string>
     <string name="env_restart_later">나중에</string>
 
-    <string name="err_env_locked_by_rescue">이 환경은 %1$s에 마운트되어 있습니다. 먼저 %1$s을(를) 중지하세요.</string>
     <string name="err_low_memory_capacity">사용 가능한 메모리가 부족(%1$d MB)하며 실행 중인 환경이 작업 중입니다.</string>
     <string name="err_concurrency_limit_busy">최대 동시 실행 수(%1$d)에 도달했으며 모든 실행 환경이 작업 중입니다.</string>
     <string name="err_daemon_exited">Paseo 데몬이 예기치 않게 종료되었습니다 (exit=%1$d)</string>

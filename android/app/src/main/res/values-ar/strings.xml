@@ -84,10 +84,8 @@
     <string name="env_status_starting">جارٍ التشغيل %1$d%%</string>
     <string name="env_status_error">خطأ</string>
     <string name="env_status_stopped">متوقف</string>
-    <string name="env_status_locked_by">مربوط بواسطة %1$s</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (محدود)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (كامل)</string>
-    <string name="env_badge_rescue">📂 بيئة مربوطة: %1$s</string>
     <string name="env_size_unknown">غير مهيأ</string>
 
     <string name="env_create_title">إنشاء بيئة Linux</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">مجلدات محددة</string>
     <string name="env_config_storage_full">كامل</string>
     <string name="env_config_storage_restart_hint">تسري تغييرات الربط بعد إعادة تشغيل هذه البيئة.</string>
-    <string name="env_config_rescue_label">ربط بيئة أخرى (بيئة متوقفة واحدة)</string>
-    <string name="env_config_rescue_none">لا شيء (عزل كامل)</string>
-    <string name="env_config_rescue_hint">يربط بيئة متوقفة في /mnt/taseo-envs/&lt;id&gt; لقراءة ملفاتها أو نسخها أو إصلاحها عبر الذكاء الاصطناعي. يقفل الهدف أثناء التشغيل ويُفك تلقائيًا عند الإيقاف.</string>
-    <string name="env_config_rescue_no_stopped">لا توجد بيئات متوقفة متاحة للربط.</string>
 
     <string name="env_storage_risk_title">تحذير مخاطر أمنية</string>
     <string name="env_storage_risk_body_scoped">أنت على وشك ربط مجلدات Download و Documents و Taseo على هاتفك داخل /mnt/sdcard.\n\n• سيتمكن وكلاء الذكاء الاصطناعي وأوامر الطرفية من قراءة وتعديل وحذف الملفات نهائيًا.\n• يتطلب Android 11+ منح إذن الوصول لجميع الملفات.\n• لا تفعّل هذا الخيار إلا عند الوثوق بالمهام داخل هذه البيئة.</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">إعادة التشغيل الآن</string>
     <string name="env_restart_later">لاحقًا</string>
 
-    <string name="err_env_locked_by_rescue">هذه البيئة مربوطة حاليًا بواسطة %1$s. أوقف %1$s أولًا.</string>
     <string name="err_low_memory_capacity">الذاكرة المتاحة منخفضة (%1$d ميجابايت) والبيئات النشطة مشغولة.</string>
     <string name="err_concurrency_limit_busy">تم بلوغ الحد الأقصى للتزامن (%1$d) وجميع البيئات النشطة مشغولة.</string>
     <string name="err_daemon_exited">توقف محرك Paseo بشكل غير متوقع (exit=%1$d)</string>

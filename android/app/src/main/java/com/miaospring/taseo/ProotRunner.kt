@@ -10,8 +10,7 @@ import java.util.concurrent.TimeUnit
 
 class ProotRunner(
     private val context: Context,
-    private val config: RuntimeConfig,
-    private val rescueTargetConfig: RuntimeConfig? = null
+    private val config: RuntimeConfig
 ) {
     companion object {
         private const val TAG = "TaseoProot"
@@ -61,20 +60,9 @@ class ProotRunner(
         config.ensureBaseDirs()
 
         val hostBinds = if (enableOptionalMounts) resolveHostStorageBinds() else emptyList()
-        val rescueBind: Pair<File, String>? = if (
-            enableOptionalMounts &&
-            rescueTargetConfig != null &&
-            rescueTargetConfig.env.id != config.env.id &&
-            rescueTargetConfig.rootfsDir.exists()
-        ) {
-            rescueTargetConfig.rootfsDir to "/mnt/taseo-envs/${rescueTargetConfig.env.id}"
-        } else {
-            null
-        }
 
         val mountPointRelDirs = mutableListOf<String>()
         hostBinds.forEach { (_, guestPath) -> mountPointRelDirs.add(guestPath.trimStart('/')) }
-        if (rescueBind != null) mountPointRelDirs.add(rescueBind.second.trimStart('/'))
 
         ensureGuestMountPoints(mountPointRelDirs)
         FakeProcGenerator.ensureFakeProcFiles(config.fakeProcDir)
@@ -107,10 +95,6 @@ class ProotRunner(
             args.add("-b")
             args.add("${hostDir.absolutePath}:$guestPath")
         }
-        if (rescueBind != null) {
-            args.add("-b")
-            args.add("${rescueBind.first.absolutePath}:${rescueBind.second}")
-        }
 
         val effectiveStorageMode = if (hostBinds.isNotEmpty()) config.env.hostStorageMode.wire else "off"
 
@@ -129,7 +113,6 @@ class ProotRunner(
                 "TASEO_ENV_NAME=${config.env.name}",
                 "TASEO_DISTRO_ID=${config.env.distroId}",
                 "TASEO_HOST_STORAGE_MODE=$effectiveStorageMode",
-                "TASEO_RESCUE_TARGET=${rescueBind?.let { rescueTargetConfig?.env?.id } ?: ""}",
                 "TASEO_NPM_REGISTRY=${DistroCatalog.primaryNpmRegistry()}",
                 "TASEO_MIRROR_REGION=${DistroCatalog.mirrorRegionTag()}",
                 "PATH=/opt/node/bin:/root/.local/bin:/root/.opencode/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -149,16 +132,7 @@ class ProotRunner(
             environment().apply {
                 put("PROOT_LOADER", loaderBin.absolutePath)
                 put("PROOT_TMP_DIR", config.prootTmpDir.absolutePath)
-                if (rescueBind == null) {
-                    put("PROOT_L2S_DIR", File(config.rootfsDir, LinkMigration.STORE).absolutePath)
-                } else {
-                    // PRoot only accepts one store. Do not tie a rescued file's lifetime
-                    // to the rescuer. Re-scan both roots after a writable rescue session.
-                    LinkMigration(config.rootfsDir, config.stateDir).invalidate()
-                    val target = checkNotNull(rescueTargetConfig)
-                    LinkMigration(target.rootfsDir, target.stateDir).invalidate()
-                    remove("PROOT_L2S_DIR")
-                }
+                put("PROOT_L2S_DIR", File(config.rootfsDir, LinkMigration.STORE).absolutePath)
                 remove("PROOT_NO_SECCOMP")
             }
         }

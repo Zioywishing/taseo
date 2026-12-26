@@ -84,10 +84,8 @@
     <string name="env_status_starting">Iniciando %1$d%%</string>
     <string name="env_status_error">Erro</string>
     <string name="env_status_stopped">Parado</string>
-    <string name="env_status_locked_by">Montado por %1$s</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Restrito)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (Completo)</string>
-    <string name="env_badge_rescue">📂 Ambiente montado: %1$s</string>
     <string name="env_size_unknown">Não inicializado</string>
 
     <string name="env_create_title">Criar ambiente Linux</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">Pastas</string>
     <string name="env_config_storage_full">Completo</string>
     <string name="env_config_storage_restart_hint">Alterações de montagem entram em vigor após reiniciar este ambiente.</string>
-    <string name="env_config_rescue_label">Montar outro ambiente (1 parado)</string>
-    <string name="env_config_rescue_none">Nenhum (isolamento total)</string>
-    <string name="env_config_rescue_hint">Monta um ambiente parado em /mnt/taseo-envs/&lt;id&gt; para ler, copiar ou reparar arquivos com a IA. Trava o alvo enquanto ativo e desmonta ao parar.</string>
-    <string name="env_config_rescue_no_stopped">Nenhum ambiente parado disponível.</string>
 
     <string name="env_storage_risk_title">Aviso de risco de segurança</string>
     <string name="env_storage_risk_body_scoped">Você vai montar as pastas Download, Documents e Taseo do celular em /mnt/sdcard.\n\n• Agentes de IA e comandos poderão ler, editar e excluir permanentemente arquivos dessas pastas.\n• O Android 11+ exige permissão de acesso a todos os arquivos para o PRoot.\n• Ative apenas se confiar nas tarefas deste ambiente.</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">Reiniciar agora</string>
     <string name="env_restart_later">Depois</string>
 
-    <string name="err_env_locked_by_rescue">Este ambiente está montado por %1$s. Pare %1$s primeiro.</string>
     <string name="err_low_memory_capacity">Memória livre baixa (%1$d MB) e ambientes ativos ocupados.</string>
     <string name="err_concurrency_limit_busy">Limite de concorrência (%1$d) atingido e todos os ambientes ativos estão ocupados.</string>
     <string name="err_daemon_exited">O daemon Paseo encerrou inesperadamente (exit=%1$d)</string>

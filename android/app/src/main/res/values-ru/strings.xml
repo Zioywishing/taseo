@@ -84,10 +84,8 @@
     <string name="env_status_starting">Запуск %1$d%%</string>
     <string name="env_status_error">Ошибка</string>
     <string name="env_status_stopped">Остановлена</string>
-    <string name="env_status_locked_by">Смонтирована в %1$s</string>
     <string name="env_badge_storage_scoped">⚠ /mnt/sdcard (Папки)</string>
     <string name="env_badge_storage_full">⚠ /mnt/sdcard (Весь)</string>
-    <string name="env_badge_rescue">📂 Среда: %1$s</string>
     <string name="env_size_unknown">Не установлена</string>
 
     <string name="env_create_title">Создать среду Linux</string>
@@ -104,10 +102,6 @@
     <string name="env_config_storage_scoped">Папки</string>
     <string name="env_config_storage_full">Полный</string>
     <string name="env_config_storage_restart_hint">Изменения монтирования вступят в силу после перезапуска среды.</string>
-    <string name="env_config_rescue_label">Монтировать другую среду (1 остановленная)</string>
-    <string name="env_config_rescue_none">Нет (полная изоляция)</string>
-    <string name="env_config_rescue_hint">Монтирует остановленную среду в /mnt/taseo-envs/&lt;id&gt; для чтения, копирования или восстановления файлов с ИИ. Блокирует цель во время работы и отключается при остановке.</string>
-    <string name="env_config_rescue_no_stopped">Нет остановленных сред для монтирования.</string>
 
     <string name="env_storage_risk_title">Предупреждение о безопасности</string>
     <string name="env_storage_risk_body_scoped">Папки Download, Documents и Taseo будут смонтированы в /mnt/sdcard внутри Linux.\n\n• ИИ-агенты и команды смогут читать, изменять и безвозвратно удалять файлы в этих папках.\n• На Android 11+ требуется доступ ко всем файлам для PRoot.\n• Включайте только при доверии к задачам в этой среде.</string>
@@ -121,7 +115,6 @@
     <string name="env_restart_now">Перезапустить</string>
     <string name="env_restart_later">Позже</string>
 
-    <string name="err_env_locked_by_rescue">Среда сейчас смонтирована в %1$s. Сначала остановите %1$s.</string>
     <string name="err_low_memory_capacity">Недостаточно свободной ОЗУ (%1$d МБ), активные среды заняты.</string>
     <string name="err_concurrency_limit_busy">Достигнут лимит активных сред (%1$d), все работающие среды заняты.</string>
     <string name="err_daemon_exited">Демон Paseo неожиданно завершился (exit=%1$d)</string>

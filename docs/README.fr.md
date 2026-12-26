@@ -79,7 +79,7 @@ Créez et exécutez simultanément plusieurs environnements Linux indépendants 
 | Arch Linux ARM | Rolling |
 | openSUSE | Tumbleweed |
 
-Limitez le nombre d’environnements actifs, arrêtez automatiquement les environnements inactifs ou montez un environnement arrêté dans un autre pour récupérer des fichiers.
+Réglez les limites de concurrence et d’inactivité. Dans l’environnement source actif, ouvrez « Accès depuis… », choisissez la cible et autorisez SSH. Lancez `taseo-ssh <id>`. Si SSH est indisponible, autorisez l’accès aux fichiers par MCP et rouvrez la session de l’agent.
 
 ### Configuration centralisée des API
 

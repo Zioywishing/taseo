@@ -78,7 +78,7 @@ Create and run several independent Linux environments on one phone. Choose from 
 | Arch Linux ARM | Rolling |
 | openSUSE | Tumbleweed |
 
-Limit how many environments can run at once, stop idle ones automatically, or mount a stopped environment inside another to recover files.
+Set concurrency and idle limits per device. To work in another environment, open **Access from …** on the running source environment. Select the target and grant SSH, then run `taseo-ssh <id>` or `taseo-ssh <id> 'pwd'`. If SSH is unavailable, grant MCP file access and reopen the agent session. [Access and permissions](docs/environment-access.md)
 
 ### API settings
 

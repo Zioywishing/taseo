@@ -79,7 +79,7 @@ Taseo 所做的，就是让这一切在 Android 手机上自然地运行起来�
 | Arch Linux ARM | Rolling |
 | openSUSE | Tumbleweed |
 
-支持自定义环境并发数量、空闲自动回收，以及跨环境救援挂载。
+支持限制并发环境数量和自动回收空闲环境。要从 A 登录 B，在运行中的 A 下选择「从 A 访问其他环境」，选中 B 并授权 SSH。在 A 中运行 `taseo-ssh <B 的 ID>` 或 `taseo-ssh <B 的 ID> 'pwd'`。SSH 不可用时，可改选 MCP 文件权限，再重新打开 Agent 会话。[使用说明与授权范围](environment-access.md)
 
 ### 统一 API 配置
 

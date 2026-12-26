@@ -79,7 +79,7 @@ Crie e execute vários ambientes Linux independentes ao mesmo tempo em um só ce
 | Arch Linux ARM | Rolling |
 | openSUSE | Tumbleweed |
 
-Defina um limite de ambientes simultâneos, encerre os ociosos automaticamente ou monte um ambiente parado dentro de outro para recuperar arquivos.
+Defina limites de concorrência e inatividade. No ambiente de origem ativo, abra “Acesso de…”, selecione o destino, permita SSH e execute `taseo-ssh <id>`. Se o SSH estiver indisponível, autorize o acesso a arquivos via MCP e reabra a sessão do agente.
 
 ### Configuração unificada de APIs
 

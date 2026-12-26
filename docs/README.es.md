@@ -79,7 +79,7 @@ Crea y ejecuta varios entornos Linux independientes a la vez en un mismo móvil.
 | Arch Linux ARM | Rolling |
 | openSUSE | Tumbleweed |
 
-Limita los entornos simultáneos, detén automáticamente los inactivos o monta un entorno detenido en otro para recuperar archivos.
+Configura los límites de concurrencia e inactividad. En el entorno de origen activo, abre «Acceso desde…», elige el destino y permite SSH. Ejecuta `taseo-ssh <id>`. Si falla SSH, concede acceso a archivos por MCP y vuelve a abrir la sesión del agente.
 
 ### Configuración centralizada de API
 

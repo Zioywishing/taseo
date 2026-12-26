@@ -239,13 +239,34 @@ internal class LinkMigration(
         src.parentFile!!.syncDir()
     }
 
-    private fun pending() = journal.present() || committed.present()
+    fun pending() = journal.present() || committed.present()
 
     fun reset() {
         listOf(part, journal, committed, marker).forEach { Files.deleteIfExists(it.toPath()) }
     }
 
-    fun run(): Int {
+    // Old Android releases of Taseo may have stored a second spelling of the
+    // same root. Only retarget direct links into this exact store. Atomic and
+    // replayable after the original migration journal has been retired.
+    private fun normalizeStoreLinks(physical: File) {
+        if (physical == root || store.list()?.isEmpty() == true) return
+        check(Files.isSameFile(root.toPath(), physical.toPath()))
+        Files.walkFileTree(root.toPath(), object : SimpleFileVisitor<Path>() {
+            override fun visitFile(file: Path, attrs: BasicFileAttributes): FileVisitResult {
+                if (attrs.isSymbolicLink) {
+                    val old = Files.readSymbolicLink(file).toFile()
+                    if (old.parentFile == store && old.name.startsWith(".l2s.")) {
+                        Files.deleteIfExists(part.toPath())
+                        Files.createSymbolicLink(part.toPath(), File(physical, "$STORE/${old.name}").toPath())
+                        file.toFile().replaceWith(part)
+                    }
+                }
+                return FileVisitResult.CONTINUE
+            }
+        })
+    }
+
+    fun run(physical: File = root): Int {
         check(Files.isDirectory(root.toPath(), NOFOLLOW_LINKS) && Files.isDirectory(state.toPath(), NOFOLLOW_LINKS))
         if (!store.present()) {
             check(!pending() && !marker.present()) { "Missing PRoot link store" }
@@ -256,7 +277,16 @@ internal class LinkMigration(
         val identity = listOf(root, store).joinToString("/") {
             Files.readAttributes(it.toPath(), BasicFileAttributes::class.java, NOFOLLOW_LINKS).fileKey().toString()
         }
-        if (!pending() && marker.regular() && marker.readText() == identity) return 0
+        val completed = if (physical == root) identity else "$identity\n${physical.path}"
+        if (!pending() && marker.regular()) {
+            val previous = marker.readText()
+            if (previous == completed) return 0
+            if (previous == identity) {
+                normalizeStoreLinks(physical)
+                publish(marker, completed)
+                return 0
+            }
+        }
 
         val groups = if (pending()) {
             progress("resume", 0, 0)
@@ -294,6 +324,10 @@ internal class LinkMigration(
         publish(marker, identity)
         Files.delete(committed.toPath())
         state.syncDir()
+        if (completed != identity) {
+            normalizeStoreLinks(physical)
+            publish(marker, completed)
+        }
         progress("done", groups.size, groups.size)
         return groups.size
     }

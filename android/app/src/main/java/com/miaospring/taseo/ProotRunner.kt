@@ -132,7 +132,7 @@ class ProotRunner(
             environment().apply {
                 put("PROOT_LOADER", loaderBin.absolutePath)
                 put("PROOT_TMP_DIR", config.prootTmpDir.absolutePath)
-                put("PROOT_L2S_DIR", File(config.rootfsDir, LinkMigration.STORE).absolutePath)
+                put("PROOT_L2S_DIR", File(config.physicalRoot(), LinkMigration.STORE).absolutePath)
                 remove("PROOT_NO_SECCOMP")
             }
         }

@@ -48,6 +48,15 @@ class RuntimeConfig(
     }
 
     val rootfsDir: File = File(baseDir, "rootfs")
+    // PRoot resolves -r with bionic realpath(). Android may expose /data/user/0
+    // to Java but /data/data to the tracer. Match the kernel's absolute spelling.
+    internal fun physicalRoot(): File {
+        check(java.nio.file.Files.isDirectory(rootfsDir.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+        return android.os.ParcelFileDescriptor.open(rootfsDir, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+            .use { File(Os.readlink("/proc/self/fd/${it.fd}")) }
+    }
+
+    internal fun links() = LinkMigration(rootfsDir, stateDir)
     val stagingRootfsDir: File = File(baseDir, "rootfs.staging")
     val downloadsDir: File = File(baseDir, "downloads")
     val stateDir: File = File(baseDir, "state")

@@ -127,7 +127,7 @@ object BootstrapManager {
                 "done" -> appendLog(id, "[links] Verified $total groups in the per-environment store")
                 else -> if (n == total || n % 50 == 0) appendLog(id, "[links] $phase $n/$total")
             }
-        }.run()
+        }.run(config.physicalRoot())
     }
 
     suspend fun ensureEnvReady(context: Context, envId: String): RunningEnvInstance? {

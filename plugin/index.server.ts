@@ -46,14 +46,25 @@ import {
   toggleAgentEnabledRpc,
 } from "./shared/contracts";
 
+const SSH_GUIDE = "For access to another Taseo Linux environment, prefer SSH from the local shell: " +
+  "taseo-ssh <id> 'pwd' (or /opt/taseo-scripts/taseo-ssh). It handles root@127.0.0.1, the per-grant port and keys. " +
+  "Find grants with the environment tool (action=list). If unavailable, list /opt/taseo-access/ subdirectory names for SSH IDs. " +
+  "Use MCP file actions only for an explicit READ or WRITE grant when SSH is unavailable. " +
+  "If access is missing, ask the user to grant it on the source environment card in Taseo. Never guess ports or aliases.";
+
 export default function contribute(server: PluginServerContext) {
   const stopSessions = server.addHook("agent.open.before", async ({ request }) => {
     const hostId = process.env.TASEO_RUN_ID;
-    if (!hostId || !request.capabilities.mcpServers || request.mcpServers.taseo ||
-        request.purpose !== "interactive" || request.background ||
-        !existsSync("/opt/taseo-access/enabled")) return;
+    if (!hostId || request.purpose !== "interactive" || request.background) return;
+    // SSH works independently of MCP. Never persist instructions or include live credentials.
+    const prompts = request.appendSystemPrompt ?? [];
+    const guided = request.capabilities.appendSystemPrompt && !prompts.includes(SSH_GUIDE)
+      ? { ...request, appendSystemPrompt: [...prompts, SSH_GUIDE] }
+      : undefined;
+    if (!request.capabilities.mcpServers || request.mcpServers.taseo ||
+        !existsSync("/opt/taseo-access/enabled")) return guided;
     return {
-      ...request,
+      ...(guided ?? request),
       mcpServers: {
         ...request.mcpServers,
         taseo: {

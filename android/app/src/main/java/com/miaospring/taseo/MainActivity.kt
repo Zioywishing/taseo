@@ -39,6 +39,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -74,6 +75,23 @@ class MainActivity : AppCompatActivity() {
     private var lastPausedAtMs: Long = 0L
     private var lastBackPressAtMs: Long = 0L
     private var pendingAllFilesCallback: ((Boolean) -> Unit)? = null
+
+    private var saveDestination: CompletableDeferred<Uri?>? = null
+    private val saveLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        saveDestination?.complete(if (result.resultCode == Activity.RESULT_OK) result.data?.data else null)
+    }
+    private val downloads by lazy {
+        BlobDownloads(lifecycleScope, choose = { intent ->
+            val destination = CompletableDeferred<Uri?>()
+            saveDestination = destination
+            try {
+                saveLauncher.launch(intent)
+                destination.await()
+            } finally {
+                saveDestination = null
+            }
+        }, notice = { Toast.makeText(this, it, Toast.LENGTH_SHORT).show() })
+    }
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -423,6 +441,7 @@ class MainActivity : AppCompatActivity() {
             cacheMode = WebSettings.LOAD_DEFAULT
         }
 
+        downloads.attach(webView)
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(consoleMessage: android.webkit.ConsoleMessage?): Boolean {
                 if (consoleMessage != null) {
@@ -456,6 +475,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                downloads.reset()
+            }
+
             override fun shouldInterceptRequest(
                 view: WebView?,
                 request: WebResourceRequest?

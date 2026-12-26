@@ -634,7 +634,7 @@ object BootstrapManager {
             readTimeout = timeoutMs
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "Taseo/0.5.1 Android")
+            setRequestProperty("User-Agent", "Taseo/0.5.2 Android")
         }
         try {
             val code = conn.responseCode
@@ -794,7 +794,7 @@ object BootstrapManager {
                     connectTimeout = 20_000
                     readTimeout = 30_000
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "Taseo/0.5.1 Android")
+                    setRequestProperty("User-Agent", "Taseo/0.5.2 Android")
                 }
                 val code = conn.responseCode
                 if (code !in 200..299) throw IOException("HTTP $code")

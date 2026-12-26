@@ -142,4 +142,8 @@
     <string name="mcp_webview">WebView 调试</string>
     <string name="mcp_hint">仅对可信项目开启调试。智能体可以读取和操作测试页面。保存后重新打开对话即可刷新工具。</string>
     <string name="mcp_sync_failed">请重启环境以重新加载 MCP 设置。</string>
+    <string name="download_saved">文件已保存</string>
+    <string name="download_failed">文件保存失败</string>
+    <string name="download_busy">正在保存文件，请稍后重试</string>
+    <string name="download_update_webview">请更新 Android 系统 WebView 后再保存文件</string>
 </resources>

@@ -145,4 +145,8 @@
     <string name="mcp_countdown" translatable="false">%1$s (%2$d)</string>
     <string name="mcp_window" translatable="false">%1$s · %2$s</string>
     <string name="mcp_sync_failed">Restart the environment to reload MCP settings.</string>
+    <string name="download_saved">File saved</string>
+    <string name="download_failed">Could not save file</string>
+    <string name="download_busy">A file is being saved. Try again shortly.</string>
+    <string name="download_update_webview">Update Android System WebView to save files.</string>
 </resources>

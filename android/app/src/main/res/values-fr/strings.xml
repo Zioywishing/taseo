@@ -142,4 +142,8 @@
     <string name="mcp_webview">Débogage WebView</string>
     <string name="mcp_hint">Réservez le débogage aux projets fiables. Les agents peuvent lire et contrôler les pages de test. Rouvrez la conversation pour actualiser les outils.</string>
     <string name="mcp_sync_failed">Redémarrez l’environnement pour recharger les paramètres MCP.</string>
+    <string name="download_saved">Fichier enregistré</string>
+    <string name="download_failed">Impossible d’enregistrer le fichier</string>
+    <string name="download_busy">Enregistrement en cours. Réessayez dans un instant.</string>
+    <string name="download_update_webview">Mettez à jour Android System WebView pour enregistrer des fichiers.</string>
 </resources>

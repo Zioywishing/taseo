@@ -142,4 +142,8 @@
     <string name="mcp_webview">Depuração do WebView</string>
     <string name="mcp_hint">Ative apenas em projetos confiáveis. Os agentes podem ler e controlar páginas de teste. Reabra a conversa para atualizar as ferramentas.</string>
     <string name="mcp_sync_failed">Reinicie o ambiente para recarregar as configurações do MCP.</string>
+    <string name="download_saved">Arquivo salvo</string>
+    <string name="download_failed">Não foi possível salvar o arquivo</string>
+    <string name="download_busy">Salvando um arquivo. Tente novamente em instantes.</string>
+    <string name="download_update_webview">Atualize o Android System WebView para salvar arquivos.</string>
 </resources>

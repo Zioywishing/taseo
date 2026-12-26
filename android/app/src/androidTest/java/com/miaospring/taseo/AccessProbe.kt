@@ -13,12 +13,19 @@ import kotlin.concurrent.thread
 
 /** Integration test only. Never touch a production application or its environments. */
 class AccessProbe : Instrumentation() {
-    override fun onCreate(arguments: Bundle) { super.onCreate(arguments); start() }
+    private var downloadsOnly = false
+    override fun onCreate(arguments: Bundle) {
+        super.onCreate(arguments)
+        downloadsOnly = arguments.getString("downloads") == "true"
+        start()
+    }
     override fun onStart() {
         val result = Bundle()
         try {
             check(targetContext.packageName == "com.miaospring.taseo.accesslab")
-            runBlocking { exercise(result) }
+            runBlocking {
+                if (downloadsOnly) checkDownloads(targetContext) else exercise(result)
+            }
             result.putString("verified", "PASS")
             finish(0, result)
         } catch (e: Throwable) {

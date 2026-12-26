@@ -142,4 +142,8 @@
     <string name="mcp_webview">WebView デバッグ</string>
     <string name="mcp_hint">信頼できるプロジェクトでのみ有効にしてください。エージェントがテストページを読み取り操作できます。会話を開き直すとツールが更新されます。</string>
     <string name="mcp_sync_failed">MCP 設定を再読み込みするには環境を再起動してください。</string>
+    <string name="download_saved">ファイルを保存しました</string>
+    <string name="download_failed">ファイルを保存できませんでした</string>
+    <string name="download_busy">保存中です。しばらくしてから再試行してください。</string>
+    <string name="download_update_webview">ファイルを保存するには Android システムの WebView を更新してください。</string>
 </resources>

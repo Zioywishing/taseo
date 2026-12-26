@@ -142,4 +142,8 @@
     <string name="mcp_webview">تصحيح WebView</string>
     <string name="mcp_hint">فعّل التصحيح للمشاريع الموثوقة فقط. يستطيع الوكيل قراءة صفحات الاختبار والتحكم فيها. أعد فتح المحادثة لتحديث الأدوات.</string>
     <string name="mcp_sync_failed">أعد تشغيل البيئة لإعادة تحميل إعدادات MCP.</string>
+    <string name="download_saved">تم حفظ الملف</string>
+    <string name="download_failed">تعذّر حفظ الملف</string>
+    <string name="download_busy">جارٍ حفظ ملف. حاول مرة أخرى بعد قليل.</string>
+    <string name="download_update_webview">حدّث Android System WebView لحفظ الملفات.</string>
 </resources>

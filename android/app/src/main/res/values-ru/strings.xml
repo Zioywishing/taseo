@@ -142,4 +142,8 @@
     <string name="mcp_webview">Отладка WebView</string>
     <string name="mcp_hint">Только для доверенных проектов. Агенты могут читать тестовые страницы и управлять ими. Откройте чат заново для обновления инструментов.</string>
     <string name="mcp_sync_failed">Перезапустите окружение, чтобы обновить настройки MCP.</string>
+    <string name="download_saved">Файл сохранён</string>
+    <string name="download_failed">Не удалось сохранить файл</string>
+    <string name="download_busy">Идёт сохранение. Повторите попытку позже.</string>
+    <string name="download_update_webview">Для сохранения файлов обновите Android System WebView.</string>
 </resources>

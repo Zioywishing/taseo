@@ -40,8 +40,8 @@ android {
         }
         minSdk = 26
         targetSdk = 34
-        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 9
-        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.5.1"
+        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 10
+        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.5.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

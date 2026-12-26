@@ -142,4 +142,8 @@
     <string name="mcp_webview">Depuración de WebView</string>
     <string name="mcp_hint">Activa la depuración solo en proyectos de confianza. Los agentes pueden leer y controlar la página de prueba. Vuelve a abrir el chat para actualizar las herramientas.</string>
     <string name="mcp_sync_failed">Reinicia el entorno para volver a cargar los ajustes de MCP.</string>
+    <string name="download_saved">Archivo guardado</string>
+    <string name="download_failed">No se pudo guardar el archivo</string>
+    <string name="download_busy">Guardando un archivo. Vuelve a intentarlo en unos instantes.</string>
+    <string name="download_update_webview">Actualiza Android System WebView para guardar archivos.</string>
 </resources>

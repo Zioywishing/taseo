@@ -149,6 +149,16 @@ class ProotRunner(
             environment().apply {
                 put("PROOT_LOADER", loaderBin.absolutePath)
                 put("PROOT_TMP_DIR", config.prootTmpDir.absolutePath)
+                if (rescueBind == null) {
+                    put("PROOT_L2S_DIR", File(config.rootfsDir, LinkMigration.STORE).absolutePath)
+                } else {
+                    // PRoot only accepts one store. Do not tie a rescued file's lifetime
+                    // to the rescuer. Re-scan both roots after a writable rescue session.
+                    LinkMigration(config.rootfsDir, config.stateDir).invalidate()
+                    val target = checkNotNull(rescueTargetConfig)
+                    LinkMigration(target.rootfsDir, target.stateDir).invalidate()
+                    remove("PROOT_L2S_DIR")
+                }
                 remove("PROOT_NO_SECCOMP")
             }
         }

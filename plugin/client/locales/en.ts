@@ -360,7 +360,7 @@ export const en = {
     jobNpmUninstallFailed: "npm uninstall failed (exit code {{code}})",
     jobUninstallDone: "Uninstalled {{target}}",
     jobUpgradeFailed: "Paseo upgrade failed (exit code {{code}})",
-    jobUpgradeDone: "Paseo CLI upgraded to {{version}}; restart the local engine to apply",
+    jobUpgradeDone: "Paseo CLI {{version}} installed. Restart the local engine to verify plugin loading.",
     paseoEngine: "Paseo Engine",
     stepStopUninstall: "Stop processes & uninstall",
     stepSyncPaseo: "Sync Paseo state",

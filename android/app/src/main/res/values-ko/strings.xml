@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s 환경이 중지되었습니다. 시작하거나 환경 관리에서 전환하세요.</string>
     <string name="boot_stage1_title">단계 1/7: %1$s 다운로드 중</string>
     <string name="boot_stage1_resolving">최신 ARM64 이미지 및 SHA-256 확인 중…</string>
+    <string name="boot_links_title">Linux 하드 링크 이전 중</string>
+    <string name="boot_links_detail">링크 전환 전에 파일을 확인하는 중입니다…</string>
     <string name="boot_stage2_title">단계 2/7: rootfs 압축 해제 중</string>
     <string name="boot_stage2_detail">격리된 앱 저장소에 압축 해제 중…</string>
     <string name="boot_stage2_progress">%1$d개 파일 해제됨 (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">단계 7/7: Paseo 데몬 시작 중</string>
     <string name="boot_stage7_detail">로컬 HTTP 및 WebSocket 준비 대기 중…</string>
     <string name="boot_loading_plugins">Paseo 플러그인 로드 중 (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s 실행 중. Taseo 제어 센터의 시작을 확인하지 못했습니다. 환경 로그를 확인하세요.</string>
     <string name="boot_waiting_ws">WebSocket 및 플러그인 준비 대기 중…</string>
 
     <string name="btn_retry">다시 시도</string>

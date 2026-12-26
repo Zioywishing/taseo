@@ -32,10 +32,11 @@ android {
 
     defaultConfig {
         applicationId = "com.miaospring.taseo"
+        testInstrumentationRunner = "com.miaospring.taseo.MigrationProbe"
         minSdk = 26
         targetSdk = 34
-        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 6
-        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.2"
+        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 7
+        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.3"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -63,6 +64,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (providers.gradleProperty("migrationLab").isPresent) applicationIdSuffix = ".migrationlab"
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(

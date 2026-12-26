@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s está detenido. Inícialo o abre Entornos para cambiar.</string>
     <string name="boot_stage1_title">Paso 1/7: Descargando %1$s</string>
     <string name="boot_stage1_resolving">Resolviendo imagen ARM64 más reciente y SHA-256…</string>
+    <string name="boot_links_title">Migrando enlaces físicos de Linux</string>
+    <string name="boot_links_detail">Verificando los archivos antes de cambiar los enlaces…</string>
     <string name="boot_stage2_title">Paso 2/7: Extrayendo rootfs</string>
     <string name="boot_stage2_detail">Extrayendo en almacenamiento aislado…</string>
     <string name="boot_stage2_progress">%1$d archivos extraídos (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">Paso 7/7: Iniciando servicio Paseo</string>
     <string name="boot_stage7_detail">Esperando HTTP y WebSocket locales…</string>
     <string name="boot_loading_plugins">Cargando plugins de Paseo (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s en ejecución. No se confirmó el inicio de Control de Taseo. Revisa los registros del entorno.</string>
     <string name="boot_waiting_ws">Esperando WebSocket y plugins…</string>
 
     <string name="btn_retry">Reintentar</string>

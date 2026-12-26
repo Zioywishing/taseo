@@ -362,7 +362,7 @@ export const ja: TaseoLocaleResource = {
     jobNpmUninstallFailed: "npm アンインストール失敗（終了コード {{code}}）",
     jobUninstallDone: "{{target}} をアンインストールしました",
     jobUpgradeFailed: "Paseo のアップグレードに失敗しました（終了コード {{code}}）",
-    jobUpgradeDone: "Paseo CLI を {{version}} へ更新しました。ローカルエンジンを再起動して反映してください",
+    jobUpgradeDone: "Paseo CLI {{version}} をインストールしました。ローカルエンジンを再起動してプラグインの読み込みを確認してください。",
     paseoEngine: "Paseo エンジン",
     stepStopUninstall: "プロセス停止とアンインストール",
     stepSyncPaseo: "Paseo 状態を同期",

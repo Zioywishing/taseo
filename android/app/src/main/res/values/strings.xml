@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s is stopped. Start it or open Environments to switch.</string>
     <string name="boot_stage1_title">Stage 1/7: Downloading %1$s</string>
     <string name="boot_stage1_resolving">Resolving latest ARM64 image and SHA-256 checksum…</string>
+    <string name="boot_links_title">Migrating Linux hard links</string>
+    <string name="boot_links_detail">Verifying files before switching links…</string>
     <string name="boot_stage2_title">Stage 2/7: Extracting rootfs</string>
     <string name="boot_stage2_detail">Extracting to isolated app storage…</string>
     <string name="boot_stage2_progress">Extracted %1$d files (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">Stage 7/7: Starting Paseo Daemon</string>
     <string name="boot_stage7_detail">Waiting for local loopback HTTP &amp; WebSocket readiness…</string>
     <string name="boot_loading_plugins">Loading Paseo plugins (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s is running. Taseo Control has not confirmed startup. Check the environment logs.</string>
     <string name="boot_waiting_ws">Waiting for WebSocket &amp; plugins…</string>
 
     <string name="btn_retry">Retry</string>

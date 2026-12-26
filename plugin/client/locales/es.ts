@@ -362,7 +362,7 @@ export const es: TaseoLocaleResource = {
     jobNpmUninstallFailed: "Error al desinstalar con npm (código {{code}})",
     jobUninstallDone: "{{target}} desinstalado",
     jobUpgradeFailed: "Error al actualizar Paseo (código {{code}})",
-    jobUpgradeDone: "Paseo CLI actualizado a {{version}}; reinicia el motor local para aplicarlo",
+    jobUpgradeDone: "Paseo CLI {{version}} instalado. Reinicia el motor local para verificar la carga del complemento.",
     paseoEngine: "Motor Paseo",
     stepStopUninstall: "Detener procesos y desinstalar",
     stepSyncPaseo: "Sincronizar estado de Paseo",

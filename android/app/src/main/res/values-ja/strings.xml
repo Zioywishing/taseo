@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s は停止中です。起動するか「環境管理」から切り替えてください。</string>
     <string name="boot_stage1_title">ステップ 1/7: %1$s をダウンロード中</string>
     <string name="boot_stage1_resolving">最新の ARM64 イメージと SHA-256 を取得中…</string>
+    <string name="boot_links_title">Linux のハードリンクを移行中</string>
+    <string name="boot_links_detail">リンクの切り替え前にファイルを検証しています…</string>
     <string name="boot_stage2_title">ステップ 2/7: rootfs を展開中</string>
     <string name="boot_stage2_detail">隔離ストレージへ展開しています…</string>
     <string name="boot_stage2_progress">%1$d ファイルを展開済み (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">ステップ 7/7: Paseo デーモンを起動中</string>
     <string name="boot_stage7_detail">ローカル HTTP と WebSocket の応答を待機中…</string>
     <string name="boot_loading_plugins">Paseo プラグインを読み込み中 (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s は実行中です。Taseo コントロールの起動を確認できません。環境ログを確認してください。</string>
     <string name="boot_waiting_ws">WebSocket とプラグインの起動を待機中…</string>
 
     <string name="btn_retry">再試行</string>

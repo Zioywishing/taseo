@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">Среда %1$s остановлена. Запустите её или переключитесь в «Среды».</string>
     <string name="boot_stage1_title">Этап 1/7: Загрузка %1$s</string>
     <string name="boot_stage1_resolving">Поиск актуального ARM64-образа и SHA-256…</string>
+    <string name="boot_links_title">Перенос жёстких ссылок Linux</string>
+    <string name="boot_links_detail">Проверка файлов перед переключением ссылок…</string>
     <string name="boot_stage2_title">Этап 2/7: Распаковка rootfs</string>
     <string name="boot_stage2_detail">Распаковка в изолированное хранилище…</string>
     <string name="boot_stage2_progress">Распаковано файлов: %1$d (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">Этап 7/7: Запуск демона Paseo</string>
     <string name="boot_stage7_detail">Ожидание готовности локальных HTTP и WebSocket…</string>
     <string name="boot_loading_plugins">Загрузка плагинов Paseo (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s работает. Запуск панели Taseo пока не подтверждён. Проверьте журналы окружения.</string>
     <string name="boot_waiting_ws">Ожидание WebSocket и плагинов…</string>
 
     <string name="btn_retry">Повторить</string>

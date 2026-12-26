@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s est arrêté. Démarrez-le ou ouvrez Environnements pour basculer.</string>
     <string name="boot_stage1_title">Étape 1/7 : Téléchargement de %1$s</string>
     <string name="boot_stage1_resolving">Recherche de la dernière image ARM64 et de son SHA-256…</string>
+    <string name="boot_links_title">Migration des liens physiques Linux</string>
+    <string name="boot_links_detail">Vérification des fichiers avant la mise à jour des liens…</string>
     <string name="boot_stage2_title">Étape 2/7 : Extraction du rootfs</string>
     <string name="boot_stage2_detail">Extraction vers le stockage isolé…</string>
     <string name="boot_stage2_progress">%1$d fichiers extraits (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">Étape 7/7 : Démarrage du démon Paseo</string>
     <string name="boot_stage7_detail">Attente de la disponibilité HTTP et WebSocket locale…</string>
     <string name="boot_loading_plugins">Chargement des plugins Paseo (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s fonctionne. Le démarrage de Contrôle Taseo reste à confirmer. Consultez les journaux de l’environnement.</string>
     <string name="boot_waiting_ws">Attente de WebSocket et des plugins…</string>
 
     <string name="btn_retry">Réessayer</string>

@@ -362,7 +362,7 @@ export const zhCN: TaseoLocaleResource = {
     jobNpmUninstallFailed: "npm 卸载失败（退出码 {{code}}）",
     jobUninstallDone: "已卸载 {{target}}",
     jobUpgradeFailed: "升级 Paseo 失败（退出码 {{code}}）",
-    jobUpgradeDone: "Paseo CLI 已升级到 {{version}}，请点击「重启本地引擎」生效",
+    jobUpgradeDone: "Paseo CLI {{version}} 已安装，请重启本地引擎验证插件加载",
     paseoEngine: "Paseo 引擎",
     stepStopUninstall: "停止进程并卸载程序",
     stepSyncPaseo: "同步 Paseo 状态",

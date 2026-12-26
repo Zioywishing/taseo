@@ -27,7 +27,8 @@ fi
 if [ "${NEED_SETUP}" = "1" ]; then
   # One-time post-startup helper:
   # 1) Wait cheaply via curl until HTTP /api/health returns 200 (0 Node forks during boot).
-  # 2) Retry `paseo project ls` up to 30 times until WS begins accepting CLI connections
+  # 2) Use this environment's loopback endpoint. CLI home discovery can
+  #    fail under PRoot even when the daemon is healthy. Retry until WS is ready
   #    (HTTP listens before WS calls beginAcceptingConnections in Paseo 0.22.4).
   # 3) Write stamp ONLY when BOTH workspace project AND bundled plugin succeed.
   (
@@ -44,7 +45,7 @@ if [ "${NEED_SETUP}" = "1" ]; then
     CLI_READY=0
     j=0
     while [ "$j" -lt 30 ]; do
-      if PROJECTS_OUT="$(paseo project ls 2>/dev/null)"; then
+      if PROJECTS_OUT="$(paseo project ls --host "${PASEO_LISTEN}" 2>/dev/null)"; then
         CLI_READY=1
         break
       fi
@@ -56,20 +57,20 @@ if [ "${NEED_SETUP}" = "1" ]; then
       PROJ_OK=0
       if printf '%s\n' "${PROJECTS_OUT}" | grep -q "/root/workspace"; then
         PROJ_OK=1
-      elif paseo project create /root/workspace >/dev/null 2>&1; then
+      elif paseo project create /root/workspace --host "${PASEO_LISTEN}" >/dev/null 2>&1; then
         PROJ_OK=1
       fi
 
       PLUGIN_OK=0
       if [ -f /opt/taseo-plugin/paseo-plugin.json ]; then
-        PLUGINS_OUT="$(paseo plugin ls 2>/dev/null || true)"
+        PLUGINS_OUT="$(paseo plugin ls --host "${PASEO_LISTEN}" 2>/dev/null || true)"
         if printf '%s\n' "${PLUGINS_OUT}" | grep -q "/root/.taseo-plugin"; then
-          paseo plugin remove taseo-control >/dev/null 2>&1 || true
+          paseo plugin remove taseo-control --host "${PASEO_LISTEN}" >/dev/null 2>&1 || true
           PLUGINS_OUT=""
         fi
         if printf '%s\n' "${PLUGINS_OUT}" | grep -q "taseo-control"; then
           PLUGIN_OK=1
-        elif paseo plugin install /opt/taseo-plugin --id taseo-control >/dev/null 2>&1; then
+        elif paseo plugin install /opt/taseo-plugin --id taseo-control --host "${PASEO_LISTEN}" >/dev/null 2>&1; then
           PLUGIN_OK=1
         fi
       fi

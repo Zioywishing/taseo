@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">البيئة %1$s متوقفة. قم بتشغيلها أو افتح «البيئات» للتبديل.</string>
     <string name="boot_stage1_title">المرحلة 1/7: تنزيل %1$s</string>
     <string name="boot_stage1_resolving">جارٍ جلب أحدث صورة ARM64 وقيمة SHA-256…</string>
+    <string name="boot_links_title">ترحيل روابط Linux الصلبة</string>
+    <string name="boot_links_detail">جارٍ التحقق من الملفات قبل تبديل الروابط…</string>
     <string name="boot_stage2_title">المرحلة 2/7: فك ضغط rootfs</string>
     <string name="boot_stage2_detail">جارٍ الاستخراج في مساحة تخزين معزولة…</string>
     <string name="boot_stage2_progress">تم استخراج %1$d ملف (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">المرحلة 7/7: تشغيل خدمة Paseo</string>
     <string name="boot_stage7_detail">بانتظار جاهزية HTTP و WebSocket المحليين…</string>
     <string name="boot_loading_plugins">جارٍ تحميل إضافات Paseo (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s قيد التشغيل. لم يتأكد بدء تشغيل مركز تحكم Taseo. راجع سجلات البيئة.</string>
     <string name="boot_waiting_ws">بانتظار جاهزية WebSocket والإضافات…</string>
 
     <string name="btn_retry">إعادة المحاولة</string>

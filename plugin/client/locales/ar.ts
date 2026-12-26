@@ -362,7 +362,7 @@ export const ar: TaseoLocaleResource = {
     jobNpmUninstallFailed: "فشل إلغاء تثبيت npm (رمز الخروج {{code}})",
     jobUninstallDone: "تمت إزالة {{target}}",
     jobUpgradeFailed: "فشل تحديث Paseo (رمز الخروج {{code}})",
-    jobUpgradeDone: "تم تحديث Paseo CLI إلى {{version}}؛ أعد تشغيل المحرك المحلي للتطبيق",
+    jobUpgradeDone: "تم تثبيت Paseo CLI {{version}}. أعد تشغيل المحرك المحلي للتحقق من تحميل الإضافة.",
     paseoEngine: "محرك Paseo",
     stepStopUninstall: "إيقاف العمليات وإلغاء التثبيت",
     stepSyncPaseo: "مزامنة حالة Paseo",

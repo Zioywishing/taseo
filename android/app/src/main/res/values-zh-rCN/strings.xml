@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">「%1$s」当前已停止，点击启动或前往「环境管理」切换其他环境。</string>
     <string name="boot_stage1_title">阶段 1/7：下载 %1$s 镜像</string>
     <string name="boot_stage1_resolving">正在解析最新 ARM64 镜像与 SHA-256 校验值…</string>
+    <string name="boot_links_title">迁移 Linux 硬链接</string>
+    <string name="boot_links_detail">正在校验文件，完成后会自动切换链接…</string>
     <string name="boot_stage2_title">阶段 2/7：解压 Linux 系统</string>
     <string name="boot_stage2_detail">正在解压至独立隔离目录…</string>
     <string name="boot_stage2_progress">已解压 %1$d 个文件（%2$s）</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">阶段 7/7：启动 Paseo 本地服务</string>
     <string name="boot_stage7_detail">正在等待本地回环 HTTP 与 WebSocket 就绪…</string>
     <string name="boot_loading_plugins">正在加载 Paseo 插件（已加载 %1$d 个）…</string>
+    <string name="boot_plugin_unconfirmed">%1$s 已启动，尚未确认 Taseo 控制中心加载成功。请查看环境日志。</string>
     <string name="boot_waiting_ws">正在等待 WebSocket 与插件就绪…</string>
 
     <string name="btn_retry">重试</string>

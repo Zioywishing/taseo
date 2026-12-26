@@ -46,7 +46,6 @@ import {
 } from "./shared/contracts";
 
 export default function contribute(server: PluginServerContext) {
-  startIdleStatusPublisher();
   setJobLifecycleListener(() => {
     noteJobStateChanged();
   });
@@ -164,6 +163,8 @@ export default function contribute(server: PluginServerContext) {
   server.handle(restartEngineRpc, async () => restartEngine());
   server.handle(openHostUiRpc, async (input) => openHostUi(input.target));
 
+  // Publish this launch's first status only after all hooks and RPCs are registered.
+  startIdleStatusPublisher();
   return () => {
     setJobLifecycleListener(null);
     stopAgentClose();

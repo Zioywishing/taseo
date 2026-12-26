@@ -16,6 +16,7 @@ import android.os.SystemClock
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,7 +62,8 @@ data class EnvIdleSnapshot(
     val state: EnvIdleState,
     val activeCount: Int,
     val fresh: Boolean,
-    val hasOpenTerminals: Boolean = false
+    val hasOpenTerminals: Boolean = false,
+    val runId: String = ""
 )
 
 class CapacityBlockedException(
@@ -193,7 +195,7 @@ class DaemonService : Service() {
                     stateStr == "IDLE" -> EnvIdleState.IDLE
                     else -> EnvIdleState.UNKNOWN
                 }
-                EnvIdleSnapshot(state, activeCount, fresh, hasOpenTerminals)
+                EnvIdleSnapshot(state, activeCount, fresh, hasOpenTerminals, snapRunId)
             } catch (_: Exception) {
                 EnvIdleSnapshot(EnvIdleState.UNKNOWN, 0, false, false)
             }
@@ -422,10 +424,23 @@ class DaemonService : Service() {
                 }
                 if (verifiedServerId != null) {
                     val waitedForPluginMs = System.currentTimeMillis() - wsReadyAtMs
-                    if (!taseoPluginLoaded.get() && waitedForPluginMs < 15_000L) {
+                    val pluginReady = taseoPluginLoaded.get() && readIdleSnapshot(config).let {
+                        it.fresh && it.runId == runId
+                    }
+                    if (!pluginReady && waitedForPluginMs < 15_000L) {
                         // Already verified HTTP/status/WS; wait quietly without re-handshaking
                         delay(150)
                         continue
+                    }
+                    if (pluginReady) {
+                        BootstrapManager.appendLog(envId, "[daemon] ${RuntimeConfig.PLUGIN_ID} registered and active")
+                    } else {
+                        // A plugin failure must not take the user's running daemon offline.
+                        val warning = appCtx.getString(R.string.boot_plugin_unconfirmed, config.env.name)
+                        BootstrapManager.appendLog(envId, "[daemon] $warning")
+                        serviceScope.launch(Dispatchers.Main) {
+                            Toast.makeText(appCtx, warning, Toast.LENGTH_LONG).show()
+                        }
                     }
                     val resolvedId = verifiedServerId
                     val nowElapsed = SystemClock.elapsedRealtime()

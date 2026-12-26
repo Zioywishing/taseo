@@ -114,6 +114,25 @@ object BootstrapManager {
         }
     }
 
+    private fun rescuerOf(id: String) = DaemonService.runningEnvs.value.values
+        .firstOrNull { it.rescueTargetEnvId == id }
+
+    private fun migrateLinks(context: Context, config: RuntimeConfig) {
+        val id = config.env.id
+        LinkMigration(config.rootfsDir, config.stateDir) { phase, n, total ->
+            when (phase) {
+                "scan", "resume" -> {
+                    updateStage(id, 2, context.getString(R.string.boot_links_title),
+                        context.getString(R.string.boot_links_detail), 26)
+                    appendLog(id, "[links] $phase")
+                }
+                "unavailable" -> appendLog(id, "[links] $n links already missing their backing, left untouched")
+                "done" -> appendLog(id, "[links] Verified $total groups in the per-environment store")
+                else -> if (n == total || n % 50 == 0) appendLog(id, "[links] $phase $n/$total")
+            }
+        }.run()
+    }
+
     suspend fun ensureEnvReady(context: Context, envId: String): RunningEnvInstance? {
         val appContext = context.applicationContext
         val envRecord = EnvironmentStore.getEnv(appContext, envId) ?: return null
@@ -159,22 +178,28 @@ object BootstrapManager {
                         )
                     }
 
+                    rescuerOf(envId)?.let {
+                        error(appContext.getString(R.string.err_env_locked_by_rescue, it.envName))
+                    }
+                    DaemonService.getRunning(envId)?.let {
+                        DaemonService.stopEnvSync(appContext, envId, markUserStopped = false)
+                        check(!it.process.isAlive) { "PRoot is still running" }
+                    }
                     config.ensureBaseDirs()
-                    syncAssets(appContext, config)
                     DaemonService.beginBootstrapHold(appContext)
                     try {
 
                     val proot = ProotRunner(appContext, config)
-                    val rootfsAlreadyExtracted = config.isStageDone("2_extract") && config.hasGuestShell()
-
-                    // Guard: if rootfs files already exist on disk without stage.2_extract.done,
-                    // NEVER silently wipe existing user data!
-                    if (!rootfsAlreadyExtracted && File(config.rootfsDir, "root/.paseo").exists()) {
-                        appendLog(envId, "[guard] Existing rootfs with .paseo detected; marking stage 2 verified instead of wiping")
-                        config.markStageDone("2_extract", "recovered")
+                    val existing = config.isStageDone("2_extract") || config.hasGuestShell() ||
+                        File(config.rootfsDir, "root/.paseo").exists()
+                    if (existing) {
+                        migrateLinks(appContext, config)
+                        check(config.hasGuestShell()) { "Missing guest shell. Existing environment preserved." }
+                        if (!config.isStageDone("2_extract")) config.markStageDone("2_extract", "recovered")
                     }
+                    syncAssets(appContext, config)
 
-                    if (!config.isStageDone("2_extract") || !config.hasGuestShell()) {
+                    if (!existing) {
                         updateStage(
                             envId,
                             1,
@@ -226,6 +251,7 @@ object BootstrapManager {
                                 25
                             )
                         }
+                        migrateLinks(appContext, config)
                         val probe = proot.runBlocking("/bin/sh -c 'echo PROOT_SHELL_OK'", timeoutMinutes = 2) {
                             appendLog(envId, it)
                         }
@@ -362,8 +388,16 @@ object BootstrapManager {
                         appContext.getString(R.string.boot_stage7_detail),
                         92
                     )
-                    val instance = DaemonService.startAndWaitHealthy(appContext, config) { detail, pct ->
-                        updateEnvState(envId) { it.copy(detail = detail, progressPercent = pct) }
+                    // Reserve the other root until runningEnvs publishes the rescue mount.
+                    // Never wait for two locks in opposite order on concurrent starts.
+                    val targetLock = config.env.rescueTargetEnvId?.takeIf { it != envId }?.let(::mutexFor)
+                    check(targetLock == null || targetLock.tryLock()) { "Rescue target is busy" }
+                    val instance = try {
+                        DaemonService.startAndWaitHealthy(appContext, config) { detail, pct ->
+                            updateEnvState(envId) { it.copy(detail = detail, progressPercent = pct) }
+                        }
+                    } finally {
+                        targetLock?.unlock()
                     }
 
                     updateEnvState(envId) {
@@ -420,13 +454,14 @@ object BootstrapManager {
         val env = EnvironmentStore.getEnv(appContext, envId) ?: return false
         return mutexFor(envId).withLock {
             withContext(Dispatchers.IO) {
-                if (EnvironmentStore.findRescuerOf(appContext, envId, DaemonService.runningEnvs.value.keys) != null) {
+                if (rescuerOf(envId) != null) {
                     return@withContext false
                 }
                 DaemonService.stopEnvSync(appContext, envId, markUserStopped = false)
                 val config = RuntimeConfig(appContext, env)
                 appendLog(envId, "[reset] Clearing rootfs for ${env.name}...")
-                RootfsExtractor.deleteRecursivelySafe(config.rootfsDir)
+                if (!RootfsExtractor.deleteRecursivelySafe(config.rootfsDir)) return@withContext false
+                LinkMigration(config.rootfsDir, config.stateDir).reset()
                 RootfsExtractor.deleteRecursivelySafe(config.stagingRootfsDir)
                 config.clearAllStages()
                 EnvironmentStore.updateEnv(appContext, envId) { it.copy(cachedSizeMb = 0L) }
@@ -457,6 +492,12 @@ object BootstrapManager {
         return mutexFor(envId).withLock {
             withContext(Dispatchers.IO) {
                 val config = RuntimeConfig(appContext, env)
+                rescuerOf(envId)?.let {
+                    return@withContext false to appContext.getString(R.string.err_env_locked_by_rescue, it.envName)
+                }
+                if (DaemonService.isEnvProcessAlive(envId)) {
+                    return@withContext false to appContext.getString(R.string.err_stop_before_delete)
+                }
                 val deleted = if (env.layout == EnvLayout.ISOLATED) {
                     RootfsExtractor.deleteRecursivelySafe(config.baseDir)
                 } else {
@@ -614,7 +655,7 @@ object BootstrapManager {
             readTimeout = timeoutMs
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "Taseo/0.4.2 Android")
+            setRequestProperty("User-Agent", "Taseo/0.4.3 Android")
         }
         try {
             val code = conn.responseCode
@@ -774,7 +815,7 @@ object BootstrapManager {
                     connectTimeout = 20_000
                     readTimeout = 30_000
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "Taseo/0.4.2 Android")
+                    setRequestProperty("User-Agent", "Taseo/0.4.3 Android")
                 }
                 val code = conn.responseCode
                 if (code !in 200..299) throw IOException("HTTP $code")

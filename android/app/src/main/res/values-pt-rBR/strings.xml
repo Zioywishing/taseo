@@ -20,6 +20,8 @@
     <string name="boot_stopped_detail">%1$s está parado. Inicie-o ou abra Ambientes para alternar.</string>
     <string name="boot_stage1_title">Etapa 1/7: Baixando %1$s</string>
     <string name="boot_stage1_resolving">Obtendo a imagem ARM64 mais recente e SHA-256…</string>
+    <string name="boot_links_title">Migrando links físicos do Linux</string>
+    <string name="boot_links_detail">Verificando arquivos antes de trocar os links…</string>
     <string name="boot_stage2_title">Etapa 2/7: Extraindo rootfs</string>
     <string name="boot_stage2_detail">Extraindo para armazenamento isolado…</string>
     <string name="boot_stage2_progress">%1$d arquivos extraídos (%2$s)</string>
@@ -35,6 +37,7 @@
     <string name="boot_stage7_title">Etapa 7/7: Iniciando daemon Paseo</string>
     <string name="boot_stage7_detail">Aguardando HTTP e WebSocket locais…</string>
     <string name="boot_loading_plugins">Carregando plugins do Paseo (%1$d)…</string>
+    <string name="boot_plugin_unconfirmed">%1$s em execução. O início do Controle Taseo não foi confirmado. Verifique os registros do ambiente.</string>
     <string name="boot_waiting_ws">Aguardando WebSocket e plugins…</string>
 
     <string name="btn_retry">Tentar novamente</string>

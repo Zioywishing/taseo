@@ -956,11 +956,19 @@ async function runUpgradePaseoJob(job: InternalJob): Promise<void> {
     "server.detailCheckingPaseoVer",
   );
   invalidateVersionCache();
-  const ver = (await probeBinaryVersion(findBinaryInPath("paseo") || "paseo")) ?? "latest";
+  const ver = await probeBinaryVersion(findBinaryInPath("paseo") || "paseo");
+  if (job.cancelled) return;
+  // This job is still running on the old daemon. Only the next boot can
+  // confirm that the installed CLI can actually load the bundled plugin.
+  if (!ver || ver === "installed") {
+    finishJob(job, "failed", null, "Could not verify the installed Paseo CLI version",
+      "server.jobUpgradeFailed", { code: 1 });
+    return;
+  }
   finishJob(
     job,
     "succeeded",
-    `Paseo CLI upgraded to ${ver}; restart local engine to apply`,
+    `Paseo CLI ${ver} installed. Restart the local engine to verify plugin loading.`,
     null,
     "server.jobUpgradeDone",
     { version: ver },

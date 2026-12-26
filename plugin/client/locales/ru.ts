@@ -362,7 +362,7 @@ export const ru: TaseoLocaleResource = {
     jobNpmUninstallFailed: "Ошибка удаления npm (код {{code}})",
     jobUninstallDone: "{{target}} удалён",
     jobUpgradeFailed: "Ошибка обновления Paseo (код {{code}})",
-    jobUpgradeDone: "Paseo CLI обновлён до {{version}}; перезапустите движок для применения",
+    jobUpgradeDone: "Paseo CLI {{version}} установлен. Перезапустите локальный движок для проверки загрузки плагина.",
     paseoEngine: "Движок Paseo",
     stepStopUninstall: "Остановка процессов и удаление",
     stepSyncPaseo: "Синхронизация состояния Paseo",

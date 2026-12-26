@@ -2,7 +2,7 @@ import { defineRpc, defineSettings, defineSubscription } from "@getpaseo/plugin"
 import { z } from "zod";
 import { KeyLogoConfigSchema } from "./logos";
 
-export const PLUGIN_VERSION = "0.5.0";
+export const PLUGIN_VERSION = "0.5.1";
 
 export const MsgParamsSchema = z.record(z.string(), z.union([z.string(), z.number()]));
 export type MsgParams = z.infer<typeof MsgParamsSchema>;
@@ -470,7 +470,7 @@ export const restartEngineRpc = defineRpc({
 export const openHostUiRpc = defineRpc({
   name: "taseo.env.host_ui",
   input: z.object({
-    target: z.enum(["env_manager", "storage_settings"]),
+    target: z.enum(["env_manager", "storage_settings", "mcp_settings"]),
   }),
   output: z.object({
     ok: z.boolean(),

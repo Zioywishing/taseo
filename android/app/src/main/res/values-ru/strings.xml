@@ -133,4 +133,13 @@
         <item>MCP · чтение</item>
         <item>MCP · чтение и запись</item>
     </string-array>
+    <string name="mcp_enable">Доступ к настройкам</string>
+    <string name="mcp_off">Нет</string>
+    <string name="mcp_read">Чтение</string>
+    <string name="mcp_write">Да</string>
+    <string name="mcp_return">Вернуть агенту</string>
+    <string name="mcp_take">Перейти в это окно?</string>
+    <string name="mcp_webview">Отладка WebView</string>
+    <string name="mcp_hint">Только для доверенных проектов. Агенты могут читать тестовые страницы и управлять ими. Откройте чат заново для обновления инструментов.</string>
+    <string name="mcp_sync_failed">Перезапустите окружение, чтобы обновить настройки MCP.</string>
 </resources>

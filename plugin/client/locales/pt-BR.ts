@@ -224,6 +224,7 @@ export const ptBR: TaseoLocaleResource = {
   env: {
     currentEnvSection: "Ambiente Linux atual",
     manageMultiEnvBtn: "Ambientes",
+    mcpSettingsBtn: "MCP",
     mountSettingsBtn: "Montagens e config",
     isolatedBadge: "Isolado",
     storageScopedBadge: "⚠ /mnt/sdcard (Pastas)",

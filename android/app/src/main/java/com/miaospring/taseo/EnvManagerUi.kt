@@ -513,6 +513,9 @@ class EnvManagerController(
             }
 
             card.addView(actionRow)
+            card.addView(createPillButton(activity.getString(R.string.mcp_title), "#1E222A", "#F5B94E") {
+                McpSettings.show(activity, env.id)
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
             if (inst != null && isRunning && snap.envs.size > 1) {
                 card.addView(createPillButton(activity.getString(R.string.access_from, env.name), "#192B36", "#7DD3FC") {
                     accessDialog(inst, snap.envs.filter { it.id != env.id })

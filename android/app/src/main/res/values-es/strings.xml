@@ -133,4 +133,13 @@
         <item>MCP · lectura</item>
         <item>MCP · lectura y escritura</item>
     </string-array>
+    <string name="mcp_enable">Acceso a ajustes</string>
+    <string name="mcp_off">No</string>
+    <string name="mcp_read">Lectura</string>
+    <string name="mcp_write">Sí</string>
+    <string name="mcp_return">Devolver al agente</string>
+    <string name="mcp_take">¿Controlar esta ventana?</string>
+    <string name="mcp_webview">Depuración de WebView</string>
+    <string name="mcp_hint">Activa la depuración solo en proyectos de confianza. Los agentes pueden leer y controlar la página de prueba. Vuelve a abrir el chat para actualizar las herramientas.</string>
+    <string name="mcp_sync_failed">Reinicia el entorno para volver a cargar los ajustes de MCP.</string>
 </resources>

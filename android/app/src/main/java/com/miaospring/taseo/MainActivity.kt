@@ -123,6 +123,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         buildUi()
+        WebView.setWebContentsDebuggingEnabled(false)
         configureWebView()
         setupBackNavigation()
         requestNotificationPermissionIfNeeded()
@@ -168,6 +169,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 when (action) {
                     "open_env_manager" -> envManager.show()
+                    "open_mcp_settings" -> McpSettings.show(this, envId)
                     "open_storage_settings" -> envManager.show(focusConfigEnvId = envId)
                 }
             }
@@ -183,6 +185,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         lastPausedAtMs = System.currentTimeMillis()
+        McpHost.pages.background(this)
         super.onPause()
     }
 
@@ -193,6 +196,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        McpHost.pages.foreground(this)
         val pausedDurationMs = if (lastPausedAtMs > 0L) System.currentTimeMillis() - lastPausedAtMs else 0L
 
         // Respect explicit user Stop (desiredRunning == false)! Never auto-restart stopped envs.

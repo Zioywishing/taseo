@@ -224,6 +224,7 @@ export const ja: TaseoLocaleResource = {
   env: {
     currentEnvSection: "現在の Linux 環境",
     manageMultiEnvBtn: "環境管理",
+    mcpSettingsBtn: "MCP",
     mountSettingsBtn: "マウントと設定",
     isolatedBadge: "完全隔離",
     storageScopedBadge: "⚠ /mnt/sdcard (限定)",

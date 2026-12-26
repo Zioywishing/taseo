@@ -1,4 +1,6 @@
-import { existsSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { join } from "node:path";
+import { PASEO_HOME, writePrivateFileAtomic } from "./server/paths";
 import type { PluginServerContext } from "@getpaseo/plugin/server";
 import {
   capturePaseoForIdleProbe,
@@ -46,30 +48,18 @@ import {
   toggleAgentEnabledRpc,
 } from "./shared/contracts";
 
-const SSH_GUIDE = "For access to another Taseo Linux environment, prefer SSH from the local shell: " +
-  "taseo-ssh <id> 'pwd' (or /opt/taseo-scripts/taseo-ssh). It handles root@127.0.0.1, the per-grant port and keys. " +
-  "Find grants with the environment tool (action=list). If unavailable, list /opt/taseo-access/ subdirectory names for SSH IDs. " +
-  "Use MCP file actions only for an explicit READ or WRITE grant when SSH is unavailable. " +
-  "If access is missing, ask the user to grant it on the source environment card in Taseo. Never guess ports or aliases.";
-
 export default function contribute(server: PluginServerContext) {
   const stopSessions = server.addHook("agent.open.before", async ({ request }) => {
     const hostId = process.env.TASEO_RUN_ID;
-    if (!hostId || request.purpose !== "interactive" || request.background) return;
-    // SSH works independently of MCP. Never persist instructions or include live credentials.
-    const prompts = request.appendSystemPrompt ?? [];
-    const guided = request.capabilities.appendSystemPrompt && !prompts.includes(SSH_GUIDE)
-      ? { ...request, appendSystemPrompt: [...prompts, SSH_GUIDE] }
-      : undefined;
-    if (!request.capabilities.mcpServers || request.mcpServers.taseo ||
-        !existsSync("/opt/taseo-access/enabled")) return guided;
+    if (!hostId || request.purpose !== "interactive" || request.background ||
+        !request.capabilities.mcpServers || request.mcpServers.taseo) return;
     return {
-      ...(guided ?? request),
+      ...request,
       mcpServers: {
         ...request.mcpServers,
         taseo: {
           type: "stdio" as const, command: "/opt/node/bin/node",
-          args: ["/opt/taseo-plugin/server/taseo.mjs", "/root/.paseo", hostId],
+          args: ["/opt/taseo-plugin/server/taseo.mjs", PASEO_HOME, hostId, request.agentId],
         },
       },
     };
@@ -91,6 +81,11 @@ export default function contribute(server: PluginServerContext) {
   const stopAgentClose = server.addHook("agent.close.after", async ({ agent }, { paseo }) => {
     capturePaseoForIdleProbe(paseo, true);
     noteAgentTurnEnd(agent.id);
+    const hostId = process.env.TASEO_RUN_ID;
+    if (hostId) {
+      writePrivateFileAtomic(join(PASEO_HOME, `taseo-mcp-${randomUUID()}.req`),
+        JSON.stringify({ hostId, session: agent.id, tool: "session", args: { action: "ended" }, expires: Date.now() + 15000 }));
+    }
   });
 
   // Native Paseo host-scoped settings for non-secret API key card metadata (name, base URL, logo).

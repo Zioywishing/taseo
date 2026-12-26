@@ -133,4 +133,13 @@
         <item>MCP · 読み取り</item>
         <item>MCP · 読み書き</item>
     </string-array>
+    <string name="mcp_enable">設定へのアクセス</string>
+    <string name="mcp_off">オフ</string>
+    <string name="mcp_read">読取専用</string>
+    <string name="mcp_write">有効</string>
+    <string name="mcp_return">エージェントに戻す</string>
+    <string name="mcp_take">このウィンドウを操作しますか？</string>
+    <string name="mcp_webview">WebView デバッグ</string>
+    <string name="mcp_hint">信頼できるプロジェクトでのみ有効にしてください。エージェントがテストページを読み取り操作できます。会話を開き直すとツールが更新されます。</string>
+    <string name="mcp_sync_failed">MCP 設定を再読み込みするには環境を再起動してください。</string>
 </resources>

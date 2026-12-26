@@ -905,7 +905,7 @@ function EnvironmentTab({
   });
 
   const hostUiMutation = useMutation({
-    mutationFn: (target: "env_manager" | "storage_settings") => runOpenHostUi({ target }),
+    mutationFn: (target: "env_manager" | "storage_settings" | "mcp_settings") => runOpenHostUi({ target }),
     onSuccess(res) {
       const text = translateServerMsg(t, res.msgCode, res.msgParams, res.message);
       if (res.ok) toast.show(text || t("env.openingHostUi"), { variant: "info" });
@@ -992,6 +992,14 @@ function EnvironmentTab({
             label={t("env.mountSettingsBtn")}
             disabled={hostUiMutation.isPending}
             onPress={() => hostUiMutation.mutate("storage_settings")}
+          />
+          <ActionButton
+            theme={theme}
+            compact
+            icon="Blocks"
+            label={t("env.mcpSettingsBtn")}
+            disabled={hostUiMutation.isPending}
+            onPress={() => hostUiMutation.mutate("mcp_settings")}
           />
         </View>
       </View>

@@ -583,9 +583,9 @@ export async function restartEngine(): Promise<{
 }
 
 export async function openHostUi(
-  target: "env_manager" | "storage_settings",
+  target: "env_manager" | "storage_settings" | "mcp_settings",
 ): Promise<{ ok: boolean; message: string; msgCode?: string; msgParams?: MsgParams }> {
-  const cmd = target === "storage_settings" ? "open_storage_settings" : "open_env_manager";
+  const cmd = `open_${target}`;
   const writeRes = sendHostAction(cmd);
   if (!writeRes.ok) {
     return {

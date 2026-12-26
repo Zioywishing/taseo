@@ -133,4 +133,13 @@
         <item>MCP · 읽기</item>
         <item>MCP · 읽기 및 쓰기</item>
     </string-array>
+    <string name="mcp_enable">기본 설정 권한</string>
+    <string name="mcp_off">끔</string>
+    <string name="mcp_read">읽기 전용</string>
+    <string name="mcp_write">켬</string>
+    <string name="mcp_return">에이전트에 반환</string>
+    <string name="mcp_take">이 창을 직접 조작할까요?</string>
+    <string name="mcp_webview">WebView 디버깅</string>
+    <string name="mcp_hint">신뢰하는 프로젝트에서만 켜세요. 에이전트가 테스트 페이지를 읽고 조작합니다. 대화를 다시 열면 도구가 갱신됩니다.</string>
+    <string name="mcp_sync_failed">MCP 설정을 다시 불러오려면 환경을 다시 시작하세요.</string>
 </resources>

@@ -133,4 +133,13 @@
         <item>MCP · 只读文件</item>
         <item>MCP · 读写文件</item>
     </string-array>
+    <string name="mcp_enable">基础设置权限</string>
+    <string name="mcp_off">关闭</string>
+    <string name="mcp_read">只读</string>
+    <string name="mcp_write">读写</string>
+    <string name="mcp_return">交还给 Agent</string>
+    <string name="mcp_take">接手这个窗口？</string>
+    <string name="mcp_webview">WebView 调试</string>
+    <string name="mcp_hint">仅对可信项目开启调试。智能体可以读取和操作测试页面。保存后重新打开对话即可刷新工具。</string>
+    <string name="mcp_sync_failed">请重启环境以重新加载 MCP 设置。</string>
 </resources>

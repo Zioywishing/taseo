@@ -224,6 +224,7 @@ export const zhCN: TaseoLocaleResource = {
   env: {
     currentEnvSection: "当前 Linux 独立环境",
     manageMultiEnvBtn: "管理多环境",
+    mcpSettingsBtn: "MCP",
     mountSettingsBtn: "挂载与配置",
     isolatedBadge: "完全隔离",
     storageScopedBadge: "⚠ /mnt/sdcard（限定目录）",

@@ -343,7 +343,7 @@ class DaemonService : Service() {
 
             val loadedPlugins = AtomicInteger(0)
             val proc = try {
-                EnvironmentAccess.prepare(config)
+                McpHost.prepare(appCtx, config, runId)
                 runner.startLongRunning(
                     guestCommand = "/bin/sh /opt/taseo-scripts/start-daemon.sh",
                     extraEnv = mapOf(
@@ -642,7 +642,7 @@ class DaemonService : Service() {
             Log.w(TAG, "FileObserver startWatching failed for $envId: ${e.message}")
         }
 
-        dir.list()?.filter(EnvironmentAccess.request::matches)?.forEach { onPaseoDirEvent(envId, inst, it) }
+        dir.list()?.filter(McpHost.requestFile::matches)?.forEach { onPaseoDirEvent(envId, inst, it) }
         // Consume any pending action written just before observer attached
         consumePendingAction(envId, inst)
 
@@ -673,15 +673,15 @@ class DaemonService : Service() {
     }
 
     fun detachEnvWatcher(envId: String) {
-        watchedInstances.remove(envId)
+        watchedInstances.remove(envId)?.let { McpHost.detach(it.runId) }
         envObservers.remove(envId)?.let { obs ->
             runCatching { obs.stopWatching() }
         }
     }
 
     private fun onPaseoDirEvent(envId: String, inst: RunningEnvInstance, fileName: String?) {
-        if (fileName != null && EnvironmentAccess.request.matches(fileName)) {
-            serviceScope.launch { EnvironmentAccess.onRequest(applicationContext, inst, fileName) }
+        if (fileName != null && McpHost.requestFile.matches(fileName)) {
+            serviceScope.launch { McpHost.handle(applicationContext, inst, fileName) }
             return
         }
         when (fileName) {
@@ -849,7 +849,7 @@ class DaemonService : Service() {
                     refreshStorageSizeOnce(context, inst.config)
                 }
             }
-            "open_env_manager", "open_storage_settings" -> {
+            "open_env_manager", "open_storage_settings", "open_mcp_settings" -> {
                 onUiActionHandler?.invoke(envId, cmd)
             }
         }

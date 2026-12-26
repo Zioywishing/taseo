@@ -8,6 +8,10 @@ import android.os.Build
 class TaseoApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        if (Build.VERSION.SDK_INT >= 28 && getProcessName() == "$packageName:pages") {
+            android.webkit.WebView.setDataDirectorySuffix("pages")
+            return
+        }
         EnvironmentStore.ensureLoaded(this)
         createNotificationChannel()
     }

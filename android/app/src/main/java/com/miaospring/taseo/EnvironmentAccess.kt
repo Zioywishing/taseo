@@ -5,21 +5,15 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.nio.file.Files
-import java.nio.file.LinkOption.NOFOLLOW_LINKS
-import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 
 /** Grants belong to an entire running source environment. Only the native UI can issue them. */
 internal object EnvironmentAccess {
     enum class Mode { OFF, SSH, READ, WRITE }
     private data class Grant(val source: RunningEnvInstance, val target: String, val mode: Mode, val ssh: LocalSsh?)
     private val grants = mutableListOf<Grant>()
-    val request = Regex("taseo-mcp-[a-f0-9-]{36}\\.req")
 
     fun prepare(config: RuntimeConfig) {
         check(RootfsExtractor.deleteRecursivelySafe(config.accessDir) && config.accessDir.mkdir())
-        config.paseoHomeDir.listFiles()?.filter { it.name.matches(Regex("taseo-mcp-[a-f0-9-]{36}\\.(req|res|tmp|claimed)")) }
-            ?.forEach { it.delete() }
     }
 
     @Synchronized fun mode(source: RunningEnvInstance, id: String): Mode =
@@ -29,7 +23,9 @@ internal object EnvironmentAccess {
         grants.filter(matches).forEach {
             grants.remove(it)
             it.ssh?.close()
-            if (grants.none { other -> other.source === it.source }) File(it.source.config.accessDir, "enabled").delete()
+            if (grants.none { other -> other.source === it.source && other.mode != Mode.SSH }) {
+                File(it.source.config.accessDir, "files").delete()
+            }
         }
     }
 
@@ -58,7 +54,7 @@ internal object EnvironmentAccess {
                     error("Source stopped")
                 }
                 try {
-                    File(from.config.accessDir, "enabled").createNewFile()
+                    if (mode != Mode.SSH) File(from.config.accessDir, "files").createNewFile()
                     grants.add(Grant(from, id, mode, ssh))
                 } catch (e: Exception) {
                     ssh?.close()
@@ -84,10 +80,14 @@ internal object EnvironmentAccess {
         val args = req.getJSONObject("args")
         val action = args.getString("action")
         fun active() = DaemonService.getRunning(from.envId) === from && from.process.isAlive &&
-            req.getString("hostId") == from.runId && req.getString("tool") == "environment" &&
+            req.getString("hostId") == from.runId &&
             req.getLong("expires") - System.currentTimeMillis() in 1..16000
         check(active())
-        if (action == "list") return listing(context, from)
+        if (req.getString("tool") == "list_environments") {
+            require(action == "list")
+            return listing(context, from)
+        }
+        require(req.getString("tool") == "emergency_files" && action in listOf("ls", "read", "write"))
         val id = args.getString("environment")
         when (mode(from, id)) {
             Mode.SSH -> return JSONObject().put("error", "Use taseo-ssh $id in the source shell")
@@ -106,28 +106,6 @@ internal object EnvironmentAccess {
                 check(!target.links().pending())
             }
             GuestFiles.access(target.physicalRoot(), args)
-        }
-    }
-
-    suspend fun onRequest(context: Context, from: RunningEnvInstance, name: String) {
-        val dir = from.config.paseoHomeDir
-        val base = name.removeSuffix(".req")
-        val file = File(dir, "$base.claimed")
-        if (!File(dir, name).renameTo(file)) return
-        val result = try {
-            require(Files.isRegularFile(file.toPath(), NOFOLLOW_LINKS) && file.length() in 1..32768)
-            handle(context, from, JSONObject(file.readText()))
-        } catch (_: Exception) {
-            JSONObject().put("error", "Check grant, path and size. Writes require a stopped target and a regular file.")
-        } finally {
-            file.delete()
-        }
-        runCatching {
-            val tmp = Files.createTempFile(dir.toPath(), "reply-", ".tmp")
-            try {
-                Files.write(tmp, result.toString().toByteArray(), NOFOLLOW_LINKS)
-                Files.move(tmp, File(dir, "$base.res").toPath(), ATOMIC_MOVE)
-            } finally { Files.deleteIfExists(tmp) }
         }
     }
 }

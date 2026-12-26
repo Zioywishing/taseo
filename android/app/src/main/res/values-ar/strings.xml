@@ -133,4 +133,13 @@
         <item>MCP · قراءة الملفات</item>
         <item>MCP · قراءة وكتابة الملفات</item>
     </string-array>
+    <string name="mcp_enable">إعدادات الوصول</string>
+    <string name="mcp_off">إيقاف</string>
+    <string name="mcp_read">قراءة فقط</string>
+    <string name="mcp_write">تشغيل</string>
+    <string name="mcp_return">إعادة إلى الوكيل</string>
+    <string name="mcp_take">هل تريد التحكم بهذه النافذة؟</string>
+    <string name="mcp_webview">تصحيح WebView</string>
+    <string name="mcp_hint">فعّل التصحيح للمشاريع الموثوقة فقط. يستطيع الوكيل قراءة صفحات الاختبار والتحكم فيها. أعد فتح المحادثة لتحديث الأدوات.</string>
+    <string name="mcp_sync_failed">أعد تشغيل البيئة لإعادة تحميل إعدادات MCP.</string>
 </resources>

@@ -49,6 +49,9 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
+      - name: Test MCP tools and on-demand help
+        run: node --test test/mcp.test.mjs
+
   android-check:
     name: Android Unit Tests & Translations
     runs-on: ubuntu-latest

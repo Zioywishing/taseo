@@ -46,6 +46,7 @@ data class EnvRecord(
     val name: String,
     val distroId: String,
     val layout: EnvLayout,
+    val mcp: McpOptions = McpOptions(),
     val hostStorageMode: HostStorageMode = HostStorageMode.OFF,
     val preferredPort: Int? = null,
     /** Tracks whether user wants this environment running; prevents auto-restart after explicit Stop. */
@@ -317,6 +318,7 @@ object EnvironmentStore {
                         name = item.optString("name", id).ifBlank { id },
                         distroId = item.optString("distroId", DistroCatalog.DEFAULT_DISTRO_ID),
                         layout = EnvLayout.fromWire(item.optString("layout", "isolated")),
+                        mcp = McpOptions.from(item.optJSONObject("mcp")),
                         hostStorageMode = HostStorageMode.fromWire(item.optString("hostStorageMode", "off")),
                         preferredPort = if (item.has("preferredPort") && !item.isNull("preferredPort")) {
                             item.optInt("preferredPort")
@@ -357,6 +359,7 @@ object EnvironmentStore {
                         put("name", env.name)
                         put("distroId", env.distroId)
                         put("layout", env.layout.wire)
+                        put("mcp", env.mcp.json())
                         put("hostStorageMode", env.hostStorageMode.wire)
                         if (env.preferredPort != null) put("preferredPort", env.preferredPort)
                         put("desiredRunning", env.desiredRunning)

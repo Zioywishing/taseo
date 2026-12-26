@@ -133,4 +133,13 @@
         <item>MCP · leitura</item>
         <item>MCP · leitura e gravação</item>
     </string-array>
+    <string name="mcp_enable">Acesso aos ajustes</string>
+    <string name="mcp_off">Não</string>
+    <string name="mcp_read">Leitura</string>
+    <string name="mcp_write">Sim</string>
+    <string name="mcp_return">Devolver ao agente</string>
+    <string name="mcp_take">Assumir esta janela?</string>
+    <string name="mcp_webview">Depuração do WebView</string>
+    <string name="mcp_hint">Ative apenas em projetos confiáveis. Os agentes podem ler e controlar páginas de teste. Reabra a conversa para atualizar as ferramentas.</string>
+    <string name="mcp_sync_failed">Reinicie o ambiente para recarregar as configurações do MCP.</string>
 </resources>

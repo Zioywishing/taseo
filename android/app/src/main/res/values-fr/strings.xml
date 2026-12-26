@@ -133,4 +133,13 @@
         <item>MCP · lecture</item>
         <item>MCP · lecture et écriture</item>
     </string-array>
+    <string name="mcp_enable">Accès aux réglages</string>
+    <string name="mcp_off">Non</string>
+    <string name="mcp_read">Lecture</string>
+    <string name="mcp_write">Oui</string>
+    <string name="mcp_return">Rendre à l’agent</string>
+    <string name="mcp_take">Prendre la main ?</string>
+    <string name="mcp_webview">Débogage WebView</string>
+    <string name="mcp_hint">Réservez le débogage aux projets fiables. Les agents peuvent lire et contrôler les pages de test. Rouvrez la conversation pour actualiser les outils.</string>
+    <string name="mcp_sync_failed">Redémarrez l’environnement pour recharger les paramètres MCP.</string>
 </resources>

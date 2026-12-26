@@ -224,6 +224,7 @@ export const ko: TaseoLocaleResource = {
   env: {
     currentEnvSection: "현재 Linux 환경",
     manageMultiEnvBtn: "환경 관리",
+    mcpSettingsBtn: "MCP",
     mountSettingsBtn: "마운트 및 설정",
     isolatedBadge: "완전 격리",
     storageScopedBadge: "⚠ /mnt/sdcard (제한)",

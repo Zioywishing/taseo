@@ -222,6 +222,7 @@ export const en = {
   env: {
     currentEnvSection: "Current Linux Environment",
     manageMultiEnvBtn: "Environments",
+    mcpSettingsBtn: "MCP",
     mountSettingsBtn: "Mounts & Config",
     isolatedBadge: "Isolated",
     storageScopedBadge: "⚠ /mnt/sdcard (Scoped)",

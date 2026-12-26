@@ -27,3 +27,11 @@ This application bundles and/or downloads the following open-source components. 
   - **Codex** (`@openai/codex`): Apache License 2.0
   - **OpenCode** (`opencode.ai`): Upstream open-source license
   - **Oh My Pi** (`omp.sh`): Upstream open-source license
+
+## Dropbear SSH
+
+The optional local SSH client, server and key generator use unmodified
+[Dropbear 2026.95](https://matt.ucc.asn.au/dropbear/dropbear.html), statically
+linked with musl. Build options and source checksum are in
+`scripts/build-ssh.sh`. [Notices](android/app/src/main/assets/licenses/dropbear.txt)
+are also packaged in the APK.

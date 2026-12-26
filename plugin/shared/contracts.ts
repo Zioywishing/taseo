@@ -2,7 +2,7 @@ import { defineRpc, defineSettings, defineSubscription } from "@getpaseo/plugin"
 import { z } from "zod";
 import { KeyLogoConfigSchema } from "./logos";
 
-export const PLUGIN_VERSION = "0.4.1";
+export const PLUGIN_VERSION = "0.4.2";
 
 export const MsgParamsSchema = z.record(z.string(), z.union([z.string(), z.number()]));
 export type MsgParams = z.infer<typeof MsgParamsSchema>;

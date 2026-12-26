@@ -100,7 +100,7 @@ jobs:
           TASEO_KEYSTORE_PASSWORD: ${{ secrets.TASEO_KEYSTORE_PASSWORD }}
           TASEO_KEY_ALIAS: ${{ secrets.TASEO_KEY_ALIAS }}
           TASEO_KEY_PASSWORD: ${{ secrets.TASEO_KEY_PASSWORD }}
-        run: ./gradlew :app:verifyPluginI18n :app:assembleRelease :app:bundleRelease --stacktrace
+        run: ./gradlew :app:verifyPluginI18n :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --stacktrace
 
       - name: Verify APK & AAB signatures
         run: |

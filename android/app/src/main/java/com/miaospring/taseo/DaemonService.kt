@@ -336,6 +336,14 @@ class DaemonService : Service() {
                 }
             }
 
+            try {
+                PaseoPidLock.recover(config.paseoHomeDir)?.let { backup ->
+                    BootstrapManager.appendLog(envId, "[daemon] PID reused by another app. Saved stale lock as ${backup.name}")
+                }
+            } catch (e: java.io.IOException) {
+                BootstrapManager.appendLog(envId, "[daemon] Could not check or back up paseo.pid (${e.javaClass.simpleName})")
+            }
+
             val port = synchronized(coordinationLock) {
                 val p = config.pickAvailablePort(reservedPorts)
                 reservedPorts.add(p)

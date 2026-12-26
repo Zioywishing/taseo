@@ -71,7 +71,7 @@ jobs:
 
       - name: Verify plugin i18n and build Debug APK
         working-directory: android
-        run: ./gradlew :app:verifyPluginI18n :app:assembleDebug --stacktrace
+        run: ./gradlew :app:verifyPluginI18n :app:testDebugUnitTest :app:assembleDebug --stacktrace
 
       - name: Decode release keystore (when signing secrets are configured)
         id: keystore

@@ -34,8 +34,8 @@ android {
         applicationId = "com.miaospring.taseo"
         minSdk = 26
         targetSdk = 34
-        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 5
-        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.1"
+        versionCode = System.getenv("TASEO_VERSION_CODE")?.toIntOrNull() ?: 6
+        versionName = System.getenv("TASEO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.4.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -94,6 +94,8 @@ android {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.9.3")
